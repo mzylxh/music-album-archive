@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Funeral archive mark">
+  <rect width="64" height="64" rx="10" fill="#E7D7B7"/>
+  <path d="M46 9C45 23 40 32 48 46C35 44 29 35 32 21C34 14 39 9 46 9Z" fill="#263D28"/>
+  <path d="M34 22C29 28 24 32 15 34" fill="none" stroke="#211E18" stroke-width="2" stroke-linecap="round"/>
+</svg>
