@@ -1,8 +1,8 @@
 # Arcade Fire《Funeral》网站内容母稿
 
-> 版本：1.1
+> 版本：1.2
 >
-> 同步基准：2026-12-04
+> 同步基准：2026-12-05
 >
 > 发布范围：内部站点与 GitHub Pages 必须同步。
 >
@@ -25,13 +25,13 @@
 - 页头品牌：私人唱片档案 · No. 01
 - 跳至正文链接：跳至正文
 - 主导航：视觉设计｜乐队背景｜创作故事｜音乐风格｜曲目｜乐评｜私人评价｜风格词典
-- 首屏小标题：Arcade Fire · Debut Album
+- 首屏小标题：Arcade Fire
 - 首屏主标题：Funeral
 - Year：2004
 - City：Montréal
-- Label：Merge
+- Label：Rock
 - Tracks：10
-- 首屏入口按钮：进入专辑档案 ↓
+- 首屏入口按钮：走进专辑 ↓
 - 封面替代文本：Arcade Fire《Funeral》专辑封面：一只手握着羽毛笔，周围环绕墨绿色藤蔓。
 - 封面图注：Cover artwork · Tracy Maurice｜Archive plate I
 
@@ -42,11 +42,11 @@
 
 赭黄色纸面、墨绿色植物、奶白色羽毛和黑色轮廓。画面左侧伸出一只手，握着一支正在书写的羽毛笔。笔尖划出细线，羽毛向上生长成藤蔓、叶片与卷曲的花饰。**书写与生长**在同一个动作里完成：文字留下记忆，记忆又长出新的生命。
 
-笔尖联系着记录，羽毛联系着鸟、风和生命，藤蔓则把记忆继续向外延伸。出生证明与死亡证明指向**人生的两端**，植物把这两端接在同一张纸上。画面呈现的是记忆如何被写下，以及写下之后如何继续存活。
+笔尖联系着记录，羽毛联系着鸟、风和生命，藤蔓则把记忆继续向外延伸。出生证明与死亡证明指向人生的两端，植物把这两端接在同一张纸上。画面呈现的是**记忆**如何被写下，以及写下之后如何继续存活。
 
-这种视觉逻辑与专辑的声音相互呼应。钢琴、弦乐、手风琴和多人合唱在《Funeral》里不断聚拢、散开，再一起冲向高点；封面同样依靠**手绘线条**、留白和不完全规整的构图来呼吸。它保留了制作的痕迹，也让私人悲伤获得了可以被触摸的形状。
+这种视觉逻辑与专辑的声音相互呼应。钢琴、弦乐、手风琴和多人合唱在《Funeral》里不断聚拢、散开，再一起冲向高点；封面同样依靠手绘线条、留白和不完全规整的构图来呼吸。它保留了制作的痕迹，也让私人悲伤获得了可以被触摸的形状。
 
-- 色彩模块标题：封面视觉元素
+- 色彩模块标题：色彩元素
 - 色彩编号：#E7D7B7、#F4EAD6、#263D28、#B9814F、#9B4D3C、#211E18
 
 ## 02 乐队背景
@@ -78,17 +78,17 @@ Régine Chassagne 是法语音乐人、海地移民的女儿，在麦吉尔大�
 
 成员在演出中交换乐器，利用舞台和彼此制造节奏，甚至边演奏边穿过观众。这些现场习惯后来进入《Funeral》的合唱、手风琴、弦乐和突然爆发的高点。《Funeral》发行前，Arcade Fire 仍是一支依靠自制 EP、现场和口碑传播的本地乐队；2004年，Merge Records 发行了他们的首张完整专辑。
 
-### Funeral 与之后的视觉变化
+### 封面视觉变化
 
 - 英文标签：Discography
-- 展开标题：Funeral 与之后的视觉变化
+- 展开标题：封面视觉变化
 - 专辑条目：Funeral 2004
 - 专辑条目：Neon Bible 2007
 - 专辑条目：The Suburbs 2010
 - 专辑条目：Reflektor 2013
 - 专辑条目：Everything Now 2017
 - 专辑条目：WE 2022
-- 版权说明：专辑缩略图来自 [Cover Art Archive](https://coverartarchive.org/)，用于视觉识别与评论展示；封面版权归原权利人所有。
+- 版权说明：专辑缩略图来自 [Cover Art Archive](https://coverartarchive.org/)
 
 ## 03 创作故事
 
@@ -97,7 +97,7 @@ Régine Chassagne 是法语音乐人、海地移民的女儿，在麦吉尔大�
 
 ### 创作故事开篇
 
-《Funeral》的创作背景由三场死亡连在一起。2003年6月，Régine Chassagne 的祖母去世；2004年3月，Win Butler 的祖父去世；紧接着的4月，Richard Reed Parry 的姑母也离开了。**三场死亡**，也直接决定了专辑的名字与情绪底色。（[Pitchfork，2004](https://pitchfork.com/reviews/albums/452-funeral/)）
+《Funeral》的创作背景由**三场死亡**连在一起。2003年6月，Régine Chassagne 的祖母去世；2004年3月，Win Butler 的祖父去世；紧接着的4月，Richard Reed Parry 的姑母也离开了。三场死亡，也直接决定了专辑的名字与情绪底色。（[Pitchfork，2004](https://pitchfork.com/reviews/albums/452-funeral/)）
 
 专辑的录音和制作前后持续了八个月，由 Arcade Fire 自行制作，Mark Lawson 和 Thierry Amar 担任录音工程师。Howard Bilerman 同时是录音室工程师和乐队成员，这层身份让排练、录音与修改可以连续发生，歌曲因此保留了明显的集体磨合痕迹。（[MusicTech，2015](https://musictech.com/guides/essential-guide/landmarks-arcade-fire/)）
 
@@ -111,7 +111,6 @@ Régine Chassagne 是法语音乐人、海地移民的女儿，在麦吉尔大�
 ### 录音档案速览
 
 - 8：个月录音与制作
-- 3：位成员亲人离世
 - 10：首标准版曲目
 - 1：间 Hotel2Tango 录音室
 
@@ -121,25 +120,25 @@ Régine Chassagne 是法语音乐人、海地移民的女儿，在麦吉尔大�
 
 Owen Pallett 参与弦乐编排，其他成员则在不同曲目里补充小提琴、手风琴、键盘与打击乐。乐器并不只是背景装饰，它们会和主唱争抢空间，推动歌曲从安静段落进入高潮，也会在下一段突然退场，留下一个更脆弱的声部。
 
-Win Butler 和 Chassagne 轮流承担主唱，其他成员在关键位置加入和声与呼喊，形成多人合唱。个人的悲痛因此获得了复数声音。这个选择也把乐队自身的群体关系写进了唱片：每个人都在同一首歌里出力，每个声部都能被听见，最终汇成一种共同承担的重量。
+Win Butler 和 Chassagne 轮流承担主唱，其他成员在关键位置加入和声与呼喊，形成多人合唱。个人的悲痛因此获得了更宏大的声音。这个选择也把乐队自身的群体关系写进了唱片：每个人都在同一首歌里出力，每个声部都能被听见，最终汇成一种共同承担的重量。
 
-《Funeral》的情绪沿着这条路线展开：低声的告别、突然的爆发、短暂的安静，再回到近乎庆祝的合唱。**死亡**。它在葬礼的框架里放进了愤怒、恐惧、童年记忆和继续活下去的冲动，让一群正在经历失去的人，用演奏和歌唱维持住彼此的联系。
+《Funeral》的情绪沿着这条路线展开：低声的告别、突然的爆发、短暂的安静，再回到近乎庆祝的合唱。整个框架里，放进了愤怒、恐惧、童年记忆和继续活下去的冲动，让一群正在经历失去的人，用演奏和歌唱维持住彼此的联系。
 
-专辑最终于2004年9月由 Merge Records 发行。**葬礼之后**。三场死亡给了《Funeral》一个无法绕开的起点，乐队则把这段经历转成了一张关于共同生活的唱片。（[The Canadian Encyclopedia，2019](https://www.thecanadianencyclopedia.ca/en/article/arcade-fire)）
+专辑最终于2004年9月由 Merge Records 发行。三场死亡给了《Funeral》一个无法绕开的起点，乐队则把这段经历转成了一张关于共同生活的唱片。（[The Canadian Encyclopedia，2019](https://www.thecanadianencyclopedia.ca/en/article/arcade-fire)）
 
-## 04 音乐风格、表现内容、情感与价值观
+## 04 音乐风格
 
 - 章节编号：04
-- 章节标题：音乐风格、表现内容、情感与价值观
+- 章节标题：音乐风格
 
 ### 音乐风格词条
 
-- chamber pop（室内流行）
-- baroque pop（巴洛克流行）
-- art rock（艺术摇滚）
-- choral music（合唱音乐）
-- Québec chanson（魁北克香颂）
-- post-punk（后朋克）
+- Chamber Pop（室内流行）
+- Baroque Pop（巴洛克流行）
+- Art Rock（艺术摇滚）
+- Choral Music（合唱音乐）
+- Québec Chanson（魁北克香颂）
+- Post-punk（后朋克）
 
 ### 声音
 
@@ -159,19 +158,19 @@ Win Butler 和 Chassagne 轮流承担主唱，其他成员在关键位置加入�
 
 - 英文标签：Subject
 
-歌词反复回到**邻里**、家庭、童年、死亡和记忆。Neighborhood 组曲把私人生活放进一个虚构却熟悉的社区，*Power Out* 把黑暗和停电变成集体焦虑的出口，*Haïti* 转向 Chassagne 的家族故乡与离散经验，*In the Backseat* 则在专辑末尾把视角收回车内和后座。不同歌曲之间不需要一条完整的情节线，反复出现的意象、亲缘关系与情绪回声已经足够把整张唱片连在一起。
+歌词反复回到**邻里**、**家庭**、**童年**、**死亡**和**记忆**。Neighborhood 组曲把私人生活放进一个虚构却熟悉的社区，*Power Out* 把黑暗和停电变成集体焦虑的出口，*Haïti* 转向 Chassagne 的家族故乡与离散经验，*In the Backseat* 则在专辑末尾把视角收回车内和后座。不同歌曲之间不需要一条完整的情节线，反复出现的意象、亲缘关系与情绪回声已经足够把整张唱片连在一起。
 
 ### 情感
 
 - 英文标签：Feeling
 
-《Funeral》让悲伤、恐惧、愤怒、怀旧、爱与近乎**狂喜**的释放同时存在。它的哀悼并不停留在低声哭泣：钢琴和弦乐不断把情绪向上推，多人合唱把私人失落变成可以被共同承担的声音。*Wake Up* 的呼喊、*Rebellion (Lies)* 的进行曲感和 *In the Backseat* 的静默收束，共同构成了从葬礼走向继续生活的情绪路径。
+《Funeral》让**悲伤**、**恐惧**、**愤怒**、**怀旧**、**爱**与近乎狂喜的**释放**同时存在。它的哀悼并不停留在低声哭泣：钢琴和弦乐不断把情绪向上推，多人合唱把私人失落变成可以被共同承担的声音。*Wake Up* 的呼喊、*Rebellion (Lies)* 的进行曲感和 *In the Backseat* 的静默收束，共同构成了从葬礼走向继续生活的情绪路径。
 
 ### 价值观
 
 - 英文标签：Values
 
-这张专辑把记忆视为一种责任，把爱视为持续照料彼此的行动。它相信共同体能够承接个人的死亡经验，也承认每个人仍然带着自己的孤独。**Hope** here is not a slogan; it is the act of continuing to play, sing, and stay in the room together. 《Funeral》的力量来自这种**实践**：一群人没有把悲伤留在身后，他们带着悲伤继续演奏，并让新的声音在同一个空间里出现。
+这张专辑把**记忆**视为一种责任，把**爱**视为持续照料彼此的行动。它相信共同体能够承接个人的死亡经验，也承认每个人仍然带着自己的孤独。Hope here is not a slogan; it is the act of continuing to play, sing, and stay in the room together. 《Funeral》的力量来自这种实践：一群人没有把悲伤留在身后，他们带着悲伤继续演奏，并让新的声音在同一个空间里出现。
 
 ## 05 曲目
 
@@ -257,7 +256,6 @@ Win Butler 和 Chassagne 轮流承担主唱，其他成员在关键位置加入�
 ### Metacritic｜90/100
 
 - 标签：Universal Acclaim
-- 中文翻译：评论界的综合评分。
 - 作者、年份与链接：[评论汇总](https://www.metacritic.com/music/funeral/arcade-fire/critic-reviews/)
 
 ### The Guardian｜100/100
@@ -327,10 +325,10 @@ Win Butler 和 Chassagne 轮流承担主唱，其他成员在关键位置加入�
 
 （在这里写作者本人的重听体验、判断与推荐。）
 
-## 08 来源与资料
+## 08 资料来源
 
 - 章节索引：来源
-- 章节标题：来源与资料
+- 章节标题：资料来源
 
 - [DIY Magazine — Inside the artwork: the story behind Arcade Fire's ‘Funeral’](https://diymag.com/feature/inside-the-artwork-the-story-behind-arcade-fires-funeral)
 - [The Canadian Encyclopedia — Arcade Fire](https://www.thecanadianencyclopedia.ca/en/article/arcade-fire)

@@ -1623,9 +1623,9 @@ a {
 
 .recording-dossier {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
-  width: min(100%, 960px);
+  width: min(100%, 900px);
   margin: 34px auto 50px;
   padding: 8px 0 12px;
 }
@@ -2027,6 +2027,12 @@ a {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .recording-dossier div:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 10px);
+  }
+
   .theme-block--sound,
   .theme-block--values {
     grid-column: auto;
@@ -2233,6 +2239,10 @@ a {
   .recording-dossier {
     grid-template-columns: 1fr;
     max-width: 430px;
+  }
+
+  .recording-dossier div:last-child:nth-child(odd) {
+    width: 100%;
   }
 
   .timeline::before {
