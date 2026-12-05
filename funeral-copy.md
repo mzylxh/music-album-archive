@@ -1,6 +1,6 @@
 # Arcade Fire《Funeral》网站内容母稿
 
-> 版本：1.2
+> 版本：1.3
 >
 > 同步基准：2026-12-05
 >
@@ -29,7 +29,7 @@
 - 首屏主标题：Funeral
 - Year：2004
 - City：Montréal
-- Label：Rock
+- Genre：Rock
 - Tracks：10
 - 首屏入口按钮：走进专辑 ↓
 - 封面替代文本：Arcade Fire《Funeral》专辑封面：一只手握着羽毛笔，周围环绕墨绿色藤蔓。
