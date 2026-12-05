@@ -1032,7 +1032,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 .dictionary-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(240px, 0.8fr);
+  grid-template-columns: 1fr;
   gap: 36px;
   align-items: end;
   padding: clamp(64px, 9vw, 124px) clamp(22px, 6vw, 88px) clamp(48px, 7vw, 86px);
