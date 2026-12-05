@@ -1,18 +1,29 @@
-# 私人唱片档案 · Arcade Fire《Funeral》
+# 私人唱片档案
 
-Arcade Fire 首张专辑《Funeral》的静态视觉与音乐档案，包含封面设计、乐队背景、创作故事、音乐风格、曲目、评论与个人评价。
+按专辑独立归档的静态音乐网站与资料库。仓库根目录只保留共享入口、部署配置和本说明。
 
-线上访问：https://mzylxh.github.io/music-album-archive/
+## 当前专辑
 
-本地预览：直接打开 `index.html`，或在项目目录启动任意静态文件服务器。
+- [Arcade Fire - Funeral](./arcade-fire-funeral/)
+- [Olivia Rodrigo - you seem pretty sad for a girl so in love](./olivia-rodrigo-you-seem-pretty-sad/)
 
-发布方式：GitHub Pages，`master` 分支根目录。
+## 目录约定
+
+每张专辑使用独立文件夹，并按需设置以下分类：
+
+- content/：可直接编辑的网站文字母稿
+- design/：设计规范与交互说明
+- site/：可部署的 HTML、CSS 与 JavaScript
+- assets/：封面、现场照与其它视觉素材
+- research/：资料汇总、作品分析和制作信息
+- references/：来源索引与引用链接
+- notes/private/：用户的私人修改记录，不提交到公开仓库
 
 ## 发布规则
 
-每次修改都必须同步两处：
+每次网站修改都必须同步两处：
 
-1. 内部站点：`D:\工具\音乐专辑网站`
+1. 内部站点：D:\工具\音乐专辑网站
 2. 公开站点：https://mzylxh.github.io/music-album-archive/
 
-发布流程：修改内容母稿与网页 → 本地验收 → 提交 `master` → 推送 `github` → 检查 GitHub Pages。
+发布流程：修改内容母稿与网页 → 本地验收 → 提交 master → 推送 github → 检查 GitHub Pages。

@@ -1,6 +1,6 @@
 # Arcade Fire《Funeral》网站内容母稿
 
-> 版本：1.3
+> 版本：1.4
 >
 > 同步基准：2026-12-05
 >
@@ -431,8 +431,8 @@ Win Butler 和 Chassagne 轮流承担主唱，其他成员在关键位置加入�
 
 内容确认后，请让 Codex 按照本文件更新：
 
-- 主页面 `index.html`
-- 曲目与评分数据 `site.js`
-- 风格词典 `music-styles/index.html`
-- 设计记录 `funeral-design-spec.md`
+- 主页面 `site/index.html`
+- 曲目与评分数据 `site/site.js`
+- 风格词典 `site/music-styles/index.html`
+- 设计记录 `design/funeral-design-spec.md`
 - 提交并推送 `master` 到 `github`，同步更新 GitHub Pages
