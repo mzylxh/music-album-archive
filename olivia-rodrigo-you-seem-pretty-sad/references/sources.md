@@ -34,7 +34,7 @@
 - [Harper’s Bazaar：封面造型与定制刺绣](https://www.harpersbazaar.com/celebrity/latest/a70921137/olivia-rodrigo-third-album-embroidered-briefs-rat-boi-shop/)
 - [The Guardian：部分黑胶压片漏段与版本差异报道](https://www.theguardian.com/music/2026/aug/04/a-pressing-issue-vinyl-albums-riddled-with-mistakes-charli-xcx-olivia-rodrigo)
 - [PetaPixel：封面与 M.I.A. 照片相似性质疑](https://petapixel.com/2026/04/21/olivia-rodrigo-accused-of-copying-photographers-work-for-album-cover/)
-- [Wikimedia Commons：2025 Lollapalooza Argentina 现场照](https://commons.wikimedia.org/wiki/File:Olivia_Rodrigo_-_Lollapalooza_Argentina_Concert_2025_03.jpg)
+- [Wikimedia Commons：Olivia Rodrigo 2023 年形象照](https://commons.wikimedia.org/wiki/File:Olivia_Rodrigo_Theatre_at_Ace_Hotel_10_09_2023_(cropped).jpg)
 
 ### 13.4 评论
 

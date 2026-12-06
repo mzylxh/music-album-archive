@@ -330,7 +330,7 @@
 | 文件 | 用途 | 来源 / 说明 |
 |---|---|---|
 | assets/cover.jpg | 专辑标准封面 | Apple Music artwork；1200×1200 |
-| assets/live-2025.jpg | 艺人现场照片 | Wikimedia Commons，Live Shows & Concerts!，CC BY 3.0 |
+| assets/olivia-rodrigo-portrait-2023.jpg | 艺人形象照 | Wikimedia Commons，Justin Higuchi，CC BY 2.0，2023 |
 | assets/discography/sour.jpg | 《SOUR》视觉对照 | Apple Music artwork |
 | assets/discography/guts.jpg | 《GUTS》视觉对照 | Apple Music artwork |
 | assets/discography/guts-spilled.jpg | 《GUTS (spilled)》视觉对照 | Apple Music artwork |
@@ -338,7 +338,7 @@
 ### 10.1 图片使用注意
 
 - 专辑封面版权归 Olivia Rodrigo、Geffen Records 与相关视觉作者所有，仅用于专辑识别与评论展示。
-- 现场照片必须保留 Commons 页面、作者 “Live Shows & Concerts! Shows y Conciertos en vivo!” 与 CC BY 3.0 署名。
+- 艺人形象照必须保留 Commons 页面、作者 Justin Higuchi 与 CC BY 2.0 署名。
 - 标准封面摄影署名为 Chad Moore，造型团队为 Chloe and Chenelle Delgadillo；艺术指导、平面设计与裙装具体品牌/设计师仍未统一确认。
 - 颜色表来自数字封面的独立取样与 Behind the Covers 色板交叉比对，不应宣称为官方色彩规范。
 
@@ -420,7 +420,7 @@
 - [Harper’s Bazaar：封面造型与定制刺绣](https://www.harpersbazaar.com/celebrity/latest/a70921137/olivia-rodrigo-third-album-embroidered-briefs-rat-boi-shop/)
 - [The Guardian：部分黑胶压片漏段与版本差异报道](https://www.theguardian.com/music/2026/aug/04/a-pressing-issue-vinyl-albums-riddled-with-mistakes-charli-xcx-olivia-rodrigo)
 - [PetaPixel：封面与 M.I.A. 照片相似性质疑](https://petapixel.com/2026/04/21/olivia-rodrigo-accused-of-copying-photographers-work-for-album-cover/)
-- [Wikimedia Commons：2025 Lollapalooza Argentina 现场照](https://commons.wikimedia.org/wiki/File:Olivia_Rodrigo_-_Lollapalooza_Argentina_Concert_2025_03.jpg)
+- [Wikimedia Commons：Olivia Rodrigo 2023 年形象照](https://commons.wikimedia.org/wiki/File:Olivia_Rodrigo_Theatre_at_Ace_Hotel_10_09_2023_(cropped).jpg)
 
 ### 13.4 评论
 

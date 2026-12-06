@@ -1,8 +1,8 @@
 # Arcade Fire《Funeral》网站内容母稿
 
-> 版本：1.4
+> 版本：1.5
 >
-> 同步基准：2026-12-05
+> 同步基准：2026-12-06
 >
 > 发布范围：内部站点与 GitHub Pages 必须同步。
 >
@@ -22,7 +22,7 @@
 
 - 浏览器标题：Arcade Fire《Funeral》专辑档案
 - 页面描述：Arcade Fire《Funeral》专辑档案：封面设计、乐队背景、创作故事、音乐风格、逐曲分析、乐评与个人评分。
-- 页头品牌：私人唱片档案 · No. 01
+- 页头品牌：唱片档案 · No. 01
 - 跳至正文链接：跳至正文
 - 主导航：视觉设计｜乐队背景｜创作故事｜音乐风格｜曲目｜乐评｜私人评价｜风格词典
 - 首屏小标题：Arcade Fire
@@ -53,8 +53,8 @@
 
 - 章节编号：02
 - 章节标题：乐队背景
-- 现场照片替代文本：Arcade Fire 于2005年在斯德哥尔摩 Debaser 演出的黑白现场照片。
-- 现场照片图注：Arcade Fire live at Debaser, Stockholm · 2005 Photo: Andersju · [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Arcade_Fire_live_20050315.ext.jpg)
+- 乐队形象照替代文本：Arcade Fire 乐队在纽约 United Palace Theater 演出，多位成员正在演奏。
+- 乐队形象照图注：Arcade Fire at United Palace Theater, New York · 2007｜Photo: Tammy Lo｜[CC BY 2.0](https://commons.wikimedia.org/wiki/File:The_Arcade_Fire.jpg)
 
 ### 乐队正文一
 
@@ -337,19 +337,19 @@ Win Butler 和 Chassagne 轮流承担主唱，其他成员在关键位置加入�
 - [Metacritic — Funeral Critic Reviews](https://www.metacritic.com/music/funeral/arcade-fire/critic-reviews/)
 - [The Guardian — Arcade Fire, Funeral](https://www.theguardian.com/music/2005/feb/25/popandrock.shopping2)
 - [Drowned in Sound — Album Review: Arcade Fire – Funeral](https://www.drownedinsound.org/archive-album-review-arcade-fire-funeral-11169/)
-- [Wikimedia Commons — Arcade Fire live at Debaser, Stockholm (Andersju, CC BY-SA 3.0)](https://commons.wikimedia.org/wiki/File:Arcade_Fire_live_20050315.ext.jpg)
+- [Wikimedia Commons — Arcade Fire at United Palace Theater, New York (Tammy Lo, CC BY 2.0)](https://commons.wikimedia.org/wiki/File:The_Arcade_Fire.jpg)
 - [Cover Art Archive — Arcade Fire album artwork thumbnails](https://coverartarchive.org/)
 
 ## 09 音乐风格词典页
 
 - 浏览器标题：音乐风格词典｜Arcade Fire《Funeral》
 - 页面描述：《Funeral》专辑档案的音乐风格词典：chamber pop、baroque pop、art rock、choral music、Québec chanson 与 post-punk。
-- 页头品牌：私人唱片档案 · Style Index
+- 页头品牌：唱片档案 · Style Index
 - 页面导航：返回专辑｜Chamber pop｜Baroque pop｜Art rock｜Choral music｜Québec chanson｜Post-punk
 - 首屏英文标签：Music Styles / Reference Index
 - 首屏主标题：Music Styles
 - 风格条目索引：Chamber pop｜Baroque pop｜Art rock｜Choral music｜Québec chanson｜Post-punk
-- 风格词典页页脚：私人唱片档案 · Style Index｜Arcade Fire · Funeral · 2004–2026
+- 风格词典页页脚：唱片档案 · Style Index｜Arcade Fire · Funeral · 2004–2026
 
 ### Chamber pop / 室内流行
 
@@ -410,7 +410,7 @@ Win Butler 和 Chassagne 轮流承担主唱，其他成员在关键位置加入�
 ## 10 图片替代文本与全站辅助文案
 
 - 图片 1（assets/funeral-cover.jpg）：Arcade Fire《Funeral》专辑封面：一只手握着羽毛笔，周围环绕墨绿色藤蔓。
-- 图片 2（assets/arcade-fire-live-2005.jpg）：Arcade Fire 于2005年在斯德哥尔摩 Debaser 演出的黑白现场照片。
+- 图片 2（assets/arcade-fire-band-2007.jpg）：Arcade Fire 乐队在纽约 United Palace Theater 演出，多位成员正在演奏。
 - 图片 3（assets/funeral-cover.jpg）：Funeral 专辑封面
 - 图片 4（assets/neon-bible.jpg）：Neon Bible 专辑封面
 - 图片 5（assets/the-suburbs.jpg）：The Suburbs 专辑封面
@@ -419,7 +419,7 @@ Win Butler 和 Chassagne 轮流承担主唱，其他成员在关键位置加入�
 - 图片 8（assets/we.jpg）：WE 专辑封面
 - JavaScript 禁用提示：逐曲档案需要启用 JavaScript 才能切换。
 - 回到顶部：回到顶部 ↑
-- 页脚主文：私人唱片档案 · No. 01｜Arcade Fire · Funeral · 2004–2026
+- 页脚主文：唱片档案 · No. 01｜Arcade Fire · Funeral · 2004–2026
 
 ## 11 修改备注
 
