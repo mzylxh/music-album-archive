@@ -16,3 +16,7 @@
 1. 用户提供真实评分与第一人称总评。
 2. 写入 `../site/site.js` 的 `AUTHOR_EVALUATION` 并补充页面文字。
 3. 完成最终复验后同步内部站点和 GitHub Pages。
+
+## 共享风格词典
+
+风格分类、定义与代表作品统一维护在 ../../music-styles/content.md，网页入口为 ../../music-styles/index.html。

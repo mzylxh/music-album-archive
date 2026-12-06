@@ -169,6 +169,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   text-decoration: none;
   border-bottom: 1px solid transparent;
 }
+.site-nav .nav-home { color: var(--rose-deep); font-weight: 600; }
+
 .site-nav a:hover,
 .site-nav a[aria-current="location"] { color: var(--rose-deep); border-color: currentColor; }
 

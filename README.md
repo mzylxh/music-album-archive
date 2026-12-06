@@ -19,6 +19,11 @@
 - references/：来源索引与引用链接
 - notes/private/：用户的私人修改记录，不提交到公开仓库
 
+共享目录：
+
+- music-styles/：所有专辑共用的音乐风格词典，先按 Rock、Pop、Folk & Chanson、Choral & Vocal 分类。
+- music-styles/content.md：共享词条正文。
+
 ## 发布规则
 
 每次网站修改都必须同步两处：

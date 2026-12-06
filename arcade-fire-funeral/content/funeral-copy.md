@@ -1,6 +1,6 @@
 # Arcade Fire《Funeral》网站内容母稿
 
-> 版本：1.5
+> 版本：1.6
 >
 > 同步基准：2026-12-06
 >
@@ -340,73 +340,12 @@ Win Butler 和 Chassagne 轮流承担主唱，其他成员在关键位置加入�
 - [Wikimedia Commons — Arcade Fire at United Palace Theater, New York (Tammy Lo, CC BY 2.0)](https://commons.wikimedia.org/wiki/File:The_Arcade_Fire.jpg)
 - [Cover Art Archive — Arcade Fire album artwork thumbnails](https://coverartarchive.org/)
 
-## 09 音乐风格词典页
+## 09 共享音乐风格词典
 
-- 浏览器标题：音乐风格词典｜Arcade Fire《Funeral》
-- 页面描述：《Funeral》专辑档案的音乐风格词典：chamber pop、baroque pop、art rock、choral music、Québec chanson 与 post-punk。
-- 页头品牌：唱片档案 · Style Index
-- 页面导航：返回专辑｜Chamber pop｜Baroque pop｜Art rock｜Choral music｜Québec chanson｜Post-punk
-- 首屏英文标签：Music Styles / Reference Index
-- 首屏主标题：Music Styles
-- 风格条目索引：Chamber pop｜Baroque pop｜Art rock｜Choral music｜Québec chanson｜Post-punk
-- 风格词典页页脚：唱片档案 · Style Index｜Arcade Fire · Funeral · 2004–2026
-
-### Chamber pop / 室内流行
-
-- 词条锚点：chamber-pop
-- 索引：01 / Style
-- 定义段 1：**室内乐配器**。它常使用弦乐、钢琴、木管或小型合奏，强调细致的编曲、声部层次和相对亲密的听感。
-- 定义段 2：**室内乐骨架**：钢琴和弦乐可以从歌曲开头独自建立空间，再被鼓、贝斯和多人声逐步填满。它使专辑既能保留私人房间的尺度，也能向大型合唱扩张。
-- 听感特征：小型合奏、弦乐与钢琴、清晰声部、动态渐强。
-- 从这些曲目开始：*Neighborhood #1 (Tunnels)*、*Crown of Love*、*In the Backseat*。
-
-### Baroque pop / 巴洛克流行
-
-- 词条锚点：baroque-pop
-- 索引：02 / Style
-- 定义段 1：**装饰性编曲**，常带有戏剧化的段落变化。它追求稠密、精致、带古典色彩的声响，同时保留歌曲本身的可唱性。
-- 定义段 2：**现场乐队**：弦乐可以变得宽大，铜管、手风琴和键盘也会同时挤入编曲。巴洛克式的装饰在这里推动情绪升级和集体感。
-- 听感特征：华丽弦乐、装饰性旋律、戏剧化段落、密度较高的合奏。
-- 从这些曲目开始：*Neighborhood #1 (Tunnels)*、*Crown of Love*、*Wake Up*。
-
-### Art rock / 艺术摇滚
-
-- 词条锚点：art-rock
-- 索引：03 / Style
-- 定义段 1：**概念化**。编曲、录音、现场呈现和整体概念都可能成为作品的一部分，歌曲结构也常脱离标准主歌—副歌模板。
-- 定义段 2：**专辑结构**、组件式的编排、突然的节奏变化和视觉上高度统一的封面世界。它的复杂度来自突然进入的声部、变化的动态和反复出现的主题，这些元素共同承担叙事。
-- 听感特征：概念化结构、戏剧性动态、非标准段落、编曲和视觉共同参与表达。
-- 从这些曲目开始：*Neighborhood #2 (Laika)*、*Neighborhood #3 (Power Out)*、*Rebellion (Lies)*。
-
-### Choral music / 合唱音乐
-
-- 词条锚点：choral-music
-- 索引：04 / Style
-- 定义段 1：**多人声部**，声音可以同度齐唱，也可以按和声分层。重点落在群体音色、呼吸、共振和共同进入的瞬间，单一主唱的个人表现退到集体之后。
-- 定义段 2：**群体人声**：多名成员在副歌、呼喊段和结尾处一起进入，让音乐从个人陈述变成集体事件。这种群体人声既像现场乐队的齐唱，也像一场非宗教的仪式。
-- 听感特征：多人声部、齐唱与和声、群体呼吸、宽阔的共振空间。
-- 从这些曲目开始：*Wake Up*、*Rebellion (Lies)*、*Haïti*。
-
-### Québec chanson / 魁北克香颂
-
-- 词条锚点：quebec-chanson
-- 索引：05 / Style
-- 定义段 1：**法语歌曲**，常与民谣、流行和歌手—词曲作者（auteur-compositeur-interprète）的表达方式相连。声音通常让歌词和语气占据重要位置。
-- 定义段 2：**法语背景**，Régine Chassagne 的法语背景、法语标题和部分演唱仍把这一传统带入专辑的声场。它让《Funeral》的某些段落带有法语歌曲的轻快或亲密语气，也让专辑的地方性更加具体。
-- 听感特征：法语歌词、旋律中心、叙事性、与民谣和流行歌曲传统的联系。
-- 从这些曲目开始：*Une année sans lumière*、*Haïti*。
-
-### Post-punk / 后朋克
-
-- 词条锚点：post-punk
-- 索引：06 / Style
-- 定义段 1：**紧张节奏**，常以紧张的节奏、棱角分明的吉他和贝斯、简洁但不安定的编曲以及强烈的演唱姿态为特征。它也常与舞曲节拍、合成器和艺术学校式的实验精神结合。
-- 定义段 2：**速度与不安**，也保留了身体性的热度。快速咬字、推进感强的鼓与吉他、突然加速的段落，以及可以跟着动的节拍，让专辑的悲伤始终带着身体性。
-- 听感特征：紧张节奏、棱角吉他与贝斯、快速人声、不可预测的段落变化。
-- 从这些曲目开始：*Neighborhood #2 (Laika)*、*Neighborhood #3 (Power Out)*、*Rebellion (Lies)*。
-
-- 返回入口：← 返回《Funeral》的音乐风格章节
-
+- 全站入口：`../../music-styles/index.html`
+- 词条源文件：`../../music-styles/content.md`
+- 大类别：Rock｜Pop｜Folk & Chanson｜Choral & Vocal
+- 具体词条与代表作品在共享词典中统一维护。
 ## 10 图片替代文本与全站辅助文案
 
 - 图片 1（assets/funeral-cover.jpg）：Arcade Fire《Funeral》专辑封面：一只手握着羽毛笔，周围环绕墨绿色藤蔓。
@@ -433,6 +372,6 @@ Win Butler 和 Chassagne 轮流承担主唱，其他成员在关键位置加入�
 
 - 主页面 `site/index.html`
 - 曲目与评分数据 `site/site.js`
-- 风格词典 `site/music-styles/index.html`
+- 共享风格词典 `../../music-styles/index.html`
 - 设计记录 `design/funeral-design-spec.md`
 - 提交并推送 `master` 到 `github`，同步更新 GitHub Pages

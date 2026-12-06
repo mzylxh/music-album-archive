@@ -1,6 +1,6 @@
 # Olivia Rodrigo《you seem pretty sad for a girl so in love》网站文字稿
 
-> 状态：文字稿 v1.1（私人评价待本人填写）  
+> 状态：文字稿 v1.2（私人评价待本人填写）  
 > 日期：2026-12-06  
 > 依据：research-dossier.md、TIDAL credits、Apple Music、Pitchfork、The Guardian、Harper's Bazaar、Dazed 等公开资料。  
 > 编辑原则：第三人称编辑写作；事实与判断分开；每段只突出一个短关键词；不为了加粗而改写语序；不虚构个人评分与经历。
@@ -338,38 +338,12 @@ NPR Music 的 Hazel Cills 给出更保留的判断：她认为前半段有情节
 
 ---
 
-## 08 音乐风格词典
+## 08 共享音乐风格词典
 
-### synth-pop
-
-以合成器、鼓机编程和清晰副歌为核心，强调电子音色与人声旋律的直接咬合。它既可以服务舞曲，也能在慢速段落里制造冷色调。本专辑把这种声音放在热恋与重新振作的两端，并让真鼓、弦乐或现场吉他进入电子编曲，保留机器节奏与人工演奏之间的细小摩擦。代表曲目有 *drop dead*、*maggots for brains* 和 *expectations*。
-
-### dream pop
-
-通过模糊音色、混响、层叠人声和缓慢展开的空间感削弱节拍轮廓，让人声像从混响里浮出来。它在本专辑中更多出现在关系变得不确定的段落，和 synth-pop 的清晰轮廓交替出现，代表曲目有 *honeybee*、*purple* 和 *the cure*。
-
-### new wave
-
-延续 post-punk 的紧张感，同时加强合成器、舞曲节拍和可唱的副歌。1980 年代新浪潮是本专辑最重要的声音参照之一，它把合成器的冷色与摇滚乐队的现场推进接在一起，代表曲目有 *drop dead*、*maggots for brains* 和 *expectations*。
-
-### indie rock
-
-以吉他、贝斯、鼓和现场合奏为主体，编曲保留乐队演奏的颗粒感。本专辑用它承载较完整的歌曲结构，并让吉他与鼓组在副歌处保留真实的合奏起伏，代表曲目有 *u + me = <3*、*my way* 和 *cigarette smoke*。
-
-### jangle pop
-
-依靠清亮、带金属感的吉他分解和弦与旋律化贝斯推进，听感比 post-punk 更明亮。这种声音与 1980 年代学院摇滚关系紧密，在 *maggots for brains* 和 *u + me = <3* 中保留轻快表面，同时维持吉他的紧张度；轻与紧的落差也是专辑前半段的重要情绪来源。
-
-### post-punk
-
-强调紧凑节奏、棱角分明的吉他和贝斯、克制的音色与不安定的空间。它进入本专辑后，把甜美的恋爱叙述推向更冷、更警觉的方向；吉他、贝斯和鼓组经常保持克制的重复，让人声的焦虑更突出，代表曲目有 *maggots for brains*、*the cure* 和 *expectations*。
-
-### baroque pop
-
-使用钢琴、弦乐、戏剧化段落与装饰性旋律，把私人叙事推成更完整的室内乐场景。本专辑主要用它处理关系的判断和收束，把弦乐、钢琴与多人声放进同一段缓慢扩张的结构里，代表曲目有 *honeybee*、*what's wrong with me* 和 *cigarette smoke*。
-
----
-
+- 全站入口：`../../music-styles/index.html`
+- 词条源文件：`../../music-styles/content.md`
+- 大类别：Rock｜Pop｜Folk & Chanson｜Choral & Vocal
+- 具体词条与代表作品在共享词典中统一维护。
 ## 09 来源与资料
 
 - [Apple Music：标准专辑](https://music.apple.com/us/album/you-seem-pretty-sad-for-a-girl-so-in-love/6779097512)

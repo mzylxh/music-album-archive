@@ -3,18 +3,19 @@
 ## 当前状态
 
 - 公开可核实资料已收集完成。
-- 网站文字稿 v1.0 已完成，位于 `content/website-copy.md`。
+- 网站文字稿 v1.2 已完成，位于 `content/website-copy.md`。
 - 响应式网站已建立，入口为 `site/index.html`。
 - 私人评价保留本人评分与第一人称正文待填。
 
 ## 分类
 
-- `site/`：正式页面、样式、交互与音乐风格词典
+- `site/`：正式页面、样式与交互
+- `../../music-styles/`：全站共享音乐风格词典
 - `content/website-copy.md`：网站正式文字稿
 - `design/olivia-design-spec.md`：视觉系统、页面结构与交互规范
 - `research/research-dossier.md`：完整研究母稿
 - `references/sources.md`：来源索引
-- `assets/`：专辑封面、现场照、前作封面与站点图标
+- `assets/`：专辑封面、艺人形象照、前作封面与站点图标
 
 ## 本地预览
 
