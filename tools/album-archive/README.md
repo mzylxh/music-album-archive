@@ -23,6 +23,9 @@
 
 # 只做发布前构建检查，不提交或推送
 .\tools\album.ps1 publish -Slug "slug" --dry-run
+
+# 继续中断的 Codex 研究/写作阶段
+.\tools\album.ps1 resume -Slug "slug"
 ```
 
 `new` 默认调用 Codex CLI 两轮：研究资料和编辑文字稿。不会自动发布。

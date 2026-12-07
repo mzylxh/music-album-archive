@@ -273,10 +273,31 @@ def render_template(text: str, values: dict[str, Any]) -> str:
 
 
 def find_codex() -> str:
+    configured = os.environ.get("ALBUM_CODEX", "").strip()
+    if configured and Path(configured).is_file():
+        return configured
     path = shutil.which("codex")
-    if not path:
-        raise PipelineError("找不到 Codex CLI，请确认 codex 在 PATH 中。")
-    return path
+    if path:
+        return path
+    candidates: list[Path] = []
+    for base in (Path(os.environ.get("ProgramFiles", r"C:\Program Files")) / "WindowsApps", Path(os.environ.get("LOCALAPPDATA", "")) / "Microsoft" / "WindowsApps"):
+        if base.exists():
+            candidates.extend(base.glob("OpenAI.Codex_*/app/resources/codex.exe"))
+            candidates.extend(base.glob("codex.exe"))
+    if candidates:
+        return str(max(candidates, key=lambda item: item.stat().st_mtime))
+    try:
+        package = subprocess.run(
+            ["powershell.exe", "-NoProfile", "-Command", "(Get-AppxPackage -Name 'OpenAI.Codex' | Sort-Object Version -Descending | Select-Object -First 1).InstallLocation"],
+            capture_output=True, text=True, timeout=15
+        )
+        location = package.stdout.strip()
+        candidate = Path(location) / "app" / "resources" / "codex.exe"
+        if candidate.is_file():
+            return str(candidate)
+    except Exception:
+        pass
+    raise PipelineError("找不到 Codex CLI。请把 codex.exe 加入 PATH，或设置 ALBUM_CODEX 环境变量。")
 
 
 def run_codex(stage: str, album_dir: Path, prompt_path: Path, values: dict[str, Any]) -> None:
@@ -634,10 +655,39 @@ def build_root_index(include_slug: str | None = None) -> None:
     write_text(ROOT / "index.html", page)
 
 
+def continue_album(slug: str) -> None:
+    album_dir, entry, _ = resolve(slug)
+    state = load_json(state_path(album_dir), {}) or {}
+    stage = state.get("stage", "scaffold")
+    if stage == "draft":
+        print(f"已有文字稿：{album_dir / 'content' / 'website-copy.md'}")
+        print("不会覆盖已有内容。编辑后运行 preview。")
+        return
+    if stage not in {"scaffold", "research"}:
+        raise PipelineError(f"当前阶段是 {stage}，不能继续生成文字稿。")
+    values = {"ARTIST": entry["artist"], "ALBUM": entry["album"], "YEAR": entry.get("year") or "待补", "SLUG": slug, "ROOT": str(ROOT), "CURRENT_DATE": now_iso()[:10]}
+    if stage == "scaffold":
+        run_codex("research", album_dir, PROMPTS / "research.md", values)
+        write_state(album_dir, stage="research")
+        stage = "research"
+    if stage == "research":
+        run_codex("editorial", album_dir, PROMPTS / "editorial.md", values)
+        write_state(album_dir, stage="draft")
+    print(f"文字稿已完成：{album_dir / 'content' / 'website-copy.md'}")
+
+
 def run_new(args: argparse.Namespace) -> None:
     artist, album = args.artist.strip(), args.album.strip()
     manifest = load_manifest()
     slug = slugify(artist, album, args.year, args.slug)
+    existing = find_entry(manifest, slug)
+    existing_dir = ROOT / slug
+    if existing and existing_dir.exists() and existing.get("status") == "draft":
+        state = load_json(state_path(existing_dir), {}) or {}
+        if state.get("stage") in {"scaffold", "research", "draft"}:
+            print(f"发现未完成草稿：{slug}，继续现有流程。")
+            continue_album(slug)
+            return
     album_dir = scaffold(artist, album, args.year, slug, manifest)
     values = {"ARTIST": artist, "ALBUM": album, "YEAR": args.year or "待补", "SLUG": slug, "ROOT": str(ROOT), "CURRENT_DATE": now_iso()[:10]}
     if not args.no_ai:
@@ -769,19 +819,7 @@ def status(args: argparse.Namespace) -> None:
 
 
 def resume(args: argparse.Namespace) -> None:
-    album_dir, entry, _ = resolve(args.slug)
-    state = load_json(state_path(album_dir), {}) or {}
-    stage = state.get("stage", "scaffold")
-    values = {"ARTIST": entry["artist"], "ALBUM": entry["album"], "YEAR": entry.get("year") or "待补", "SLUG": args.slug, "ROOT": str(ROOT), "CURRENT_DATE": now_iso()[:10]}
-    if stage == "scaffold":
-        run_codex("research", album_dir, PROMPTS / "research.md", values)
-        write_state(album_dir, stage="research")
-        stage = "research"
-    if stage == "research":
-        run_codex("editorial", album_dir, PROMPTS / "editorial.md", values)
-        write_state(album_dir, stage="draft")
-    print("已恢复到文字稿阶段。编辑 content/website-copy.md 后运行 preview。")
-
+    continue_album(args.slug)
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="唱片档案自动生产线")

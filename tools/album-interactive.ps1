@@ -3,6 +3,32 @@ $ErrorActionPreference = 'Stop'
 $Root = Split-Path -Parent $PSScriptRoot
 $Wrapper = Join-Path $PSScriptRoot 'album.ps1'
 
+# Windows PowerShell 5.1 may not inherit the Codex app PATH.
+$codex = Get-Command codex -ErrorAction SilentlyContinue
+if ($codex) {
+    $env:ALBUM_CODEX = $codex.Source
+} else {
+    $package = Get-AppxPackage -Name 'OpenAI.Codex' -ErrorAction SilentlyContinue |
+        Sort-Object Version -Descending |
+        Select-Object -First 1
+    if ($package) {
+        $candidate = Join-Path $package.InstallLocation 'app\resources\codex.exe'
+        if (Test-Path -LiteralPath $candidate) {
+            $env:ALBUM_CODEX = $candidate
+            $env:PATH = (Split-Path -Parent $candidate) + ';' + $env:PATH
+        }
+    }
+    if (-not $env:ALBUM_CODEX) {
+        $codexCandidate = Get-ChildItem -Path 'C:\Program Files\WindowsApps\OpenAI.Codex_*\app\resources\codex.exe' -ErrorAction SilentlyContinue |
+            Sort-Object LastWriteTime -Descending |
+            Select-Object -First 1
+        if ($codexCandidate) {
+            $env:ALBUM_CODEX = $codexCandidate.FullName
+            $env:PATH = (Split-Path -Parent $codexCandidate.FullName) + ';' + $env:PATH
+        }
+    }
+}
+
 function Invoke-AlbumCommand {
     param([string[]]$CommandArgs)
     & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $Wrapper @CommandArgs
@@ -79,6 +105,13 @@ function Publish-Album {
     Invoke-AlbumCommand @('publish', '-Slug', $slug)
 }
 
+function Resume-Album {
+    Write-Host ''
+    Write-Host '— 继续未完成专辑 —' -ForegroundColor Cyan
+    $slug = Read-Required '专辑 slug（Radiohead 草稿为 radiohead-ok-computer）：'
+    Invoke-AlbumCommand @('resume', '-Slug', $slug)
+}
+
 function Show-Status {
     Write-Host ''
     Write-Host '--- 查看状态 ---' -ForegroundColor Cyan
@@ -97,6 +130,7 @@ while ($true) {
     Write-Host '3  录入私人评分'
     Write-Host '4  发布到 GitHub Pages'
     Write-Host '5  查看专辑状态'
+    Write-Host '6  继续未完成专辑'
     Write-Host '0  退出'
     $choice = (Read-Host '选择操作').Trim()
     try {
@@ -106,6 +140,7 @@ while ($true) {
             '3' { Rate-Album }
             '4' { Publish-Album }
             '5' { Show-Status }
+            '6' { Resume-Album }
             '0' { break }
             default { Write-Host '请输入 0–5。' -ForegroundColor Yellow }
         }
