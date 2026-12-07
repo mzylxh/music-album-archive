@@ -306,13 +306,40 @@ def run_codex(stage: str, album_dir: Path, prompt_path: Path, values: dict[str, 
     log_path.parent.mkdir(exist_ok=True)
     command = [find_codex(), "exec", "-C", str(album_dir), "-s", "workspace-write", "--output-last-message", str(album_dir / "content" / ".codex-last.md"), prompt]
     print(f"[Codex] {stage} 开始，日志：{log_path}")
+    print("[Codex] 研究和写作可能需要几分钟；窗口会持续显示进度，请不要关闭。", flush=True)
+    started = time.monotonic()
     try:
-        result = subprocess.run(command, cwd=str(album_dir), text=True, capture_output=True, timeout=3600)
-    except subprocess.TimeoutExpired as error:
-        raise PipelineError(f"Codex {stage} 超时，可运行 resume。") from error
-    write_text(log_path, result.stdout + "\n--- STDERR ---\n" + result.stderr)
-    if result.returncode:
-        raise PipelineError(f"Codex {stage} 失败，退出码 {result.returncode}，查看 {log_path}")
+        with log_path.open("w", encoding="utf-8") as log_handle:
+            process = subprocess.Popen(
+                command, cwd=str(album_dir), stdout=log_handle, stderr=subprocess.STDOUT,
+                text=True
+            )
+            last_tick = -1
+            while process.poll() is None:
+                elapsed = int(time.monotonic() - started)
+                if elapsed >= 3600:
+                    process.terminate()
+                    raise PipelineError(f"Codex {stage} 超时。日志：{log_path}")
+                tick = elapsed // 10
+                if tick != last_tick:
+                    print(f"[Codex] {stage} 进行中：{elapsed} 秒", flush=True)
+                    last_tick = tick
+                time.sleep(1)
+            code = process.returncode
+    except KeyboardInterrupt:
+        try:
+            process.terminate()
+        except Exception:
+            pass
+        print(f"[Codex] {stage} 已中断；重新运行 resume 可继续。", flush=True)
+        raise
+    if code:
+        tail = read_text(log_path).splitlines()[-12:]
+        print(f"[Codex] {stage} 失败，退出码 {code}。日志尾部：", flush=True)
+        for line in tail:
+            print(line)
+        raise PipelineError(f"Codex {stage} 失败，日志：{log_path}")
+    print(f"[Codex] {stage} 完成。", flush=True)
 
 
 def scaffold(artist: str, album: str, year: str | None, slug: str, manifest: dict[str, Any]) -> Path:
