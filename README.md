@@ -42,3 +42,7 @@
 ```
 
 它会先产出 `content/website-copy.md`，不会自动推送。详细命令见 [tools/album-archive/README.md](./tools/album-archive/README.md)。
+
+## 双击启动
+
+双击根目录的 `启动专辑生产线.bat`，可通过菜单新建、预览、评分、发布或查看专辑状态。
