@@ -1,0 +1,62 @@
+# 专辑自动生产线
+
+这个目录是“唱片档案”的可复用自动化入口。它负责创建新专辑目录、调用 Codex 完成公开资料研究与文字稿、解析固定 Markdown、生成响应式静态页面，并在明确发布命令后提交到 GitHub。
+
+## 命令
+
+```powershell
+# 1. 新建专辑：会创建目录、研究资料并生成文字稿
+.\tools\album.ps1 new -Artist "歌手" -Album "专辑" -Year 2026
+
+# 2. 编辑
+# content/website-copy.md
+
+# 3. 检查与本地生成
+.\tools\album.ps1 validate -Slug "slug"
+.\tools\album.ps1 preview -Slug "slug"
+
+# 4. 录入私人评价（可选）
+.\tools\album.ps1 rate -Slug "slug" --scores 4,5,4,5,4,4,3,5 --summary "总述"
+
+# 5. 确认后发布
+.\tools\album.ps1 publish -Slug "slug"
+
+# 只做发布前构建检查，不提交或推送
+.\tools\album.ps1 publish -Slug "slug" --dry-run
+```
+
+`new` 默认调用 Codex CLI 两轮：研究资料和编辑文字稿。不会自动发布。
+
+## 目录与职责
+
+- `album.ps1`：唯一 PowerShell 入口，调用共享 Python。
+- `album_pipeline.py`：无第三方依赖的编排、解析、生成和发布逻辑。
+- `templates/website-copy.template.md`：固定八段式文字母稿。
+- `templates/site.template.*`：统一响应式网站模板。
+- `prompts/`：研究和编辑阶段的 Codex 指令。
+- `schemas/`：状态与主题配置的 JSON Schema。
+- `albums/manifest.json`：首页专辑清单。Funeral 与 Olivia 以 legacy 条目登记，页面不被改写。
+
+## 数据约定
+
+`content/website-copy.md` 是唯一人工编辑源。构建时会从它解析：
+
+- 00 首屏与页面元数据
+- 01 视觉设计
+- 02 艺人背景
+- 03 创作故事
+- 04 音乐风格、表现内容、情感与价值观
+- 05 曲目：元素、表达、文学、衔接
+- 06 乐评
+- 07 私人评价
+- 08 资料来源
+
+`research/research-dossier.md`、`references/sources.md`、`assets/manifest.json` 和 `design/theme.json` 是研究与生成辅助文件。页面不会直接读取它们。
+
+## 发布门禁
+
+- 缺少专辑名、年份、曲目或四段字段时，`publish` 会停止。
+- 资料不足时允许生成短版页面，但会保留缺口提示。
+- 私人评价可以为空，`rate` 后再重新预览与发布。
+- 新出现的音乐风格会先进入待审核状态；发布前需要你确认。
+- 公开站始终从当前仓库的 `github/master` 部署，提交和推送只在 `publish` 中发生。

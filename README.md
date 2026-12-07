@@ -32,3 +32,13 @@
 2. 公开站点：https://mzylxh.github.io/music-album-archive/
 
 发布流程：修改内容母稿与网页 → 本地验收 → 提交 master → 推送 github → 检查 GitHub Pages。
+
+## 自动生产线
+
+新专辑使用：
+
+```powershell
+.\tools\album.ps1 new -Artist "歌手" -Album "专辑"
+```
+
+它会先产出 `content/website-copy.md`，不会自动推送。详细命令见 [tools/album-archive/README.md](./tools/album-archive/README.md)。

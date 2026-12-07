@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Album theme",
+  "type": "object",
+  "required": [
+    "active",
+    "palette",
+    "fonts"
+  ],
+  "properties": {
+    "active": {
+      "enum": [
+        "paper",
+        "editorial",
+        "nocturnal"
+      ]
+    },
+    "palette": {
+      "type": "object"
+    },
+    "fonts": {
+      "type": "object"
+    }
+  }
+}

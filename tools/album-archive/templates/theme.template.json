@@ -1,0 +1,28 @@
+{
+  "presets": [
+    "paper",
+    "editorial",
+    "nocturnal"
+  ],
+  "active": "editorial",
+  "palette": {
+    "paper": "#F8F4ED",
+    "ink": "#27201E",
+    "inkSoft": "#655E59",
+    "accent": "#A45F53",
+    "accentSoft": "#E2A68C",
+    "highlight": "#F9BAA5",
+    "mist": "#DFE9EC",
+    "wash": "#EEF4F5"
+  },
+  "fonts": {
+    "display": "Bodoni Moda",
+    "editorial": "Instrument Serif",
+    "serifCn": "Noto Serif SC",
+    "body": "Noto Sans SC",
+    "mono": "IBM Plex Mono"
+  },
+  "cover": "assets/cover.jpg",
+  "artist": "assets/artist.jpg",
+  "sourceNotes": ""
+}

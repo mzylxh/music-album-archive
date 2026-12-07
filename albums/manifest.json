@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "albums": [
+    {
+      "slug": "arcade-fire-funeral",
+      "artist": "Arcade Fire",
+      "album": "Funeral",
+      "year": 2004,
+      "index": 1,
+      "status": "published",
+      "kind": "legacy",
+      "path": "arcade-fire-funeral/site/index.html",
+      "cover": "arcade-fire-funeral/assets/funeral-cover.jpg",
+      "coverAlt": "Arcade Fire《Funeral》专辑封面",
+      "accent": "#263D28"
+    },
+    {
+      "slug": "olivia-rodrigo-you-seem-pretty-sad",
+      "artist": "Olivia Rodrigo",
+      "album": "you seem pretty sad for a girl so in love",
+      "year": 2026,
+      "index": 2,
+      "status": "published",
+      "kind": "legacy",
+      "path": "olivia-rodrigo-you-seem-pretty-sad/site/index.html",
+      "cover": "olivia-rodrigo-you-seem-pretty-sad/assets/cover.jpg",
+      "coverAlt": "Olivia Rodrigo 倒挂在秋千上的专辑封面",
+      "accent": "#A45F53"
+    }
+  ]
+}

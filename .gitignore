@@ -5,3 +5,8 @@ Thumbs.db
 desktop.ini
 .DS_Store
 olivia-design-spec.md
+**/.album-state.json
+**/logs/
+**/.codex-last.md
+**/__pycache__/
+**/.pytest_cache/

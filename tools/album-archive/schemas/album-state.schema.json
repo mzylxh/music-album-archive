@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Album pipeline state",
+  "type": "object",
+  "required": [
+    "slug",
+    "artist",
+    "album",
+    "stage"
+  ],
+  "properties": {
+    "slug": {
+      "type": "string"
+    },
+    "artist": {
+      "type": "string"
+    },
+    "album": {
+      "type": "string"
+    },
+    "year": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "stage": {
+      "enum": [
+        "scaffold",
+        "research",
+        "draft",
+        "review",
+        "built",
+        "published"
+      ]
+    },
+    "updatedAt": {
+      "type": "string"
+    },
+    "codex": {
+      "type": "object"
+    }
+  }
+}
