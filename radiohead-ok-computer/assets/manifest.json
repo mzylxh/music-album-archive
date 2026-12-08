@@ -1,0 +1,20 @@
+{
+  "cover": {
+    "path": "assets/cover.jpg",
+    "sourceUrl": null,
+    "credit": "Artwork by Stanley Donwood and Thom Yorke; copyright held by original rights holders (Parlophone/EMI and related licensees).",
+    "license": "Copyrighted album artwork; no standalone reuse license verified. Archive display only.",
+    "width": 3000,
+    "height": 3000,
+    "alt": "Radiohead《OK Computer》标准版专辑封面，含道路交叉口拼贴、蓝色图形、黑色 X 与 Lost Child 字样。"
+  },
+  "artist": {
+    "path": "assets/artist.jpg",
+    "sourceUrl": null,
+    "credit": "Composite of Radiohead members Thom Yorke, Jonny Greenwood, Ed O'Brien, Colin Greenwood and Philip Selway; individual photographers unverified.",
+    "license": "Unverified; do not assume CC or public-domain reuse rights.",
+    "width": 5625,
+    "height": 1875,
+    "alt": "Radiohead 五名成员的分格现场肖像，依次以灰、绿、紫、蓝、绿色舞台光照呈现。"
+  }
+}

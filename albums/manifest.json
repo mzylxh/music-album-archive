@@ -26,6 +26,19 @@
       "cover": "olivia-rodrigo-you-seem-pretty-sad/assets/cover.jpg",
       "coverAlt": "Olivia Rodrigo 倒挂在秋千上的专辑封面",
       "accent": "#A45F53"
+    },
+    {
+      "slug": "radiohead-ok-computer",
+      "artist": "Radiohead",
+      "album": "OK Computer",
+      "year": null,
+      "index": 3,
+      "status": "published",
+      "kind": "generated",
+      "path": "radiohead-ok-computer/site/index.html",
+      "cover": "radiohead-ok-computer/assets/cover.jpg",
+      "coverAlt": "Radiohead《OK Computer》专辑封面",
+      "accent": "#047CC4"
     }
   ]
 }

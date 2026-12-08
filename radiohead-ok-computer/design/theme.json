@@ -1,0 +1,22 @@
+{
+  "active": "editorial",
+  "palette": {
+    "paper": "#FCFCFC",
+    "ink": "#0C0C0E",
+    "inkSoft": "#5E7078",
+    "accent": "#047CC4",
+    "accentSoft": "#9CBCCC",
+    "highlight": "#C43A32",
+    "mist": "#C4E4F4",
+    "wash": "#EEF7FA"
+  },
+  "fonts": {
+    "display": "Archivo Black",
+    "editorial": "IBM Plex Mono",
+    "serifCn": "Noto Serif SC",
+    "body": "Noto Sans SC",
+    "mono": "IBM Plex Mono"
+  },
+  "cover": "assets/cover.jpg",
+  "artist": "assets/artist.jpg"
+}

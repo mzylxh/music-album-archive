@@ -12,6 +12,12 @@
 
 代表作品：*Neighborhood #3 (Power Out)*（Arcade Fire）、*maggots for brains*（Olivia Rodrigo）。
 
+### alternative rock / 另类摇滚
+
+以吉他、贝斯和鼓的现场合奏为基础，吸收噪音、电子纹理、实验结构和更复杂的歌曲结构。它保留摇滚乐队的冲击力，也允许旋律、动态和声音空间不断变形。
+
+代表作品：*Paranoid Android*、*Karma Police*、*No Surprises*（Radiohead）。
+
 ### indie rock / 独立摇滚
 
 以吉他、贝斯、鼓的现场合奏为主体，保留独立制作的空间和乐队互动。编曲通常围绕歌曲结构展开，允许颗粒感、松散衔接和较为直接的演唱。
