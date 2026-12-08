@@ -1,18 +1,18 @@
 :root {
   --sky: #C4E4F4;
-  --sky-deep: #5E7078;
-  --sky-pale: #C43A32;
+  --sky-deep: #44545C;
+  --sky-pale: #C4E4F4;
   --sky-wash: #EEF7FA;
   --pink: #9CBCCC;
-  --pink-bright: #C43A32;
+  --pink-bright: #C4E4F4;
   --rose: #9CBCCC;
-  --rose-deep: #047CC4;
+  --rose-deep: #0367A5;
   --cream: #FCFCFC;
   --paper: #FCFCFC;
   --ink: #0C0C0E;
-  --ink-soft: #5E7078;
-  --slate: #5E7078;
-  --gray: #5E7078;
+  --ink-soft: #44545C;
+  --slate: #44545C;
+  --gray: #44545C;
   --line: rgba(39, 32, 30, 0.16);
   --line-light: rgba(234, 227, 217, 0.22);
   --display: "Archivo Black", "Times New Roman", serif;

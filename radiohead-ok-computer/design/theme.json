@@ -3,10 +3,10 @@
   "palette": {
     "paper": "#FCFCFC",
     "ink": "#0C0C0E",
-    "inkSoft": "#5E7078",
-    "accent": "#047CC4",
+    "inkSoft": "#44545C",
+    "accent": "#0367A5",
     "accentSoft": "#9CBCCC",
-    "highlight": "#C43A32",
+    "highlight": "#C4E4F4",
     "mist": "#C4E4F4",
     "wash": "#EEF7FA"
   },
