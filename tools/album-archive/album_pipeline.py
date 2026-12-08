@@ -54,7 +54,7 @@ def now_iso() -> str:
 
 
 def read_text(path: Path) -> str:
-    return path.read_text(encoding="utf-8")
+    return path.read_text(encoding="utf-8-sig")
 
 
 def write_text(path: Path, value: str) -> None:
@@ -300,20 +300,23 @@ def find_codex() -> str:
     raise PipelineError("找不到 Codex CLI。请把 codex.exe 加入 PATH，或设置 ALBUM_CODEX 环境变量。")
 
 
-def run_codex(stage: str, album_dir: Path, prompt_path: Path, values: dict[str, Any]) -> None:
-    prompt = render_template(read_text(prompt_path), values)
+def run_codex_prompt(stage: str, album_dir: Path, prompt: str) -> str:
     log_path = album_dir / "logs" / f"{stage}.log"
+    last_path = album_dir / "content" / ".codex-last.md"
     log_path.parent.mkdir(exist_ok=True)
-    command = [find_codex(), "exec", "-C", str(album_dir), "-s", "workspace-write", "--output-last-message", str(album_dir / "content" / ".codex-last.md"), prompt]
+    command = [find_codex(), "exec", "-C", str(album_dir), "-s", "workspace-write", "--output-last-message", str(last_path)]
     print(f"[Codex] {stage} 开始，日志：{log_path}")
     print("[Codex] 研究和写作可能需要几分钟；窗口会持续显示进度，请不要关闭。", flush=True)
     started = time.monotonic()
     try:
         with log_path.open("w", encoding="utf-8") as log_handle:
             process = subprocess.Popen(
-                command, cwd=str(album_dir), stdout=log_handle, stderr=subprocess.STDOUT,
-                text=True
+                command, cwd=str(album_dir), stdin=subprocess.PIPE, stdout=log_handle,
+                stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace"
             )
+            if process.stdin:
+                process.stdin.write(prompt)
+                process.stdin.close()
             last_tick = -1
             while process.poll() is None:
                 elapsed = int(time.monotonic() - started)
@@ -340,6 +343,71 @@ def run_codex(stage: str, album_dir: Path, prompt_path: Path, values: dict[str, 
             print(line)
         raise PipelineError(f"Codex {stage} 失败，日志：{log_path}")
     print(f"[Codex] {stage} 完成。", flush=True)
+    if not last_path.exists():
+        raise PipelineError(f"Codex {stage} 没有生成最终输出：{last_path}")
+    return read_text(last_path).strip()
+
+
+def run_codex(stage: str, album_dir: Path, prompt_path: Path, values: dict[str, Any]) -> None:
+    prompt = render_template(read_text(prompt_path), values)
+    run_codex_prompt(stage, album_dir, prompt)
+
+
+def clean_generated_markdown(value: str) -> str:
+    value = value.strip()
+    if value.startswith("```"):
+        lines = value.splitlines()
+        if lines and lines[0].startswith("```"):
+            lines = lines[1:]
+        if lines and lines[-1].strip() == "```":
+            lines = lines[:-1]
+        value = "\n".join(lines).strip()
+    marker = value.find("# ")
+    if marker > 0:
+        value = value[marker:].strip()
+    return value
+
+
+def run_editorial(album_dir: Path, values: dict[str, Any]) -> None:
+    copy_path = album_dir / "content" / "website-copy.md"
+    research_path = album_dir / "research" / "research-dossier.md"
+    source_path = album_dir / "references" / "sources.md"
+    theme_path = album_dir / "design" / "theme.json"
+    assets_path = album_dir / "assets" / "manifest.json"
+    prompt = render_template(read_text(PROMPTS / "editorial.md"), values)
+    prompt += f"""
+
+--- CURRENT COPY TEMPLATE ---
+{read_text(copy_path)}
+
+--- RESEARCH DOSSIER ---
+{read_text(research_path)}
+
+--- SOURCE INDEX ---
+{read_text(source_path)}
+
+--- ASSETS MANIFEST ---
+{read_text(assets_path)}
+
+--- THEME ---
+{read_text(theme_path)}
+
+--- OUTPUT CONTRACT ---
+Return ONLY the complete Markdown content for content/website-copy.md.
+Do not use tools. Do not discuss the task. Do not wrap the answer in a code fence.
+Keep the section structure exactly as the current template. Fill verifiable content from the research dossier. Keep private evaluation fields empty. If a section is not supported by the research material, use the existing placeholder form.
+"""
+    generated = clean_generated_markdown(run_codex_prompt("editorial", album_dir, prompt))
+    candidate = album_dir / "logs" / "editorial-copy.candidate.md"
+    write_text(candidate, generated + "\n")
+    model = parse_copy(candidate)
+    issues = critical_issues(validate_model(model, strict=True))
+    if issues:
+        print("[Codex] editorial 返回值未通过结构检查，未覆盖现有母稿：", flush=True)
+        for issue in issues:
+            print(" - " + issue, flush=True)
+        raise PipelineError(f"编辑稿未通过检查，候选文件：{candidate}")
+    write_text(copy_path, generated + "\n")
 
 
 def scaffold(artist: str, album: str, year: str | None, slug: str, manifest: dict[str, Any]) -> Path:
@@ -687,18 +755,29 @@ def continue_album(slug: str) -> None:
     state = load_json(state_path(album_dir), {}) or {}
     stage = state.get("stage", "scaffold")
     if stage == "draft":
-        print(f"已有文字稿：{album_dir / 'content' / 'website-copy.md'}")
-        print("不会覆盖已有内容。编辑后运行 preview。")
-        return
-    if stage not in {"scaffold", "research"}:
+        copy_path = album_dir / "content" / "website-copy.md"
+        try:
+            existing_model = parse_copy(copy_path)
+            existing_issues = critical_issues(validate_model(existing_model, strict=True))
+        except Exception:
+            existing_issues = ["文字稿无法解析"]
+        if not existing_issues:
+            print(f"已有可用文字稿：{copy_path}")
+            print("不会覆盖已有内容。编辑后运行 preview。")
+            return
+        print("检测到草稿仍有占位或结构问题，重新执行编辑阶段。")
+        for issue in existing_issues:
+            print(" - " + issue)
+        stage = "research-review"
+    if stage not in {"scaffold", "research", "research-review"}:
         raise PipelineError(f"当前阶段是 {stage}，不能继续生成文字稿。")
     values = {"ARTIST": entry["artist"], "ALBUM": entry["album"], "YEAR": entry.get("year") or "待补", "SLUG": slug, "ROOT": str(ROOT), "CURRENT_DATE": now_iso()[:10]}
     if stage == "scaffold":
         run_codex("research", album_dir, PROMPTS / "research.md", values)
         write_state(album_dir, stage="research")
         stage = "research"
-    if stage == "research":
-        run_codex("editorial", album_dir, PROMPTS / "editorial.md", values)
+    if stage in {"research", "research-review"}:
+        run_editorial(album_dir, values)
         write_state(album_dir, stage="draft")
     print(f"文字稿已完成：{album_dir / 'content' / 'website-copy.md'}")
 
@@ -720,7 +799,7 @@ def run_new(args: argparse.Namespace) -> None:
     if not args.no_ai:
         run_codex("research", album_dir, PROMPTS / "research.md", values)
         write_state(album_dir, stage="research")
-        run_codex("editorial", album_dir, PROMPTS / "editorial.md", values)
+        run_editorial(album_dir, values)
         write_state(album_dir, stage="draft")
     else:
         write_state(album_dir, stage="draft")
