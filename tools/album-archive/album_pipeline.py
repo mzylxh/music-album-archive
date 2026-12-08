@@ -201,12 +201,47 @@ def parse_copy(path: Path) -> dict[str, Any]:
     return {"path": str(path), "meta": meta, "artwork": {"title": sec.get("01", {}).get("title", "视觉设计"), "paletteTitle": art_fields.get("色彩模块标题", "色彩元素"), "paragraphs": paragraphs(art_body)}, "artist": {"title": sec.get("02", {}).get("title", "艺人背景"), "paragraphs": paragraphs(artist_sub.get("艺人背景正文", artist_body)), "profile": artist_fields}, "making": {"title": sec.get("03", {}).get("title", "创作故事"), "paragraphs": paragraphs(make_sub.get("创作故事正文", make_body)), "metrics": make_fields, "timeline": [x for x in timeline if clean(x)]}, "style": {"title": sec.get("04", {}).get("title", "音乐风格、表现内容、情感与价值观"), "terms": terms, "sound": paragraphs(style_sub.get("声音", "")), "content": paragraphs(style_sub.get("内容", "")), "emotion": paragraphs(style_sub.get("情感", "")), "values": paragraphs(style_sub.get("价值观", ""))}, "tracks": tracks, "reviews": reviews, "reviewOverall": overall, "personal": {"scores": scores, "summary": rating_fields.get("作者评分总述", ""), "body": " ".join(paragraphs(personal_sub.get("第一人称评价正文", "")))}, "sources": sources, "sections": sec, "raw": text}
 
 
+def _hex_luminance(value: str) -> float:
+    value = value.lstrip("#")
+    if len(value) != 6:
+        return 0.0
+    rgb = [int(value[index:index + 2], 16) / 255 for index in (0, 2, 4)]
+    linear = [channel / 12.92 if channel <= 0.03928 else ((channel + 0.055) / 1.055) ** 2.4 for channel in rgb]
+    return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+
+
+def _contrast_ratio(first: str, second: str) -> float:
+    high, low = sorted((_hex_luminance(first), _hex_luminance(second)), reverse=True)
+    return (high + 0.05) / (low + 0.05)
+
+
+def _darken_for_contrast(value: str, background: str, target: float = 4.5) -> str:
+    value = value.lstrip("#")
+    if len(value) != 6:
+        return "#" + value
+    rgb = [int(value[index:index + 2], 16) for index in (0, 2, 4)]
+    for factor in [index / 100 for index in range(94, 39, -2)]:
+        candidate = "#" + "".join(f"{round(channel * factor):02X}" for channel in rgb)
+        if _contrast_ratio(candidate, background) >= target:
+            return candidate
+    return "#000000"
+
+
 def normalize_theme(theme: dict[str, Any] | None) -> dict[str, Any]:
     incoming = theme or {}
     palette = dict(DEFAULT_THEME["palette"])
     palette.update(incoming.get("palette") or {})
     fonts = dict(DEFAULT_THEME["fonts"])
     fonts.update(incoming.get("fonts") or {})
+    paper = palette.get("paper", "#FFFFFF")
+    wash = palette.get("wash", paper)
+    ink = palette.get("ink", "#000000")
+    if _contrast_ratio(palette.get("inkSoft", ink), paper) < 4.5 or _contrast_ratio(palette.get("inkSoft", ink), wash) < 4.5:
+        palette["inkSoft"] = _darken_for_contrast(palette.get("inkSoft", ink), wash if _hex_luminance(wash) > _hex_luminance(paper) else paper)
+    if _contrast_ratio(palette.get("accent", ink), paper) < 4.5:
+        palette["accent"] = _darken_for_contrast(palette.get("accent", ink), paper)
+    if _contrast_ratio(palette.get("highlight", paper), ink) < 4.5:
+        palette["highlight"] = palette.get("mist", "#DFE9EC")
     return {"active": incoming.get("active", "editorial"), "palette": palette, "fonts": fonts, "cover": incoming.get("cover", "assets/cover.jpg"), "artist": incoming.get("artist", "assets/artist.jpg")}
 
 
