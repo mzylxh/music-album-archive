@@ -227,6 +227,25 @@ def _darken_for_contrast(value: str, background: str, target: float = 4.5) -> st
     return "#000000"
 
 
+def _lighten_for_contrast(value: str, background: str, target: float = 4.5) -> str:
+    value = value.lstrip("#")
+    if len(value) != 6:
+        return "#" + value
+    rgb = [int(value[index:index + 2], 16) for index in (0, 2, 4)]
+    for step in range(1, 11):
+        amount = step / 10
+        candidate = "#" + "".join(f"{round(channel + (255 - channel) * amount):02X}" for channel in rgb)
+        if _contrast_ratio(candidate, background) >= target:
+            return candidate
+    return "#FFFFFF"
+
+
+def _adjust_for_contrast(value: str, background: str, target: float = 4.5) -> str:
+    if _hex_luminance(background) < 0.5:
+        return _lighten_for_contrast(value, background, target)
+    return _darken_for_contrast(value, background, target)
+
+
 def normalize_theme(theme: dict[str, Any] | None) -> dict[str, Any]:
     incoming = theme or {}
     palette = dict(DEFAULT_THEME["palette"])
@@ -237,11 +256,11 @@ def normalize_theme(theme: dict[str, Any] | None) -> dict[str, Any]:
     wash = palette.get("wash", paper)
     ink = palette.get("ink", "#000000")
     if _contrast_ratio(palette.get("inkSoft", ink), paper) < 4.5 or _contrast_ratio(palette.get("inkSoft", ink), wash) < 4.5:
-        palette["inkSoft"] = _darken_for_contrast(palette.get("inkSoft", ink), wash if _hex_luminance(wash) > _hex_luminance(paper) else paper)
+        palette["inkSoft"] = _adjust_for_contrast(palette.get("inkSoft", ink), wash)
     if _contrast_ratio(palette.get("accent", ink), paper) < 4.5:
-        palette["accent"] = _darken_for_contrast(palette.get("accent", ink), paper)
+        palette["accent"] = _adjust_for_contrast(palette.get("accent", ink), paper)
     if _contrast_ratio(palette.get("highlight", paper), ink) < 4.5:
-        palette["highlight"] = palette.get("mist", "#DFE9EC")
+        palette["highlight"] = _adjust_for_contrast(palette.get("highlight", paper), ink)
     return {"active": incoming.get("active", "editorial"), "palette": palette, "fonts": fonts, "cover": incoming.get("cover", "assets/cover.jpg"), "artist": incoming.get("artist", "assets/artist.jpg")}
 
 
@@ -714,11 +733,15 @@ def style_link(term: str) -> str:
 
 def build_pending_page() -> None:
     pending = load_json(ROOT / "music-styles" / "pending.json", {"styles": []})
-    items = pending.get("styles", [])
+    known = {entry["en"].lower() for entries in style_categories().values() for entry in entries if entry.get("en")}
+    known.update({entry["zh"].lower() for entries in style_categories().values() for entry in entries if entry.get("zh")})
+    items = [item for item in pending.get("styles", []) if item.get("term", "").lower() not in known]
     if not items:
-        pending_path = ROOT / "music-styles" / "pending.html"
-        pending_path.unlink(missing_ok=True)
+        (ROOT / "music-styles" / "pending.json").unlink(missing_ok=True)
+        (ROOT / "music-styles" / "pending.html").unlink(missing_ok=True)
         return
+    pending["styles"] = items
+    save_json(ROOT / "music-styles" / "pending.json", pending)
     entries = "".join(f'<article class="style-entry" id="{html.escape(item["slug"])}"><p class="style-entry__number">待审</p><div><h2>{html.escape(item["term"])}</h2><p>{html.escape(item.get("description", "该风格词条由新专辑自动提出，发布前需要确认定义与代表作品。"))}</p></div></article>' for item in items)
     page = f'<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>待审核风格｜音乐风格词典</title><link rel="stylesheet" href="styles.css"></head><body class="theme-rock"><main class="dictionary-main"><nav class="breadcrumbs"><a href="index.html">音乐风格词典</a> / 待审核</nav><section class="category-hero"><div><p class="eyebrow">Pending review</p><h1>待审核风格</h1><p class="category-cn">补齐定义和代表作品后再发布</p></div></section>{entries}</main></body></html>'
     write_text(ROOT / "music-styles" / "pending.html", page)
@@ -804,14 +827,14 @@ def continue_album(slug: str) -> None:
         for issue in existing_issues:
             print(" - " + issue)
         stage = "research-review"
-    if stage not in {"scaffold", "research", "research-review"}:
+    if stage not in {"scaffold", "research", "research-review", "research-complete"}:
         raise PipelineError(f"当前阶段是 {stage}，不能继续生成文字稿。")
     values = {"ARTIST": entry["artist"], "ALBUM": entry["album"], "YEAR": entry.get("year") or "待补", "SLUG": slug, "ROOT": str(ROOT), "CURRENT_DATE": now_iso()[:10]}
     if stage == "scaffold":
         run_codex("research", album_dir, PROMPTS / "research.md", values)
         write_state(album_dir, stage="research")
         stage = "research"
-    if stage in {"research", "research-review"}:
+    if stage in {"research", "research-review", "research-complete"}:
         run_editorial(album_dir, values)
         write_state(album_dir, stage="draft")
     print(f"文字稿已完成：{album_dir / 'content' / 'website-copy.md'}")
