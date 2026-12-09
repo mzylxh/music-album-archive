@@ -41,7 +41,7 @@ DEFAULT_THEME = {
 PLACEHOLDERS = ("资料不足", "待补", "待填写", "待生成", "暂不展示")
 SECTION_RE = re.compile(r"(?m)^##\s+(\d{2})\s+(.+?)\s*$")
 SUBHEAD_RE = re.compile(r"(?m)^###\s+(.+?)\s*$")
-FIELD_RE = re.compile(r"(?m)^\s*-\s+([^：:\n]+?)[：:]\s*(.*?)\s*$")
+FIELD_RE = re.compile(r"(?m)^\s*-\s+([^：:\n\[\]]+?)[：:]\s*(.*?)\s*$")
 LINK_RE = re.compile(r"\[([^\]]+)\]\((https?://[^)]+)\)")
 
 
@@ -164,7 +164,8 @@ def parse_copy(path: Path) -> dict[str, Any]:
     artist_fields = fields(artist_sub.get("艺人档案", ""))
     make_body = sec.get("03", {}).get("body", "")
     make_sub = {name: chunk for name, chunk in split_subheads(make_body)}
-    make_fields = fields(make_body)
+    metrics_body = make_sub.get("制作档案", "")
+    make_fields = fields(metrics_body or make_body)
     timeline = []
     if "创作时间线" in make_sub:
         timeline = paragraphs(make_sub["创作时间线"]) or [line[2:].strip() for line in make_sub["创作时间线"].splitlines() if line.strip().startswith("- ")]

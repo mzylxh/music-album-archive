@@ -62,31 +62,29 @@ FINNEAS 是她的哥哥、长期制作人与共同词曲作者。官方商店将
 
 ## 03 创作故事
 
-- 章节标题：创作故事
+### 制作档案
+
 - 制作人：FINNEAS
-- 录音室：洛杉矶 Los Feliz，FINNEAS 家庭录音室
-- 标准版：10 首音频曲目；数字、CD、1LP gatefold 黑胶与磁带等实体形态
-- 发行日期：2024-05-17
+- 录音室：FINNEAS 家庭录音室（Los Feliz）
+- 版本：10 首 · 数字 / CD / 黑胶 / 磁带
+- 发行：2024-05-17
 
 ### 创作故事正文
 
-Apple Music 记录下 Eilish 对这张专辑的定位：这是她做过的最“像自己”的作品，纯粹属于本人，并非角色。她将《Happier Than Ever》时期描述为身份迷失的阶段，把新专辑写成对自我、性取向、关系与普通生活的重新确认。[Apple Music](https://music.apple.com/us/album/hit-me-hard-and-soft/1739659134)
+Apple Music 将这张专辑定义为 Eilish 最“像自己”的作品，而非角色。它从《Happier Than Ever》时期的身份迷失，转向对自我、性取向、关系与日常生活的确认。[Apple Music](https://music.apple.com/us/album/hit-me-hard-and-soft/1739659134)
 
-《SKINNY》的雏形早于《What Was I Made For?》。这首歌先帮助 Eilish 和 FINNEAS 找回写歌路径，随后扩展到整张专辑。歌曲把体重、外貌评价与幸福被错误绑定的经验放回她的私人语气，也写到名声中的孤独。[Rolling Stone](https://www.rollingstone.com/music/music-features/billie-eilish-hit-me-hard-and-soft-mental-health-fame-1235003585/)
+《SKINNY》早于《What Was I Made For?》，先帮助 Eilish 和 FINNEAS 找回写作路径。歌里连接体重评价、幸福感和名声中的孤独。[Rolling Stone](https://www.rollingstone.com/music/music-features/billie-eilish-hit-me-hard-and-soft-mental-health-fame-1235003585/)
 
-Eilish 把目标定为做一张真正的“album-ass album”，并提到 Coldplay 的《Viva la Vida》与 Vince Staples 的《Big Fish Theory》。她与 FINNEAS 用多段式结构、连续转场和统一音色，让十首歌形成完整旅程。[Pitchfork](https://pitchfork.com/reviews/albums/billie-eilish-hit-me-hard-and-soft/) FINNEAS 还说，专辑里有些想法已有五年历史，制作过程经历长时间磨合和一次重大争论。[Rolling Stone](https://www.rollingstone.com/music/music-features/making-of-billie-eilish-hit-me-hard-and-soft-podcast-1235044740/)、[NME](https://www.nme.com/news/music/billie-eilish-and-finneas-say-they-had-one-of-their-biggest-arguments-making-hit-me-hard-and-soft-3773465)
-
-专辑发行前没有单曲。团队选择让听众一次听到十首歌，这与多段式曲目、结尾回环和整体听感直接相关。[Rolling Stone 发行报道](https://www.rollingstone.com/music/music-news/billie-eilish-hit-me-hard-and-soft-release-1235022373/) 标准音频曲序按 10 首统计；Apple Music 页面第 11 项是约 5 秒的同名音乐视频。[Apple iTunes Lookup](https://itunes.apple.com/lookup?id=1739659134&entity=song&country=us)
+两人以 Coldplay 的《Viva la Vida》和 Vince Staples 的《Big Fish Theory》为参照，用多段式结构、连续转场和统一音色串起十首歌。部分想法已有五年，制作经历长期打磨和一次重大争论；发行前没有单曲，听众一次听到十首音频。[Pitchfork](https://pitchfork.com/reviews/albums/billie-eilish-hit-me-hard-and-soft/)、[Rolling Stone](https://www.rollingstone.com/music/music-features/making-of-billie-eilish-hit-me-hard-and-soft-podcast-1235044740/)、[NME](https://www.nme.com/news/music/billie-eilish-and-finneas-say-they-had-one-of-their-biggest-arguments-making-hit-me-hard-and-soft-3773465)、[发行报道](https://www.rollingstone.com/music/music-news/billie-eilish-hit-me-hard-and-soft-release-1235022373/)
 
 ### 创作时间线
 
-- 2023-08｜Eilish 在 Dua Lipa 播客采访中确认正在制作后续专辑，并描述工作方式已经改变。[Rolling Stone](https://www.rollingstone.com/music/music-news/billie-eilish-new-album-dua-lipa-1234808844/)
-- 2024-02｜封面在加州 Santa Clarita 的摄影棚拍摄。[Rolling Stone](https://www.rollingstone.com/music/music-features/billie-eilish-hit-me-hard-and-soft-mental-health-fame-1235003585/)
-- 2024-04-08｜专辑与 5 月 17 日发行日期公布，同时确认不提前释出单曲。[Rolling Stone](https://www.rollingstone.com/music/music-news/billie-eilish-new-album-hit-me-hard-and-soft-1234998028/)
-- 2024-05-17｜标准版 10 首音频正式发行。[Apple Music](https://music.apple.com/us/album/hit-me-hard-and-soft/1739659134)
-- 2024-05-21｜Isolated vocals 版本上线，并与 BandLab 合作邀请乐迷使用人声素材创作。[NME](https://www.nme.com/news/music/billie-eilish-releases-isolated-vocal-version-of-hit-me-hard-and-soft-with-fans-invited-to-remix-via-bandlab-3758359)
-- 2024-09-29｜《HIT ME HARD AND SOFT: The Tour》开始。[NME](https://www.nme.com/news/music/watch-billie-eilish-debut-hit-me-hard-and-soft-tracks-and-rock-through-happier-than-ever-as-she-kicks-off-world-tour-in-quebec-setlist-3798632)
-- 2026-05｜两周年档案版与巡演现场专辑进入官方商店。[官方商店](https://store.billieeilish.com/products/hit-me-hard-and-soft-anniversary-edition-vinyl)
+- 2023-08｜开始制作后续专辑，写作方式改变。[Rolling Stone](https://www.rollingstone.com/music/music-news/billie-eilish-new-album-dua-lipa-1234808844/)
+- 2024-02｜封面在 Santa Clarita 拍摄。[Rolling Stone](https://www.rollingstone.com/music/music-features/billie-eilish-hit-me-hard-and-soft-mental-health-fame-1235003585/)
+- 2024-04-08｜公布专辑与发行日期，确认不提前发单曲。[Rolling Stone](https://www.rollingstone.com/music/music-news/billie-eilish-new-album-hit-me-hard-and-soft-1234998028/)
+- 2024-05-17｜标准版发行。[Apple Music](https://music.apple.com/us/album/hit-me-hard-and-soft/1739659134)
+- 2024-09-29｜巡演开始。[NME](https://www.nme.com/news/music/watch-billie-eilish-debut-hit-me-hard-and-soft-tracks-and-rock-through-happier-than-ever-as-she-kicks-off-world-tour-in-quebec-setlist-3798632)
+- 2026-05｜两周年版本与巡演现场专辑上架。[官方商店](https://store.billieeilish.com/products/hit-me-hard-and-soft-anniversary-edition-vinyl)
 
 ## 04 音乐风格、表现内容、情感与价值观
 

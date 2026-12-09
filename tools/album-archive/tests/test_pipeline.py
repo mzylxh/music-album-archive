@@ -44,6 +44,8 @@ SAMPLE_COPY = """# Test Artist《Test Album》网站内容母稿
 
 ## 03 创作故事
 
+### 制作档案
+
 - 制作人：Test Producer
 - 录音室：Test Room
 
@@ -53,7 +55,7 @@ SAMPLE_COPY = """# Test Artist《Test Album》网站内容母稿
 
 ### 创作时间线
 
-- 2026｜测试完成
+- 2026｜测试完成。[来源](https://example.com/timeline)
 
 ## 04 音乐风格、表现内容、情感与价值观
 
@@ -168,6 +170,15 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(model["tracks"][0]["transitionLabel"], "01 → 02")
         self.assertEqual(model["tracks"][1]["transitionLabel"], "02 → 结束")
         self.assertEqual(model["personal"]["scores"]["replayDesire"], 4)
+
+    def test_making_timeline_stays_out_of_metric_cards(self):
+        model = pipeline.parse_copy(self.album / "content" / "website-copy.md")
+        self.assertEqual(model["making"]["metrics"], {"制作人": "Test Producer", "录音室": "Test Room"})
+        self.assertEqual(len(model["making"]["timeline"]), 1)
+        rendered = pipeline.render_making(model)
+        self.assertEqual(rendered.count('class="metric-card"'), 2)
+        self.assertEqual(rendered.count("<li>"), 1)
+        self.assertIn('href="https://example.com/timeline"', rendered)
 
     def test_markdown_inline(self):
         rendered = pipeline.md_inline("**重点** [来源](https://example.com)")

@@ -1147,6 +1147,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @keyframes chain-draw { to { stroke-dashoffset: 0; } }
 
 .making-timeline {
+  max-width: 920px;
   margin-top: clamp(28px, 4vw, 44px);
   padding: 22px 0 4px 24px;
   border-left: 1px solid var(--line);
@@ -1154,7 +1155,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 .making-timeline ol {
   display: grid;
-  gap: 16px;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1165,8 +1166,17 @@ button, a { -webkit-tap-highlight-color: transparent; }
   position: relative;
   color: var(--ink-soft);
   font-family: var(--serif-cn);
-  font-size: 0.98rem;
-  line-height: 1.8;
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+
+.making-timeline li a {
+  margin-left: 0.55em;
+  color: var(--rose-deep);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
 }
 
 .making-timeline li::before {
