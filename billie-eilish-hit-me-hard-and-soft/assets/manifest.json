@@ -1,0 +1,24 @@
+{
+  "cover": {
+    "path": "assets/cover.jpg",
+    "sourceUrl": "https://music.apple.com/us/album/hit-me-hard-and-soft/1739659134",
+    "downloadUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/92/9f/69/929f69f1-9977-3a44-d674-11f70c852d1b/24UMGIM36186.rgb.jpg/3000x3000bb.jpg",
+    "credit": "Cover photography: William Drumm; artwork © 2024 Darkroom/Interscope Records",
+    "license": "Copyrighted promotional artwork; editorial identification and commentary use only, not an open license",
+    "width": 3000,
+    "height": 3000,
+    "alt": "Billie Eilish 在水下向下沉落，上方是一扇白色门板"
+  },
+  "artist": {
+    "path": "assets/artist.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:BillieEilishO2160622_%2811_of_45%29_%2852152972296%29_%28cropped_2%29.jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/BillieEilishO2160622_%2811_of_45%29_%2852152972296%29_%28cropped_2%29.jpg",
+    "credit": "Raph_PH / Wikimedia Commons",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "width": 767,
+    "height": 1088,
+    "alt": "Billie Eilish 在 2022 年现场演出中的近景照片"
+  },
+  "discography": []
+}

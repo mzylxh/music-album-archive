@@ -39,6 +39,19 @@
       "cover": "radiohead-ok-computer/assets/cover.jpg",
       "coverAlt": "Radiohead《OK Computer》专辑封面",
       "accent": "#0367A5"
+    },
+    {
+      "slug": "billie-eilish-hit-me-hard-and-soft",
+      "artist": "Billie Eilish",
+      "album": "HIT ME HARD AND SOFT",
+      "year": null,
+      "index": 4,
+      "status": "published",
+      "kind": "generated",
+      "path": "billie-eilish-hit-me-hard-and-soft/site/index.html",
+      "cover": "billie-eilish-hit-me-hard-and-soft/assets/cover.jpg",
+      "coverAlt": "Billie Eilish《HIT ME HARD AND SOFT》专辑封面",
+      "accent": "#6F808F"
     }
   ]
 }

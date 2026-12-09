@@ -50,6 +50,18 @@
 
 代表作品：*drop dead*、*maggots for brains*、*expectations*（Olivia Rodrigo）。
 
+### art pop / 艺术流行
+
+把流行歌曲当作完整的艺术项目来处理，强调概念、视觉、声音质感和歌曲内部的结构变化。旋律仍然可以清楚，编曲却会吸收实验音乐、电子、爵士或戏剧化段落。
+
+代表作品：*CHIHIRO*、*THE GREATEST*（Billie Eilish）。
+
+### electro-pop / 电子流行
+
+以电子节拍、合成器音色和可唱的旋律为核心，制作上强调低频、颗粒、空间和段落之间的音色变化。它可以把舞曲的推进感与私人化的低声演唱放在同一首歌里。
+
+代表作品：*LUNCH*、*BIRDS OF A FEATHER*（Billie Eilish）。
+
 ### jangle pop / 清脆吉他流行
 
 依靠清亮、带金属感的吉他分解和弦与旋律化贝斯推进，听感比 post-punk 更明亮，保留 1980 年代学院摇滚的轻快表面。
