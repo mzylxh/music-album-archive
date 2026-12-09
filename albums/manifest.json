@@ -31,14 +31,14 @@
       "slug": "radiohead-ok-computer",
       "artist": "Radiohead",
       "album": "OK Computer",
-      "year": null,
+      "year": 1997,
       "index": 3,
       "status": "published",
       "kind": "generated",
       "path": "radiohead-ok-computer/site/index.html",
       "cover": "radiohead-ok-computer/assets/cover.jpg",
-      "coverAlt": "Radiohead《OK Computer》专辑封面",
-      "accent": "#0367A5"
+      "coverAlt": "Radiohead《OK Computer》标准版专辑封面，含道路交叉口拼贴、蓝色图形、黑色 X 与 Lost Child 字样。",
+      "accent": "#035D94"
     },
     {
       "slug": "billie-eilish-hit-me-hard-and-soft",
@@ -51,7 +51,7 @@
       "path": "billie-eilish-hit-me-hard-and-soft/site/index.html",
       "cover": "billie-eilish-hit-me-hard-and-soft/assets/cover.jpg",
       "coverAlt": "Billie Eilish 在水下向下沉落，上方是一扇白色门板",
-      "accent": "#6F808F"
+      "accent": "#97A4AE"
     }
   ]
 }

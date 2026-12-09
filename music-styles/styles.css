@@ -3,7 +3,7 @@
   --paper-deep: #e5dbc9;
   --paper-light: #fbf8f1;
   --ink: #201d19;
-  --ink-soft: #645c54;
+  --ink-soft: #5b534b;
   --line: rgba(32, 29, 25, 0.17);
   --accent: #42553c;
   --accent-soft: #d8dfd2;
@@ -64,7 +64,7 @@ img { display: block; max-width: 100%; height: auto; }
   gap: 24px;
   min-height: var(--header-height);
   padding: 12px clamp(18px, 4.5vw, 64px);
-  background: color-mix(in srgb, var(--paper-light) 88%, transparent);
+  background: var(--paper-light);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(14px);
 }
@@ -178,7 +178,7 @@ img { display: block; max-width: 100%; height: auto; }
 .category-card:nth-child(1) { --card-bg: #263d28; --card-ink: #f4ead6; }
 .category-card:nth-child(2) { --card-bg: #d79589; --card-ink: #27201e; }
 .category-card:nth-child(3) { --card-bg: #7b573d; --card-ink: #f8f4ed; }
-.category-card:nth-child(4) { --card-bg: #667b86; --card-ink: #f8f4ed; }
+.category-card:nth-child(4) { --card-bg: #4c6371; --card-ink: #f8f4ed; }
 .category-card__top {
   position: relative;
   z-index: 1;
@@ -214,9 +214,9 @@ img { display: block; max-width: 100%; height: auto; }
 .category-card__enter::after { content: "→"; transition: transform 180ms ease; }
 .category-card:hover .category-card__enter::after { transform: translateX(6px); }
 body.theme-rock { --accent: #42553c; --accent-soft: #d8dfd2; }
-body.theme-pop { --accent: #a85c62; --accent-soft: #edd7d4; }
-body.theme-folk { --accent: #825d3d; --accent-soft: #e7d8c1; }
-body.theme-choral { --accent: #586f7d; --accent-soft: #d9e2e6; }
+body.theme-pop { --accent: #88444a; --accent-soft: #edd7d4; }
+body.theme-folk { --accent: #6f4a2d; --accent-soft: #e7d8c1; }
+body.theme-choral { --accent: #455d6a; --accent-soft: #d9e2e6; }
 
 .breadcrumbs {
   display: flex;
@@ -398,3 +398,17 @@ body.theme-choral { --accent: #586f7d; --accent-soft: #d9e2e6; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* Detail contrast roles for shared dictionary pages. */
+.category-card:nth-child(4) { --card-bg: #4c6371; --card-ink: #f8f4ed; }
+.site-header { background: var(--paper-light); border-bottom-color: var(--line); }
+.site-nav a { color: var(--ink-soft); }
+.site-nav a:hover,
+.site-nav a[aria-current="page"] { color: var(--accent); }
+.category-card__top,
+.category-card__enter { color: var(--card-ink); }
+.category-card h2 { color: var(--card-ink); }
+.dictionary-footer { background: var(--paper-light); border-top-color: var(--line); }
+.dictionary-footer__inner { color: var(--ink-soft); }
+.dictionary-footer a { color: var(--ink); }
+.dictionary-footer a:hover { color: var(--accent); }

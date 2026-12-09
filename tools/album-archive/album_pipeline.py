@@ -246,6 +246,19 @@ def _adjust_for_contrast(value: str, background: str, target: float = 4.5) -> st
     return _darken_for_contrast(value, background, target)
 
 
+def _ensure_contrast(value: str, backgrounds: list[str], target: float = 5.2) -> str:
+    candidate = value
+    for _ in range(4):
+        changed = False
+        for background in backgrounds:
+            if _contrast_ratio(candidate, background) + 0.01 < target:
+                candidate = _adjust_for_contrast(candidate, background, target)
+                changed = True
+        if not changed:
+            break
+    return candidate
+
+
 def normalize_theme(theme: dict[str, Any] | None) -> dict[str, Any]:
     incoming = theme or {}
     palette = dict(DEFAULT_THEME["palette"])
@@ -254,13 +267,12 @@ def normalize_theme(theme: dict[str, Any] | None) -> dict[str, Any]:
     fonts.update(incoming.get("fonts") or {})
     paper = palette.get("paper", "#FFFFFF")
     wash = palette.get("wash", paper)
-    ink = palette.get("ink", "#000000")
-    if _contrast_ratio(palette.get("inkSoft", ink), paper) < 4.5 or _contrast_ratio(palette.get("inkSoft", ink), wash) < 4.5:
-        palette["inkSoft"] = _adjust_for_contrast(palette.get("inkSoft", ink), wash)
-    if _contrast_ratio(palette.get("accent", ink), paper) < 4.5:
-        palette["accent"] = _adjust_for_contrast(palette.get("accent", ink), paper)
-    if _contrast_ratio(palette.get("highlight", paper), ink) < 4.5:
-        palette["highlight"] = _adjust_for_contrast(palette.get("highlight", paper), ink)
+    mist = palette.get("mist", paper)
+    ink = _ensure_contrast(palette.get("ink", "#000000"), [paper, wash, mist], 7.0)
+    palette["ink"] = ink
+    palette["inkSoft"] = _ensure_contrast(palette.get("inkSoft", ink), [paper, wash, mist], 5.2)
+    palette["accent"] = _ensure_contrast(palette.get("accent", ink), [paper, wash, mist], 5.2)
+    palette["highlight"] = _ensure_contrast(palette.get("highlight", paper), [ink], 5.2)
     return {"active": incoming.get("active", "editorial"), "palette": palette, "fonts": fonts, "cover": incoming.get("cover", "assets/cover.jpg"), "artist": incoming.get("artist", "assets/artist.jpg")}
 
 
@@ -543,10 +555,11 @@ def render_paragraphs(items: Iterable[str]) -> str:
     return "".join(f"<p>{md_inline(item)}</p>" for item in items if item)
 
 
-def section(index: str, title: str, inner: str, element_id: str) -> str:
+def section(index: str, title: str, inner: str, element_id: str, extra_class: str = "") -> str:
     if not inner.strip():
         return ""
-    return f'<section class="chapter" id="{element_id}" aria-labelledby="{element_id}-title"><div class="chapter__inner"><header class="chapter__head"><p class="chapter__index">{index}</p><h2 class="chapter__title" id="{element_id}-title">{html.escape(title)}</h2></header>{inner}</div></section>'
+    classes = "chapter" + (f" {extra_class}" if extra_class else "")
+    return f'<section class="{classes}" id="{element_id}" aria-labelledby="{element_id}-title"><div class="chapter__inner"><header class="chapter__head"><p class="chapter__index">{index}</p><h2 class="chapter__title" id="{element_id}-title">{html.escape(title)}</h2></header>{inner}</div></section>'
 
 
 def nav_links(model: dict[str, Any]) -> str:
@@ -616,7 +629,7 @@ def render_style(model: dict[str, Any]) -> str:
         if data[key]:
             cards.append(f'<article class="theme-card"><h3>{label}</h3>{render_paragraphs(data[key])}</article>')
     themes = f'<div class="theme-grid">{"".join(cards)}</div>' if cards else ""
-    return section("04", data["title"], nav + sound + themes, "style-themes")
+    return section("04", data["title"], nav + sound + themes, "style-themes", "chapter--style")
 
 
 def render_tracks(model: dict[str, Any]) -> str:
@@ -624,7 +637,7 @@ def render_tracks(model: dict[str, Any]) -> str:
         return ""
     names = "、".join(item["title"] for item in model["tracks"])
     inner = '<div class="track-intro"><div class="track-intro__heading"><p class="track-section-label">Lyrics as literature</p><h3 class="track-intro__title">歌词文学鉴赏</h3></div></div><div class="track-workbench"><div class="track-list-wrap"><div id="track-list" role="tablist" aria-label="选择曲目" aria-orientation="vertical"></div></div><div id="track-panel" class="track-panel" role="tabpanel" aria-live="polite"></div></div><noscript><p class="noscript-note">逐曲档案需要启用 JavaScript。曲序：' + html.escape(names) + '。</p></noscript>'
-    return section("05", "曲目", inner, "tracks")
+    return section("05", "曲目", inner, "tracks", "chapter--tracks")
 
 
 def render_reviews(model: dict[str, Any]) -> str:
@@ -646,7 +659,7 @@ def render_reviews(model: dict[str, Any]) -> str:
 
 def render_personal() -> str:
     inner = '<div class="evaluation-layout"><form id="rating-form" class="rating-form" novalidate><div id="rating-fields"></div><div class="rating-status-row"><div><p id="rating-status" class="rating-status" aria-live="polite">已填写 0 / 8 项</p><p id="rating-config-note" class="rating-status" aria-live="polite">还需完成 8 项。</p></div><div class="rating-actions"><button class="button" id="reveal-button" type="submit" disabled>揭示作者评分</button><button class="button button--ghost" id="reset-button" type="button">重新打分</button></div></div></form><aside id="sealed-card" class="sealed-card" aria-labelledby="sealed-title"><h3 id="sealed-title">作者评分</h3><p id="sealed-copy">作者评分待录入。</p><div class="sealed-card__arc" aria-hidden="true"></div></aside></div><section id="comparison" class="comparison" aria-labelledby="comparison-title" hidden><h3 id="comparison-title">评分对比</h3><div id="comparison-summary"></div><div id="comparison-table"></div><p id="comparison-note" class="comparison-note"></p></section>'
-    return section("07", "私人评价", inner, "personal-evaluation")
+    return section("07", "私人评价", inner, "personal-evaluation", "chapter--personal")
 
 
 def render_sources(model: dict[str, Any]) -> str:
@@ -656,7 +669,7 @@ def render_sources(model: dict[str, Any]) -> str:
     return section("08", "来源与资料", f'<div class="sources-grid"><section class="sources-group"><h3>来源索引</h3><ul class="source-list">{items}</ul></section></div>', "sources")
 
 
-def render_site(model: dict[str, Any], theme: dict[str, Any], assets: dict[str, Any], album_dir: Path, entry: dict[str, Any]) -> str:
+def render_site(model: dict[str, Any], theme: dict[str, Any], assets: dict[str, Any], album_dir: Path, entry: dict[str, Any], style_version: str = "") -> str:
     meta = model["meta"]
     title = meta.get("浏览器标题", f'{meta.get("首屏小标题", "")}《{meta.get("首屏主标题", "")}》专辑档案')
     cover = assets.get("cover", {})
@@ -664,7 +677,7 @@ def render_site(model: dict[str, Any], theme: dict[str, Any], assets: dict[str, 
     hero = f'<section class="hero" id="top" aria-labelledby="hero-title"><div class="hero__copy"><p class="eyebrow">{html.escape(meta.get("首屏小标题", ""))}</p><h1 id="hero-title">{html.escape(meta.get("首屏主标题", ""))}</h1><dl class="hero__meta"><div><dt>Year</dt><dd>{html.escape(meta.get("Year", ""))}</dd></div><div><dt>Genre</dt><dd>{html.escape(meta.get("Genre", ""))}</dd></div><div><dt>City</dt><dd>{html.escape(meta.get("City", ""))}</dd></div><div><dt>Tracks</dt><dd>{len(model["tracks"])}</dd></div></dl><a class="text-link" href="#artwork">走进专辑 <span aria-hidden="true">↓</span></a></div><figure class="hero__cover"><img src="{html.escape(cover_path)}" alt="{html.escape(cover.get("alt", meta.get("封面替代文本", "专辑封面")))}" width="1200" height="1200"><figcaption><span>{md_inline(meta.get("封面图注", "封面图注待补"))}</span></figcaption></figure></section>'
     sections = [render_artwork(model, theme), render_artist(model, theme, assets, album_dir), render_making(model), render_style(model), render_tracks(model), render_reviews(model), render_personal(), render_sources(model)]
     template = read_text(TEMPLATES / "site.template.html")
-    replacements = {"__META_DESCRIPTION__": html.escape(meta.get("页面描述", title)), "__THEME_COLOR__": theme["palette"]["paper"], "__BODY_CLASS__": "theme-" + theme["active"], "__SKIP_LINK__": html.escape(meta.get("跳至正文链接", "跳至正文")), "__SITE_TITLE__": html.escape(title), "__BRAND__": html.escape(meta.get("页头品牌", f'唱片档案 · No. {entry.get("index", 0):02d}')), "__NAV__": nav_links(model), "__HERO__": hero, "__ARTWORK__": sections[0], "__ARTIST__": sections[1], "__MAKING__": sections[2], "__STYLE__": sections[3], "__TRACKS__": sections[4], "__REVIEWS__": sections[5], "__PERSONAL__": sections[6], "__SOURCES__": sections[7], "__FOOTER_BRAND__": html.escape(meta.get("页头品牌", f'唱片档案 · No. {entry.get("index", 0):02d}'))}
+    replacements = {"__META_DESCRIPTION__": html.escape(meta.get("页面描述", title)), "__THEME_COLOR__": theme["palette"]["paper"], "__BODY_CLASS__": "theme-" + theme["active"], "__SKIP_LINK__": html.escape(meta.get("跳至正文链接", "跳至正文")), "__SITE_TITLE__": html.escape(title), "__BRAND__": html.escape(meta.get("页头品牌", f'唱片档案 · No. {entry.get("index", 0):02d}')), "__NAV__": nav_links(model), "__HERO__": hero, "__ARTWORK__": sections[0], "__ARTIST__": sections[1], "__MAKING__": sections[2], "__STYLE__": sections[3], "__TRACKS__": sections[4], "__REVIEWS__": sections[5], "__PERSONAL__": sections[6], "__SOURCES__": sections[7], "__FOOTER_BRAND__": html.escape(meta.get("页头品牌", f'唱片档案 · No. {entry.get("index", 0):02d}')), "__STYLE_VERSION__": html.escape(style_version)}
     for key, value in replacements.items():
         template = template.replace(key, value)
     return template
@@ -676,7 +689,8 @@ def render_css(theme: dict[str, Any]) -> str:
     values = {"{{MIST}}": p["mist"], "{{INK_SOFT}}": p["inkSoft"], "{{HIGHLIGHT}}": p["highlight"], "{{WASH}}": p["wash"], "{{ACCENT_SOFT}}": p["accentSoft"], "{{ACCENT}}": p["accent"], "{{PAPER}}": p["paper"], "{{INK}}": p["ink"], "{{DISPLAY}}": f["display"], "{{EDITORIAL}}": f["editorial"], "{{SERIF_CN}}": f["serifCn"], "{{BODY}}": f["body"], "{{MONO}}": f["mono"]}
     for key, value in values.items():
         template = template.replace(key, value)
-    return template
+    contrast = read_text(TEMPLATES / "site.contrast.css")
+    return template.rstrip() + "\n\n" + contrast.strip() + "\n"
 
 
 def render_js(model: dict[str, Any]) -> str:
@@ -784,8 +798,10 @@ def build_site(album_dir: Path, entry: dict[str, Any], strict: bool = False) -> 
     assets = ensure_assets(album_dir, model, theme)
     site_dir = album_dir / "site"
     site_dir.mkdir(parents=True, exist_ok=True)
-    write_text(site_dir / "index.html", render_site(model, theme, assets, album_dir, entry))
-    write_text(site_dir / "site.css", render_css(theme))
+    site_css = render_css(theme)
+    write_text(site_dir / "site.css", site_css)
+    style_version = hashlib.sha256((site_dir / "site.css").read_bytes()).hexdigest()[:12]
+    write_text(site_dir / "index.html", render_site(model, theme, assets, album_dir, entry, style_version))
     write_text(site_dir / "site.js", render_js(model))
     ensure_favicon(album_dir, theme)
     redirect = site_dir / "music-styles"
@@ -809,7 +825,7 @@ def build_root_index(include_slug: str | None = None) -> None:
             if fallback.exists():
                 cover = f'{item.get("slug")}/assets/cover.svg'
         cards.append(f'<a class="album-card" href="{html.escape(item.get("path", ""))}"><img class="album-card__cover" src="{html.escape(cover)}" alt="{html.escape(item.get("coverAlt", "专辑封面"))}"><div class="album-card__copy"><p class="album-card__artist">{html.escape(item.get("artist", ""))}</p><h2>{html.escape(item.get("album", ""))}</h2><p class="album-card__meta">{html.escape(str(item.get("year", "")))}<br>唱片档案 · No. {int(item.get("index", 0)):02d}</p><span class="album-card__enter">打开档案</span></div></a>')
-    page = f'<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="唱片档案：个人专辑资料与文字档案。"><link rel="icon" type="image/svg+xml" href="./favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet"><title>唱片档案</title><style>:root{{--paper:#e7d7b7;--ink:#211e18;--sky:#dfe9ec;--display:"Bodoni Moda","Times New Roman",serif;--serif:"Noto Serif SC","Songti SC",serif;--sans:"Noto Sans SC","Microsoft YaHei UI",sans-serif;--mono:"IBM Plex Mono",Consolas,monospace;}}*{{box-sizing:border-box}}img{{display:block;max-width:100%;height:auto}}body{{margin:0;color:var(--ink);background:linear-gradient(112deg,var(--paper) 0 47%,var(--sky) 47% 100%);font-family:var(--sans);line-height:1.8}}a{{color:inherit;text-decoration:none}}.shell{{width:min(1180px,calc(100% - 40px));margin:auto;padding:clamp(46px,8vw,100px) 0 42px}}.masthead{{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:clamp(44px,7vw,82px);padding-bottom:20px;border-bottom:1px solid rgba(33,30,24,.25)}}h1{{margin:0;font-family:var(--serif);font-size:clamp(3rem,7vw,6.3rem);font-weight:600;letter-spacing:-.055em;line-height:1.06}}.masthead__link{{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;border-bottom:1px solid currentColor}}.album-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,250px));justify-content:center;gap:clamp(22px,3.5vw,38px)}}.album-card{{display:flex;flex-direction:column;padding:14px;border:1px solid rgba(33,30,24,.25);background:rgba(248,244,237,.55);transition:transform .25s ease}}.album-card:hover{{transform:translateY(-6px)}}.album-card__cover{{width:100%;aspect-ratio:1;object-fit:cover}}.album-card__copy{{display:flex;flex:1;flex-direction:column;padding:18px 4px 4px}}.album-card__artist{{margin:0 0 8px;font-family:var(--mono);font-size:.68rem;letter-spacing:.09em;text-transform:uppercase}}.album-card h2{{margin:0;font-family:var(--display);font-size:clamp(1.78rem,2.6vw,2.35rem);font-weight:500;line-height:1}}.album-card__meta{{margin:22px 0 0;font-family:var(--mono);font-size:.6rem;letter-spacing:.07em;line-height:1.8;text-transform:uppercase;opacity:.7}}.album-card__enter{{margin-top:auto;padding-top:20px;font-family:var(--mono);font-size:.64rem;letter-spacing:.05em}}@media(max-width:520px){{.album-grid{{grid-template-columns:1fr}}.masthead{{align-items:flex-start;flex-direction:column}}}}</style></head><body><main class="shell"><header class="masthead"><h1>唱片档案</h1><a class="masthead__link" href="music-styles/index.html">音乐风格词典 →</a></header><div class="album-grid">{"".join(cards)}</div></main></body></html>'
+    page = f'<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="唱片档案：个人专辑资料与文字档案。"><link rel="icon" type="image/svg+xml" href="./favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet"><title>唱片档案</title><style>:root{{--paper:#e7d7b7;--ink:#211e18;--sky:#dfe9ec;--display:"Bodoni Moda","Times New Roman",serif;--serif:"Noto Serif SC","Songti SC",serif;--sans:"Noto Sans SC","Microsoft YaHei UI",sans-serif;--mono:"IBM Plex Mono",Consolas,monospace;}}*{{box-sizing:border-box}}img{{display:block;max-width:100%;height:auto}}body{{margin:0;color:var(--ink);background:linear-gradient(112deg,var(--paper) 0 47%,var(--sky) 47% 100%);font-family:var(--sans);line-height:1.8}}a{{color:inherit;text-decoration:none}}.shell{{width:min(1180px,calc(100% - 40px));margin:auto;padding:clamp(46px,8vw,100px) 0 42px}}.masthead{{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:clamp(44px,7vw,82px);padding-bottom:20px;border-bottom:1px solid rgba(33,30,24,.25)}}h1{{margin:0;font-family:var(--serif);font-size:clamp(3rem,7vw,6.3rem);font-weight:600;letter-spacing:-.055em;line-height:1.06}}.masthead__link{{color:var(--ink);font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;border-bottom:1px solid currentColor}}.album-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,250px));justify-content:center;gap:clamp(22px,3.5vw,38px)}}.album-card{{display:flex;flex-direction:column;padding:14px;border:1px solid rgba(33,30,24,.25);background:var(--paper);color:var(--ink);box-shadow:0 12px 28px rgba(33,30,24,.12);transition:transform .25s ease}}.album-card:hover{{transform:translateY(-6px)}}.album-card__cover{{width:100%;aspect-ratio:1;object-fit:cover}}.album-card__copy{{display:flex;flex:1;flex-direction:column;padding:18px 4px 4px}}.album-card__artist{{margin:0 0 8px;color:var(--ink);font-family:var(--mono);font-size:.68rem;letter-spacing:.09em;text-transform:uppercase}}.album-card h2{{margin:0;font-family:var(--display);font-size:clamp(1.78rem,2.6vw,2.35rem);font-weight:500;line-height:1}}.album-card__meta{{margin:22px 0 0;font-family:var(--mono);font-size:.6rem;letter-spacing:.07em;line-height:1.8;text-transform:uppercase;color:var(--ink);opacity:1}}.album-card__enter{{margin-top:auto;padding-top:20px;color:var(--ink);font-family:var(--mono);font-size:.64rem;letter-spacing:.05em}}@media(max-width:520px){{.album-grid{{grid-template-columns:1fr}}.masthead{{align-items:flex-start;flex-direction:column}}}}</style></head><body><main class="shell"><header class="masthead"><h1>唱片档案</h1><a class="masthead__link" href="music-styles/index.html">音乐风格词典 →</a></header><div class="album-grid">{"".join(cards)}</div></main></body></html>'
     write_text(ROOT / "index.html", page)
 
 
