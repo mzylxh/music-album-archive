@@ -771,6 +771,11 @@ def approve_pending_styles(entry: dict[str, Any], yes: bool = False) -> None:
 def build_site(album_dir: Path, entry: dict[str, Any], strict: bool = False) -> dict[str, Any]:
     copy_path = album_dir / "content" / "website-copy.md"
     model = parse_copy(copy_path)
+    year_match = re.search(r"(?:19|20)\d{2}", model["meta"].get("Year", ""))
+    if year_match:
+        entry["year"] = int(year_match.group(0))
+    if model["meta"].get("封面替代文本"):
+        entry["coverAlt"] = model["meta"]["封面替代文本"]
     issues = validate_model(model, strict=strict)
     core_issues = critical_issues(issues)
     if strict and core_issues:
@@ -883,9 +888,10 @@ def resolve(slug: str) -> tuple[Path, dict[str, Any], dict[str, Any]]:
 
 
 def preview(args: argparse.Namespace) -> None:
-    album_dir, entry, _ = resolve(args.slug)
+    album_dir, entry, manifest = resolve(args.slug)
     result = build_site(album_dir, entry, strict=False)
     write_state(album_dir, stage="built")
+    save_manifest(manifest)
     build_root_index(include_slug=args.slug)
     print(f"已生成：{result['site'] / 'index.html'}")
     if result["issues"]:
