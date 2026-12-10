@@ -52,6 +52,19 @@
       "cover": "billie-eilish-hit-me-hard-and-soft/assets/cover.jpg",
       "coverAlt": "Billie Eilish 在水下向下沉落，上方是一扇白色门板",
       "accent": "#97A4AE"
+    },
+    {
+      "slug": "olivia-dean-the-art-of-loving",
+      "artist": "Olivia Dean",
+      "album": "The Art of Loving",
+      "year": 2025,
+      "index": 5,
+      "status": "published",
+      "kind": "generated",
+      "path": "olivia-dean-the-art-of-loving/site/index.html",
+      "cover": "olivia-dean-the-art-of-loving/assets/cover.jpg",
+      "coverAlt": "Olivia Dean 的黑白动态模糊肖像，人物笑着向画面右侧倾身。",
+      "accent": "#7A3F36"
     }
   ]
 }
