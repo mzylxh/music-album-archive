@@ -4,9 +4,9 @@
     "sourceUrl": "https://music.apple.com/us/album/the-art-of-loving/1817609404",
     "credit": "Capitol Records / Polydor；封面图由 Apple Music 提供，公开页面未列摄影师署名。",
     "license": "© 2025 Universal Music Operations Limited；仅用于个人非商业唱片档案与评论。",
-    "width": 1600,
-    "height": 1600,
-    "alt": "Olivia Dean 的黑白动态模糊肖像，人物笑着向画面右侧倾身。"
+    "alt": "Olivia Dean 的黑白动态模糊肖像，人物笑着向画面右侧倾身。",
+    "width": 1200,
+    "height": 1200
   },
   "artist": {
     "path": "assets/artist.jpg",
@@ -14,10 +14,10 @@
     "credit": "Harald Krichel",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "width": 1280,
-    "height": 1920,
     "alt": "Olivia Dean 穿粉色礼服，手持红色麦克风微笑看向上方。",
-    "caption": "Olivia Dean，New Pop Festival，2023。摄影：Harald Krichel，CC BY-SA 4.0。"
+    "caption": "Olivia Dean，New Pop Festival，2023。摄影：Harald Krichel，CC BY-SA 4.0。",
+    "width": 1200,
+    "height": 1800
   },
   "discography": [
     {
@@ -25,14 +25,18 @@
       "title": "Messy",
       "note": "首张录音室专辑 · 2023",
       "sourceUrl": "https://music.apple.com/us/album/messy/1676252821",
-      "alt": "Olivia Dean《Messy》专辑封面"
+      "alt": "Olivia Dean《Messy》专辑封面",
+      "width": 500,
+      "height": 500
     },
     {
       "path": "assets/ok-love-you-bye.jpg",
       "title": "OK Love You Bye",
       "note": "首张 EP · 2019",
       "sourceUrl": "https://music.apple.com/us/album/ok-love-you-bye-ep/1486982848",
-      "alt": "Olivia Dean《OK Love You Bye》EP 封面"
+      "alt": "Olivia Dean《OK Love You Bye》EP 封面",
+      "width": 500,
+      "height": 500
     }
   ]
 }

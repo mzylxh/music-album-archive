@@ -5,9 +5,9 @@
     "downloadUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/92/9f/69/929f69f1-9977-3a44-d674-11f70c852d1b/24UMGIM36186.rgb.jpg/3000x3000bb.jpg",
     "credit": "Cover photography: William Drumm; artwork © 2024 Darkroom/Interscope Records",
     "license": "Copyrighted promotional artwork; editorial identification and commentary use only, not an open license",
-    "width": 3000,
-    "height": 3000,
-    "alt": "Billie Eilish 在水下向下沉落，上方是一扇白色门板"
+    "alt": "Billie Eilish 在水下向下沉落，上方是一扇白色门板",
+    "width": 1200,
+    "height": 1200
   },
   "artist": {
     "path": "assets/artist.jpg",

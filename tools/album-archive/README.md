@@ -32,7 +32,8 @@
 
 ## 目录与职责
 
-- `album.ps1`：唯一 PowerShell 入口，调用共享 Python。
+- `album.ps1`：唯一 PowerShell 入口，调用共享 Python；`preview` 与 `publish` 前自动压缩图片。
+- `../optimize-images.ps1`：按封面 1200px、艺人照 1800px、缩略图/前作封面 500px 压缩图片，并同步 assets manifest 的尺寸。
 - `album_pipeline.py`：无第三方依赖的编排、解析、生成和发布逻辑。
 - `templates/website-copy.template.md`：固定八段式文字母稿。
 - `templates/site.template.*`：统一响应式网站模板。

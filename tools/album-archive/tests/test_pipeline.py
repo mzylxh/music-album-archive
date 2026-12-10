@@ -220,6 +220,7 @@ class PipelineTests(unittest.TestCase):
         js = (result["site"] / "site.js").read_text(encoding="utf-8")
         self.assertIn("Test Album", html)
         self.assertIn("歌词文学鉴赏", html)
+        self.assertRegex(html, r"\.\./assets/cover\.(?:jpg|svg)\?v=[a-f0-9]{12}")
         self.assertIn("First Track", js)
         self.assertNotIn("__TRACKS_JSON__", js)
         self.assertTrue((result["site"] / "site.css").exists())
