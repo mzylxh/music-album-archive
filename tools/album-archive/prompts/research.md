@@ -18,5 +18,6 @@
 7. 从封面提取五个核心色，写入 design/theme.json，并选择 paper、editorial、nocturnal 之一作为预设；保留可直接编辑的 palette 与 fonts 字段。
 8. 更新 references/sources.md，按官方与制作、采访与视觉、评论与评分分组，每条包含标题、网址、访问日期。
 9. 完成后用简短中文总结已核实内容、下载素材和仍待补的资料。
+10. 如果网络或资料源不可用，必须把具体阻塞写入 research/gaps.md 并停止；research-dossier.md 仍为模板时不得声称完成。不要编造事实来通过检查。
 
 不要复制完整歌词、完整评论或大段受版权保护的原文。所有引语尽量不超过一句。

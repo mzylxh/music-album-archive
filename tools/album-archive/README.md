@@ -56,10 +56,13 @@
 
 `research/research-dossier.md`、`references/sources.md`、`assets/manifest.json` 和 `design/theme.json` 是研究与生成辅助文件。页面不会直接读取它们。
 
-## 发布门禁
+## 研究与发布门禁
 
+- 研究完成后必须先通过结构检查：研究档案不能仍是模板，必须包含艺人、专辑、发行时间、标准版曲序表，并至少有 3 条可点击来源。
+- 研究门禁失败时会停止在 `research` 阶段，不启动 editorial，也不会覆盖已有正文；检查 `research.log`、补齐资料后运行 `resume`。
+- 时间线条目中的 Markdown 链接不会被误识别为“制作档案”字段。
 - 缺少专辑名、年份、曲目或四段字段时，`publish` 会停止。
-- 资料不足时允许生成短版页面，但会保留缺口提示。
+- 局部资料不足可以在研究档案与 `gaps.md` 中说明，但空模板不得进入 editorial。
 - 私人评价可以为空，`rate` 后再重新预览与发布。
 - 新出现的音乐风格会先进入待审核状态；发布前需要你确认。
 - 公开站始终从当前仓库的 `github/master` 部署，提交和推送只在 `publish` 中发生。

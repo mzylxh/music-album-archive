@@ -180,6 +180,34 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(rendered.count("<li>"), 1)
         self.assertIn('href="https://example.com/timeline"', rendered)
 
+    def test_placeholder_research_is_rejected(self):
+        research = self.album / "research"
+        references = self.album / "references"
+        research.mkdir()
+        references.mkdir()
+        (research / "research-dossier.md").write_text(
+            "# Test Album\n\n- 艺人：\n- 专辑：\n- 发行年份：\n\n## 2. 曲目与制作\n\n（列出标准版曲序、曲长与可核实制作人员。）\n",
+            encoding="utf-8",
+        )
+        (references / "sources.md").write_text("# Sources\n\n- [待补](https://example.com)\n", encoding="utf-8")
+        issues = pipeline.research_issues(self.album)
+        self.assertTrue(any("模板" in issue for issue in issues))
+        self.assertTrue(any("曲序" in issue for issue in issues))
+        self.assertTrue(any("来源" in issue for issue in issues))
+
+    def test_substantive_research_is_accepted(self):
+        research = self.album / "research"
+        references = self.album / "references"
+        research.mkdir()
+        references.mkdir()
+        dossier = "# Test Album\n\n- 艺人：Test Artist\n- 专辑：Test Album\n- 发行日期：2026-01-01\n\n| # | 曲名 |\n|---:|---|\n| 01 | First Track |\n\n" + "可核实的研究内容。" * 120
+        (research / "research-dossier.md").write_text(dossier, encoding="utf-8")
+        (references / "sources.md").write_text(
+            "# Sources\n\n- [One](https://example.com/one)\n- [Two](https://example.com/two)\n- [Three](https://example.com/three)\n",
+            encoding="utf-8",
+        )
+        self.assertEqual(pipeline.research_issues(self.album), [])
+
     def test_markdown_inline(self):
         rendered = pipeline.md_inline("**重点** [来源](https://example.com)")
         self.assertIn("<strong>重点</strong>", rendered)

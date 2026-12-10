@@ -6,6 +6,8 @@
 
 工作目标：根据 research/research-dossier.md、references/sources.md、assets/manifest.json 和 design/theme.json，把 content/website-copy.md 填写成最终可编辑的中文文字母稿。不要修改 site/、不要提交或推送 Git。
 
+开始前先检查研究档案。如果 research-dossier.md 仍有模板标记、没有标准版曲序或 references/sources.md 少于 3 条来源，立即停止，不要改写正文。
+
 写作结构不可变：
 - 00 页面基础与首屏
 - 01 视觉设计

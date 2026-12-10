@@ -302,6 +302,59 @@ def critical_issues(issues: list[str]) -> list[str]:
     return [issue for issue in issues if not any(marker in issue for marker in optional)]
 
 
+def research_issues(album_dir: Path) -> list[str]:
+    dossier_path = album_dir / "research" / "research-dossier.md"
+    sources_path = album_dir / "references" / "sources.md"
+    issues: list[str] = []
+    if not dossier_path.exists():
+        return ["研究档案不存在。"]
+    if not sources_path.exists():
+        return ["来源索引不存在。"]
+    dossier = read_text(dossier_path)
+    sources = read_text(sources_path)
+    for label in ("艺人", "专辑"):
+        match = re.search(rf"(?m)^-\s*{re.escape(label)}[：:]\s*(.*?)\s*$", dossier)
+        if not match or is_placeholder(match.group(1)):
+            issues.append(f"研究档案的“{label}”为空。")
+    if not re.search(r"(?m)^-\s*发行(?:日期|年份)[：:]\s*\S+", dossier):
+        issues.append("研究档案没有明确的发行日期或年份。")
+    template_markers = (
+        "（列出标准版曲序",
+        "（记录封面",
+        "（只写与理解本专辑有关的背景",
+        "（录音、制作、合作、发行与公开采访",
+        "（区分可命名的风格类型",
+        "（按曲序记录声音元素",
+        "（机构、原始分数",
+        "（每条来源标注日期",
+        "（资料冲突、未核实说法",
+    )
+    if any(marker in dossier for marker in template_markers):
+        issues.append("研究档案仍是未填写的模板。")
+    if len(re.sub(r"\s+", "", dossier)) < 800:
+        issues.append("研究档案内容过短，尚未形成可用研究。")
+    if not re.search(r"(?m)^\|\s*0?1\s*\|", dossier):
+        issues.append("研究档案缺少标准版曲序表。")
+    source_links = re.findall(r"\[[^\]]+\]\((https?://[^)]+)\)", sources)
+    if len(source_links) < 3:
+        issues.append("来源索引少于 3 条可点击来源。")
+    return issues
+
+
+def run_research_and_validate(album_dir: Path, values: dict[str, Any]) -> None:
+    run_codex("research", album_dir, PROMPTS / "research.md", values)
+    issues = research_issues(album_dir)
+    if issues:
+        write_state(album_dir, stage="research")
+        details = "\n".join(f" - {issue}" for issue in issues)
+        raise PipelineError(
+            "研究阶段没有形成可用母稿，已停止，不会运行 editorial。\n"
+            f"{details}\n"
+            "请检查 research.log、恢复资料来源后重新运行 resume。"
+        )
+    write_state(album_dir, stage="research-complete")
+
+
 def load_manifest() -> dict[str, Any]:
     return load_json(MANIFEST_PATH, {"version": 1, "albums": []})
 
@@ -853,10 +906,27 @@ def continue_album(slug: str) -> None:
         raise PipelineError(f"当前阶段是 {stage}，不能继续生成文字稿。")
     values = {"ARTIST": entry["artist"], "ALBUM": entry["album"], "YEAR": entry.get("year") or "待补", "SLUG": slug, "ROOT": str(ROOT), "CURRENT_DATE": now_iso()[:10]}
     if stage == "scaffold":
-        run_codex("research", album_dir, PROMPTS / "research.md", values)
-        write_state(album_dir, stage="research")
-        stage = "research"
-    if stage in {"research", "research-review", "research-complete"}:
+        run_research_and_validate(album_dir, values)
+        stage = "research-complete"
+    elif stage == "research":
+        run_research_and_validate(album_dir, values)
+        stage = "research-complete"
+    elif stage == "research-review":
+        issues = research_issues(album_dir)
+        if issues:
+            details = "\n".join(f" - {issue}" for issue in issues)
+            raise PipelineError(
+                "研究档案尚未通过检查，不会运行 editorial。\n"
+                f"{details}\n"
+                "请修正研究档案后重新运行 resume。"
+            )
+        write_state(album_dir, stage="research-complete")
+        stage = "research-complete"
+    if stage == "research-complete":
+        issues = research_issues(album_dir)
+        if issues:
+            details = "\n".join(f" - {issue}" for issue in issues)
+            raise PipelineError("研究档案尚未通过检查，不会运行 editorial。\n" + details)
         run_editorial(album_dir, values)
         write_state(album_dir, stage="draft")
     print(f"文字稿已完成：{album_dir / 'content' / 'website-copy.md'}")
@@ -877,8 +947,7 @@ def run_new(args: argparse.Namespace) -> None:
     album_dir = scaffold(artist, album, args.year, slug, manifest)
     values = {"ARTIST": artist, "ALBUM": album, "YEAR": args.year or "待补", "SLUG": slug, "ROOT": str(ROOT), "CURRENT_DATE": now_iso()[:10]}
     if not args.no_ai:
-        run_codex("research", album_dir, PROMPTS / "research.md", values)
-        write_state(album_dir, stage="research")
+        run_research_and_validate(album_dir, values)
         run_editorial(album_dir, values)
         write_state(album_dir, stage="draft")
     else:
