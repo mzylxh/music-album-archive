@@ -293,6 +293,20 @@ class PipelineTests(unittest.TestCase):
         css = pipeline.render_css(theme)
         self.assertIn(f"--sky-pale: {muted};", css)
 
+    def test_style_links_follow_standard_taxonomy(self):
+        categories = pipeline.style_categories()
+        self.assertEqual(list(categories), ["Rock", "Pop", "R&B / Soul", "Classical"])
+        self.assertEqual([len(items) for items in categories.values()], [7, 9, 3, 1])
+        expected = {
+            "blue-eyed soul": "rnb-soul.html#blue-eyed-soul",
+            "soul": "rnb-soul.html#soul",
+            "R&B": "rnb-soul.html#r-b",
+            "Québec chanson": "pop.html#quebec-chanson",
+            "choral music": "classical.html#choral-music",
+        }
+        for term, target in expected.items():
+            self.assertTrue(pipeline.style_link(term).endswith(target))
+
     def test_missing_track_field_is_critical(self):
         model = pipeline.parse_copy(self.album / "content" / "website-copy.md")
         model["tracks"][0]["literature"] = ""

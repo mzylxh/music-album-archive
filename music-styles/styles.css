@@ -153,6 +153,24 @@ img { display: block; max-width: 100%; height: auto; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(18px, 3vw, 30px);
 }
+.taxonomy-note {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: -12px 0 clamp(26px, 4vw, 42px);
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  line-height: 1.8;
+}
+.taxonomy-note strong {
+  flex: 0 0 auto;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
 .category-card {
   position: relative;
   display: flex;
@@ -177,7 +195,7 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .category-card:nth-child(1) { --card-bg: #263d28; --card-ink: #f4ead6; }
 .category-card:nth-child(2) { --card-bg: #d79589; --card-ink: #27201e; }
-.category-card:nth-child(3) { --card-bg: #7b573d; --card-ink: #f8f4ed; }
+.category-card:nth-child(3) { --card-bg: #6a3f4a; --card-ink: #f8f4ed; }
 .category-card:nth-child(4) { --card-bg: #4c6371; --card-ink: #f8f4ed; }
 .category-card__top {
   position: relative;
@@ -215,8 +233,8 @@ img { display: block; max-width: 100%; height: auto; }
 .category-card:hover .category-card__enter::after { transform: translateX(6px); }
 body.theme-rock { --accent: #42553c; --accent-soft: #d8dfd2; }
 body.theme-pop { --accent: #88444a; --accent-soft: #edd7d4; }
-body.theme-folk { --accent: #6f4a2d; --accent-soft: #e7d8c1; }
-body.theme-choral { --accent: #455d6a; --accent-soft: #d9e2e6; }
+body.theme-rnb { --accent: #6a3f4a; --accent-soft: #ead9dc; }
+body.theme-classical { --accent: #455d6a; --accent-soft: #d9e2e6; }
 
 .breadcrumbs {
   display: flex;
@@ -379,6 +397,7 @@ body.theme-choral { --accent: #455d6a; --accent-soft: #d9e2e6; }
   .category-card { min-height: 220px; }
   .dictionary-intro { grid-template-columns: 1fr; align-items: start; }
   .dictionary-count { justify-self: start; }
+  .taxonomy-note { flex-direction: column; gap: 4px; margin-top: -6px; }
   .category-hero { grid-template-columns: 1fr; }
   .category-meta { text-align: left; }
   .style-entry { grid-template-columns: 1fr; gap: 12px; }
@@ -400,6 +419,7 @@ body.theme-choral { --accent: #455d6a; --accent-soft: #d9e2e6; }
 }
 
 /* Detail contrast roles for shared dictionary pages. */
+.category-card:nth-child(3) { --card-bg: #6a3f4a; --card-ink: #f8f4ed; }
 .category-card:nth-child(4) { --card-bg: #4c6371; --card-ink: #f8f4ed; }
 .site-header { background: var(--paper-light); border-bottom-color: var(--line); }
 .site-nav a { color: var(--ink-soft); }

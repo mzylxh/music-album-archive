@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -853,15 +854,27 @@ def style_categories() -> dict[str, list[dict[str, str]]]:
     return categories
 
 
+def style_slug(term: str) -> str:
+    normalized = unicodedata.normalize("NFKD", term.lower()).encode("ascii", "ignore").decode("ascii")
+    return re.sub(r"[^a-z0-9]+", "-", normalized).strip("-")
+
+
 def style_link(term: str) -> str:
     lower = term.lower().strip()
     for category, entries in style_categories().items():
         for item in entries:
             if lower in {item["en"].lower(), item["zh"].lower()}:
-                category_file = {"Rock": "rock", "Pop": "pop", "Folk & Chanson": "folk-chanson", "Choral & Vocal": "choral-vocal"}.get(category, "rock")
-                slug = re.sub(r"[^a-z0-9]+", "-", item["en"].lower()).strip("-")
+                category_file = {
+                    "Rock": "rock",
+                    "Pop": "pop",
+                    "R&B / Soul": "rnb-soul",
+                    "Classical": "classical",
+                }.get(category)
+                if not category_file:
+                    category_file = style_slug(category) or "rock"
+                slug = style_slug(item["en"]) or "pending"
                 return f"../../music-styles/{category_file}.html#{slug}"
-    slug = re.sub(r"[^a-z0-9]+", "-", lower).strip("-") or "pending"
+    slug = style_slug(term) or "pending"
     pending_path = ROOT / "music-styles" / "pending.json"
     pending = load_json(pending_path, {"styles": []})
     known = {item["term"].lower() for item in pending.get("styles", [])}

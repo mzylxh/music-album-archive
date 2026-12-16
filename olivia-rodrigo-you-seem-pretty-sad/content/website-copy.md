@@ -384,7 +384,7 @@ NPR Music 的 Hazel Cills 给出更保留的判断：她认为前半段有情节
 
 - 全站入口：`../../music-styles/index.html`
 - 词条源文件：`../../music-styles/content.md`
-- 大类别：Rock｜Pop｜Folk & Chanson｜Choral & Vocal
+- 大类别：Rock｜Pop｜R&B / Soul｜Classical
 - 具体词条与代表作品在共享词典中统一维护。
 ## 09 来源与资料
 

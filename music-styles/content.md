@@ -1,8 +1,8 @@
 # 唱片档案音乐风格词典
 
-> 版本：1.1
+> 版本：1.2
 > 日期：2026-12-16
-> 结构：大类别 → 风格词条。所有专辑共用本文件与对应网页。
+> 结构：一级为通用流派大类，二级为具体风格词条。跨门类风格按历史来源与主要听感归入一个主类。
 
 ## Rock
 
@@ -98,6 +98,14 @@
 
 代表作品：*Wake Up*（Arcade Fire）、*what's wrong with me*、*cigarette smoke*（Olivia Rodrigo）。
 
+### Québec chanson / 魁北克香颂
+
+来自法语歌曲传统，强调语言、叙事与旋律。进入摇滚编曲后，手风琴、弦乐和法语演唱会把地域记忆带进乐队的声音。
+
+代表作品：*Une année sans lumière*、*Haïti*（Arcade Fire）。
+
+## R&B / Soul
+
 ### blue-eyed soul / 蓝眼灵魂乐
 
 由白人音乐人演绎的灵魂乐与节奏布鲁斯支系，保留灵魂乐式的声线、和声与律动，常与蓝调、摇滚或流行制作结合。
@@ -116,15 +124,7 @@
 
 代表作品：*I Don't Trust Myself (With Loving You)*、*Vultures*、*The Heart of Life*（John Mayer）。
 
-## Folk & Chanson
-
-### Québec chanson / 魁北克香颂
-
-来自法语歌曲传统，强调语言、叙事与旋律。进入摇滚编曲后，手风琴、弦乐和法语演唱会把地域记忆带进乐队的声音。
-
-代表作品：*Une année sans lumière*、*Haïti*（Arcade Fire）。
-
-## Choral & Vocal
+## Classical
 
 ### choral music / 合唱音乐
 

@@ -357,7 +357,7 @@ Win Butler 和 Chassagne 轮流承担主唱，其他成员在关键位置加入�
 
 - 全站入口：`../../music-styles/index.html`
 - 词条源文件：`../../music-styles/content.md`
-- 大类别：Rock｜Pop｜Folk & Chanson｜Choral & Vocal
+- 大类别：Rock｜Pop｜R&B / Soul｜Classical
 - 具体词条与代表作品在共享词典中统一维护。
 ## 10 图片替代文本与全站辅助文案
 
