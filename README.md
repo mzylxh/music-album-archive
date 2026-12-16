@@ -21,7 +21,7 @@
 
 共享目录：
 
-- music-styles/：所有专辑共用的音乐风格词典，先按 Rock、Pop、R&B / Soul、Classical 四个通用流派大类分类。
+- music-styles/：所有专辑共用的音乐风格词典，按“一级通用流派大类 → 二级子流派家族 → 三级具体风格”组织。
 - music-styles/content.md：共享词条正文。
 
 ## 发布规则

@@ -831,22 +831,45 @@ def render_js(model: dict[str, Any]) -> str:
     return template
 
 
-def style_categories() -> dict[str, list[dict[str, str]]]:
+def style_slug(term: str) -> str:
+    normalized = unicodedata.normalize("NFKD", term.lower()).encode("ascii", "ignore").decode("ascii")
+    return re.sub(r"[^a-z0-9]+", "-", normalized).strip("-")
+
+
+def style_groups() -> dict[str, list[dict[str, Any]]]:
     path = ROOT / "music-styles" / "content.md"
     if not path.exists():
         return {}
-    categories: dict[str, list[dict[str, str]]] = {}
+    categories: dict[str, list[dict[str, Any]]] = {}
     current = ""
+    group: dict[str, Any] | None = None
     entry: dict[str, str] | None = None
     for line in read_text(path).splitlines():
         if line.startswith("## "):
             current = line[3:].strip()
             categories.setdefault(current, [])
+            group = None
+            entry = None
         elif line.startswith("### "):
             title = line[4:].strip()
             parts = re.split(r"\s*/\s*", title, maxsplit=1)
+            group = {
+                "title": title,
+                "en": parts[0].strip(),
+                "zh": parts[1].strip() if len(parts) > 1 else "",
+                "slug": style_slug(parts[0]),
+                "styles": [],
+            }
+            categories.setdefault(current, []).append(group)
+            entry = None
+        elif line.startswith("#### "):
+            title = line[5:].strip()
+            parts = re.split(r"\s*/\s*", title, maxsplit=1)
             entry = {"title": title, "en": parts[0].strip(), "zh": parts[1].strip() if len(parts) > 1 else "", "body": ""}
-            categories.setdefault(current, []).append(entry)
+            if group is None:
+                group = {"title": "", "en": "", "zh": "", "slug": "", "styles": []}
+                categories.setdefault(current, []).append(group)
+            group["styles"].append(entry)
         elif entry is not None and current:
             text = line.strip()
             if text and not text.startswith("代表作品："):
@@ -854,9 +877,17 @@ def style_categories() -> dict[str, list[dict[str, str]]]:
     return categories
 
 
-def style_slug(term: str) -> str:
-    normalized = unicodedata.normalize("NFKD", term.lower()).encode("ascii", "ignore").decode("ascii")
-    return re.sub(r"[^a-z0-9]+", "-", normalized).strip("-")
+def style_categories() -> dict[str, list[dict[str, str]]]:
+    categories: dict[str, list[dict[str, str]]] = {}
+    for category, groups in style_groups().items():
+        categories[category] = []
+        for group in groups:
+            for style in group["styles"]:
+                item = dict(style)
+                item["group"] = group["title"]
+                item["groupSlug"] = group["slug"]
+                categories[category].append(item)
+    return categories
 
 
 def style_link(term: str) -> str:
