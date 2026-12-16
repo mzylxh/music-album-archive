@@ -302,6 +302,41 @@ def critical_issues(issues: list[str]) -> list[str]:
     return [issue for issue in issues if not any(marker in issue for marker in optional)]
 
 
+def _clean_research_cell(value: str) -> str:
+    return re.sub(r"[*_`]+", "", value).strip()
+
+
+def _research_field_value(dossier: str, label: str) -> str:
+    wanted = _clean_research_cell(label)
+    for line in dossier.splitlines():
+        bullet = re.match(r"^\s*[-*]\s*(.+?)\s*[：:]\s*(.+?)\s*$", line)
+        if bullet and _clean_research_cell(bullet.group(1)) == wanted:
+            return _clean_research_cell(bullet.group(2))
+        table = re.match(r"^\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|", line)
+        if table and _clean_research_cell(table.group(1)) == wanted:
+            return _clean_research_cell(table.group(2))
+    return ""
+
+
+def _research_release_value(dossier: str) -> str:
+    for line in dossier.splitlines():
+        bullet = re.match(r"^\s*[-*]\s*(.+?)\s*[：:]\s*(.+?)\s*$", line)
+        if bullet:
+            label = _clean_research_cell(bullet.group(1))
+            if "发行日期" in label or "发行年份" in label:
+                value = _clean_research_cell(bullet.group(2))
+                if value and not is_placeholder(value):
+                    return value
+        table = re.match(r"^\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|", line)
+        if table:
+            label = _clean_research_cell(table.group(1))
+            if label == "年份" or "发行日期" in label or "发行年份" in label:
+                value = _clean_research_cell(table.group(2))
+                if value and not is_placeholder(value):
+                    return value
+    return ""
+
+
 def research_issues(album_dir: Path) -> list[str]:
     dossier_path = album_dir / "research" / "research-dossier.md"
     sources_path = album_dir / "references" / "sources.md"
@@ -313,10 +348,10 @@ def research_issues(album_dir: Path) -> list[str]:
     dossier = read_text(dossier_path)
     sources = read_text(sources_path)
     for label in ("艺人", "专辑"):
-        match = re.search(rf"(?m)^-\s*{re.escape(label)}[：:]\s*(.*?)\s*$", dossier)
-        if not match or is_placeholder(match.group(1)):
+        value = _research_field_value(dossier, label)
+        if not value or is_placeholder(value):
             issues.append(f"研究档案的“{label}”为空。")
-    if not re.search(r"(?m)^-\s*发行(?:日期|年份)[：:]\s*\S+", dossier):
+    if not _research_release_value(dossier):
         issues.append("研究档案没有明确的发行日期或年份。")
     template_markers = (
         "（列出标准版曲序",
@@ -335,8 +370,13 @@ def research_issues(album_dir: Path) -> list[str]:
         issues.append("研究档案内容过短，尚未形成可用研究。")
     if not re.search(r"(?m)^\|\s*0?1\s*\|", dossier):
         issues.append("研究档案缺少标准版曲序表。")
-    source_links = re.findall(r"\[[^\]]+\]\((https?://[^)]+)\)", sources)
-    if len(source_links) < 3:
+    raw_urls = re.findall(r"https?://[^\s<>\"']+", sources)
+    source_urls = {
+        url.rstrip(".,;）)")
+        for url in raw_urls
+        if "example.com" not in url and "example.org" not in url
+    }
+    if len(source_urls) < 3:
         issues.append("来源索引少于 3 条可点击来源。")
     return issues
 
@@ -420,13 +460,37 @@ def find_codex() -> str:
     raise PipelineError("找不到 Codex CLI。请把 codex.exe 加入 PATH，或设置 ALBUM_CODEX 环境变量。")
 
 
+def read_progress_lines(path: Path, seen_count: int) -> tuple[list[str], int]:
+    if not path.exists():
+        return [], seen_count
+    raw_lines = read_text(path).splitlines()
+    lines = []
+    for line in raw_lines:
+        value = re.sub(r"^\s*[-*•]\s*", "", line).strip()
+        if value and not value.startswith("#"):
+            lines.append(value[:180])
+    if len(lines) < seen_count:
+        seen_count = 0
+    return lines[seen_count:], len(lines)
+
+
+def report_codex_progress(stage: str, progress_path: Path, seen_count: int) -> int:
+    new_lines, seen_count = read_progress_lines(progress_path, seen_count)
+    label = "发现" if stage == "research" else "进展"
+    for line in new_lines:
+        print(f"[Codex] {stage} {label}：{line}", flush=True)
+    return seen_count
+
+
 def run_codex_prompt(stage: str, album_dir: Path, prompt: str) -> str:
     log_path = album_dir / "logs" / f"{stage}.log"
+    progress_path = album_dir / "logs" / f"{stage}-progress.md"
     last_path = album_dir / "content" / ".codex-last.md"
     log_path.parent.mkdir(exist_ok=True)
+    progress_path.write_text("", encoding="utf-8")
     command = [find_codex(), "exec", "-C", str(album_dir), "-s", "workspace-write", "--output-last-message", str(last_path)]
     print(f"[Codex] {stage} 开始，日志：{log_path}")
-    print("[Codex] 研究和写作可能需要几分钟；窗口会持续显示进度，请不要关闭。", flush=True)
+    print("[Codex] 核实到有价值的信息时会在这里简短播报，请保持窗口开启。", flush=True)
     started = time.monotonic()
     try:
         with log_path.open("w", encoding="utf-8") as log_handle:
@@ -437,17 +501,15 @@ def run_codex_prompt(stage: str, album_dir: Path, prompt: str) -> str:
             if process.stdin:
                 process.stdin.write(prompt)
                 process.stdin.close()
-            last_tick = -1
+            seen_progress = 0
             while process.poll() is None:
                 elapsed = int(time.monotonic() - started)
                 if elapsed >= 3600:
                     process.terminate()
                     raise PipelineError(f"Codex {stage} 超时。日志：{log_path}")
-                tick = elapsed // 10
-                if tick != last_tick:
-                    print(f"[Codex] {stage} 进行中：{elapsed} 秒", flush=True)
-                    last_tick = tick
+                seen_progress = report_codex_progress(stage, progress_path, seen_progress)
                 time.sleep(1)
+            report_codex_progress(stage, progress_path, seen_progress)
             code = process.returncode
     except KeyboardInterrupt:
         try:
@@ -514,7 +576,7 @@ def run_editorial(album_dir: Path, values: dict[str, Any]) -> None:
 
 --- OUTPUT CONTRACT ---
 Return ONLY the complete Markdown content for content/website-copy.md.
-Do not use tools. Do not discuss the task. Do not wrap the answer in a code fence.
+The only permitted tool use is appending brief progress lines to logs/editorial-progress.md; do not modify any other file. Do not discuss the task. Do not wrap the answer in a code fence.
 Keep the section structure exactly as the current template. Fill verifiable content from the research dossier. Keep private evaluation fields empty. If a section is not supported by the research material, use the existing placeholder form.
 """
     generated = clean_generated_markdown(run_codex_prompt("editorial", album_dir, prompt))
@@ -924,7 +986,11 @@ def continue_album(slug: str) -> None:
         run_research_and_validate(album_dir, values)
         stage = "research-complete"
     elif stage == "research":
-        run_research_and_validate(album_dir, values)
+        issues = research_issues(album_dir)
+        if issues:
+            run_research_and_validate(album_dir, values)
+        else:
+            write_state(album_dir, stage="research-complete")
         stage = "research-complete"
     elif stage == "research-review":
         issues = research_issues(album_dir)

@@ -1,3 +1,5 @@
+import contextlib
+import io
 import json
 import shutil
 import sys
@@ -203,7 +205,48 @@ class PipelineTests(unittest.TestCase):
         dossier = "# Test Album\n\n- 艺人：Test Artist\n- 专辑：Test Album\n- 发行日期：2026-01-01\n\n| # | 曲名 |\n|---:|---|\n| 01 | First Track |\n\n" + "可核实的研究内容。" * 120
         (research / "research-dossier.md").write_text(dossier, encoding="utf-8")
         (references / "sources.md").write_text(
-            "# Sources\n\n- [One](https://example.com/one)\n- [Two](https://example.com/two)\n- [Three](https://example.com/three)\n",
+            "# Sources\n\n- [One](https://source-one.test/one)\n- [Two](https://source-two.test/two)\n- [Three](https://source-three.test/three)\n",
+            encoding="utf-8",
+        )
+        self.assertEqual(pipeline.research_issues(self.album), [])
+
+    def test_progress_lines_are_incremental(self):
+        path = self.album / "logs" / "research-progress.md"
+        path.parent.mkdir()
+        path.write_text("# 进度\n\n- 第一条发现\n- 第二条发现\n", encoding="utf-8")
+        new_lines, seen = pipeline.read_progress_lines(path, 0)
+        self.assertEqual(new_lines, ["第一条发现", "第二条发现"])
+        self.assertEqual(seen, 2)
+        path.write_text("# 进度\n\n- 第一条发现\n- 第二条发现\n- 第三条发现\n", encoding="utf-8")
+        new_lines, seen = pipeline.read_progress_lines(path, seen)
+        self.assertEqual(new_lines, ["第三条发现"])
+        self.assertEqual(seen, 3)
+        path.write_text("# 进度\n\n- 新一轮发现\n", encoding="utf-8")
+        new_lines, seen = pipeline.read_progress_lines(path, seen)
+        self.assertEqual(new_lines, ["新一轮发现"])
+        self.assertEqual(seen, 1)
+
+    def test_progress_report_prints_findings_without_timer(self):
+        path = self.album / "logs" / "research-progress.md"
+        path.parent.mkdir()
+        path.write_text("- 标准版共 12 首，总长 34:23\n", encoding="utf-8")
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            seen = pipeline.report_codex_progress("research", path, 0)
+        self.assertEqual(seen, 1)
+        text = output.getvalue()
+        self.assertIn("[Codex] research 发现：标准版共 12 首，总长 34:23", text)
+        self.assertNotIn("进行中", text)
+
+    def test_table_research_with_raw_source_urls_is_accepted(self):
+        research = self.album / "research"
+        references = self.album / "references"
+        research.mkdir()
+        references.mkdir()
+        dossier = "# Test Album\n\n| 项目 | 核实内容 |\n|---|---|\n| 艺人 | Test Artist |\n| 专辑 | Test Album |\n| 美国／Apple Music发行日期 | 2026-01-01 |\n\n| # | 曲名 |\n|---:|---|\n| 1 | First Track |\n\n" + "可核实的研究内容。" * 120
+        (research / "research-dossier.md").write_text(dossier, encoding="utf-8")
+        (references / "sources.md").write_text(
+            "# Sources\n\n- One — https://source-one.test/one\n- Two — https://source-two.test/two\n- Three — https://source-three.test/three\n",
             encoding="utf-8",
         )
         self.assertEqual(pipeline.research_issues(self.album), [])

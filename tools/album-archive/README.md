@@ -30,6 +30,8 @@
 
 `new` 默认调用 Codex CLI 两轮：研究资料和编辑文字稿。不会自动发布。
 
+运行期间不再每 10 秒播报耗时。Codex 会把新核实到的发行信息、曲序、制作人、封面线索、评分等写入 `logs/research-progress.md`，编辑阶段把章节进度写入 `logs/editorial-progress.md`；外层窗口只实时播报这些新增要点。
+
 ## 目录与职责
 
 - `album.ps1`：唯一 PowerShell 入口，调用共享 Python；`preview` 与 `publish` 前自动压缩图片。
@@ -60,6 +62,7 @@
 ## 研究与发布门禁
 
 - 研究完成后必须先通过结构检查：研究档案不能仍是模板，必须包含艺人、专辑、发行时间、标准版曲序表，并至少有 3 条可点击来源。
+- 研究档案支持 `- 字段：值` 与 Markdown 表格两种写法；来源索引同时识别 Markdown 链接与直接 URL。
 - 研究门禁失败时会停止在 `research` 阶段，不启动 editorial，也不会覆盖已有正文；检查 `research.log`、补齐资料后运行 `resume`。
 - 时间线条目中的 Markdown 链接不会被误识别为“制作档案”字段。
 - 缺少专辑名、年份、曲目或四段字段时，`publish` 会停止。
