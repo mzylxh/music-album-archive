@@ -216,48 +216,44 @@ def _contrast_ratio(first: str, second: str) -> float:
     return (high + 0.05) / (low + 0.05)
 
 
-def _darken_for_contrast(value: str, background: str, target: float = 4.5) -> str:
+def _rgb_channels(value: str) -> list[int]:
     value = value.lstrip("#")
     if len(value) != 6:
-        return "#" + value
-    rgb = [int(value[index:index + 2], 16) for index in (0, 2, 4)]
-    for factor in [index / 100 for index in range(94, 39, -2)]:
-        candidate = "#" + "".join(f"{round(channel * factor):02X}" for channel in rgb)
-        if _contrast_ratio(candidate, background) >= target:
-            return candidate
-    return "#000000"
+        return [0, 0, 0]
+    return [int(value[index:index + 2], 16) for index in (0, 2, 4)]
 
 
-def _lighten_for_contrast(value: str, background: str, target: float = 4.5) -> str:
-    value = value.lstrip("#")
-    if len(value) != 6:
-        return "#" + value
-    rgb = [int(value[index:index + 2], 16) for index in (0, 2, 4)]
-    for step in range(1, 11):
-        amount = step / 10
-        candidate = "#" + "".join(f"{round(channel + (255 - channel) * amount):02X}" for channel in rgb)
-        if _contrast_ratio(candidate, background) >= target:
-            return candidate
-    return "#FFFFFF"
+def _mix_hex(first: str, second: str, first_weight: float) -> str:
+    weight = min(1.0, max(0.0, first_weight))
+    first_rgb = _rgb_channels(first)
+    second_rgb = _rgb_channels(second)
+    return "#" + "".join(
+        f"{round(a * weight + b * (1 - weight)):02X}"
+        for a, b in zip(first_rgb, second_rgb)
+    )
 
 
-def _adjust_for_contrast(value: str, background: str, target: float = 4.5) -> str:
-    if _hex_luminance(background) < 0.5:
-        return _lighten_for_contrast(value, background, target)
-    return _darken_for_contrast(value, background, target)
+def _minimum_contrast(value: str, backgrounds: list[str]) -> float:
+    return min((_contrast_ratio(value, background) for background in backgrounds), default=21.0)
 
 
 def _ensure_contrast(value: str, backgrounds: list[str], target: float = 5.2) -> str:
-    candidate = value
-    for _ in range(4):
-        changed = False
-        for background in backgrounds:
-            if _contrast_ratio(candidate, background) + 0.01 < target:
-                candidate = _adjust_for_contrast(candidate, background, target)
-                changed = True
-        if not changed:
-            break
-    return candidate
+    if _minimum_contrast(value, backgrounds) + 0.01 >= target:
+        return value
+    rgb = _rgb_channels(value)
+    darkened = [
+        "#" + "".join(f"{round(channel * factor):02X}" for channel in rgb)
+        for factor in [index / 100 for index in range(98, 1, -2)]
+    ]
+    lightened = [
+        "#" + "".join(f"{round(channel + (255 - channel) * amount):02X}" for channel in rgb)
+        for amount in [index / 50 for index in range(1, 51)]
+    ]
+    for candidate in darkened + lightened:
+        if _minimum_contrast(candidate, backgrounds) + 0.01 >= target:
+            return candidate
+    candidates = [value] + darkened + lightened
+    return max(candidates, key=lambda candidate: _minimum_contrast(candidate, backgrounds))
 
 
 def normalize_theme(theme: dict[str, Any] | None) -> dict[str, Any]:
@@ -269,10 +265,12 @@ def normalize_theme(theme: dict[str, Any] | None) -> dict[str, Any]:
     paper = palette.get("paper", "#FFFFFF")
     wash = palette.get("wash", paper)
     mist = palette.get("mist", paper)
-    ink = _ensure_contrast(palette.get("ink", "#000000"), [paper, wash, mist], 7.0)
+    muted_surface = _mix_hex(mist, paper, 0.24)
+    text_surfaces = [paper, wash, muted_surface]
+    ink = _ensure_contrast(palette.get("ink", "#000000"), text_surfaces, 7.0)
     palette["ink"] = ink
-    palette["inkSoft"] = _ensure_contrast(palette.get("inkSoft", ink), [paper, wash, mist], 5.2)
-    palette["accent"] = _ensure_contrast(palette.get("accent", ink), [paper, wash, mist], 5.2)
+    palette["inkSoft"] = _ensure_contrast(palette.get("inkSoft", ink), text_surfaces, 5.2)
+    palette["accent"] = _ensure_contrast(palette.get("accent", ink), text_surfaces, 5.2)
     palette["highlight"] = _ensure_contrast(palette.get("highlight", paper), [ink], 5.2)
     return {"active": incoming.get("active", "editorial"), "palette": palette, "fonts": fonts, "cover": incoming.get("cover", "assets/cover.jpg"), "artist": incoming.get("artist", "assets/artist.jpg")}
 
@@ -814,7 +812,7 @@ def render_site(model: dict[str, Any], theme: dict[str, Any], assets: dict[str, 
 def render_css(theme: dict[str, Any]) -> str:
     template = read_text(TEMPLATES / "site.template.css")
     p, f = theme["palette"], theme["fonts"]
-    values = {"{{MIST}}": p["mist"], "{{INK_SOFT}}": p["inkSoft"], "{{HIGHLIGHT}}": p["highlight"], "{{WASH}}": p["wash"], "{{ACCENT_SOFT}}": p["accentSoft"], "{{ACCENT}}": p["accent"], "{{PAPER}}": p["paper"], "{{INK}}": p["ink"], "{{DISPLAY}}": f["display"], "{{EDITORIAL}}": f["editorial"], "{{SERIF_CN}}": f["serifCn"], "{{BODY}}": f["body"], "{{MONO}}": f["mono"]}
+    values = {"{{MIST}}": p["mist"], "{{MUTED}}": _mix_hex(p["mist"], p["paper"], 0.24), "{{INK_SOFT}}": p["inkSoft"], "{{HIGHLIGHT}}": p["highlight"], "{{WASH}}": p["wash"], "{{ACCENT_SOFT}}": p["accentSoft"], "{{ACCENT}}": p["accent"], "{{PAPER}}": p["paper"], "{{INK}}": p["ink"], "{{DISPLAY}}": f["display"], "{{EDITORIAL}}": f["editorial"], "{{SERIF_CN}}": f["serifCn"], "{{BODY}}": f["body"], "{{MONO}}": f["mono"]}
     for key, value in values.items():
         template = template.replace(key, value)
     contrast = read_text(TEMPLATES / "site.contrast.css")

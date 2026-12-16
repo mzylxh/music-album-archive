@@ -268,6 +268,31 @@ class PipelineTests(unittest.TestCase):
         self.assertNotIn("__TRACKS_JSON__", js)
         self.assertTrue((result["site"] / "site.css").exists())
 
+    def test_theme_with_mid_gray_mist_keeps_readable_ink(self):
+        theme = pipeline.normalize_theme({
+            "active": "editorial",
+            "palette": {
+                "paper": "#F3F5F5",
+                "ink": "#1F2324",
+                "inkSoft": "#707676",
+                "accent": "#02A0C3",
+                "accentSoft": "#5B94A5",
+                "highlight": "#B7DDE5",
+                "mist": "#83878A",
+                "wash": "#E7EBEC",
+            },
+        })
+        palette = theme["palette"]
+        muted = pipeline._mix_hex(palette["mist"], palette["paper"], 0.24)
+        surfaces = [palette["paper"], palette["wash"], muted]
+        self.assertGreaterEqual(min(pipeline._contrast_ratio(palette["ink"], bg) for bg in surfaces), 7.0)
+        self.assertGreaterEqual(min(pipeline._contrast_ratio(palette["inkSoft"], bg) for bg in surfaces), 5.2)
+        self.assertGreaterEqual(min(pipeline._contrast_ratio(palette["accent"], bg) for bg in surfaces), 5.2)
+        self.assertEqual(palette["mist"], "#83878A")
+        self.assertNotEqual(palette["ink"], "#FFFFFF")
+        css = pipeline.render_css(theme)
+        self.assertIn(f"--sky-pale: {muted};", css)
+
     def test_missing_track_field_is_critical(self):
         model = pipeline.parse_copy(self.album / "content" / "website-copy.md")
         model["tracks"][0]["literature"] = ""

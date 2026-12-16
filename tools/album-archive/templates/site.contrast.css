@@ -233,7 +233,7 @@ a:hover { color: var(--ink); }
 .review-card--featured a:hover { color: var(--paper); }
 
 .review-context {
-  background: color-mix(in srgb, var(--ink) 22%, transparent);
+  background: color-mix(in srgb, var(--ink) 6%, var(--paper));
   border-color: var(--line);
 }
 .review-context h3 { color: var(--ink); }
