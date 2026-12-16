@@ -1,7 +1,7 @@
 # 唱片档案音乐风格词典
 
-> 版本：1.0  
-> 日期：2026-12-06  
+> 版本：1.1
+> 日期：2026-12-16
 > 结构：大类别 → 风格词条。所有专辑共用本文件与对应网页。
 
 ## Rock
@@ -29,6 +29,24 @@
 强调紧凑节奏、棱角分明的吉他和贝斯、克制音色与不安定的空间。旋律可以清楚，整体听感保持警觉和推进感。
 
 代表作品：*Neighborhood #3 (Power Out)*（Arcade Fire）、*maggots for brains*、*the cure*、*expectations*（Olivia Rodrigo）。
+
+### blues rock / 蓝调摇滚
+
+以蓝调音阶、推弦和呼应式乐句为根基，配合摇滚鼓组与电吉他音色。编曲保留即兴空间，也强调清晰的主唱与律动。
+
+代表作品：*Gravity*、*Slow Dancing in a Burning Room*、*Vultures*（John Mayer）。
+
+### pop rock / 流行摇滚
+
+用清晰旋律、可唱的副歌与摇滚乐队编制搭建歌曲，制作上保留吉他、贝斯、鼓的现场质感，同时强化流行歌曲的段落和记忆点。
+
+代表作品：*Waiting on the World to Change*、*Dreaming with a Broken Heart*、*The Heart of Life*（John Mayer）。
+
+### soft rock / 软摇滚
+
+以柔和音色、舒缓节奏和清晰旋律为主，常用原声吉他、钢琴与克制鼓组，让摇滚编制呈现温暖、亲近的听感。
+
+代表作品：*The Heart of Life*、*Dreaming with a Broken Heart*（John Mayer）。
 
 ## Pop
 
@@ -79,6 +97,24 @@
 使用钢琴、弦乐、戏剧化段落与装饰性旋律，把流行歌曲推向更完整的室内乐场景。
 
 代表作品：*Wake Up*（Arcade Fire）、*what's wrong with me*、*cigarette smoke*（Olivia Rodrigo）。
+
+### blue-eyed soul / 蓝眼灵魂乐
+
+由白人音乐人演绎的灵魂乐与节奏布鲁斯支系，保留灵魂乐式的声线、和声与律动，常与蓝调、摇滚或流行制作结合。
+
+代表作品：*Gravity*、*The Heart of Life*、*I'm Gonna Find Another You*（John Mayer）。
+
+### soul / 灵魂乐
+
+以富有情感的人声、呼应式和声、律动鲜明的贝斯与鼓为核心，吸收福音音乐与节奏布鲁斯的演唱方式，强调表演的直接感染力。
+
+代表作品：*Gravity*、*Waiting on the World to Change*、*I'm Gonna Find Another You*（John Mayer）。
+
+### R&B / 节奏布鲁斯
+
+以节奏组、键盘、人声和声与顺滑旋律为核心，融合灵魂乐、放克与流行制作，重视律动、音色质感和演唱细节。
+
+代表作品：*I Don't Trust Myself (With Loving You)*、*Vultures*、*The Heart of Life*（John Mayer）。
 
 ## Folk & Chanson
 

@@ -65,6 +65,19 @@
       "cover": "olivia-dean-the-art-of-loving/assets/cover.jpg",
       "coverAlt": "Olivia Dean 的黑白动态模糊肖像，人物笑着向画面右侧倾身。",
       "accent": "#7A3F36"
+    },
+    {
+      "slug": "john-mayer-continuum",
+      "artist": "John Mayer",
+      "album": "Continuum",
+      "year": 2006,
+      "index": 6,
+      "status": "published",
+      "kind": "generated",
+      "path": "john-mayer-continuum/site/index.html",
+      "cover": "john-mayer-continuum/assets/cover.jpg",
+      "coverAlt": "John Mayer《Continuum》官方数字封面：冷灰底上是深灰色加宽字标 CONTINUUM，下方以青蓝色写着 MUSIC BY JOHN MAYER，底部有 Columbia Records 标志与编号。",
+      "accent": "#FFFFFF"
     }
   ]
 }

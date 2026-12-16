@@ -1,0 +1,22 @@
+{
+  "active": "editorial",
+  "palette": {
+    "paper": "#F3F5F5",
+    "ink": "#FFFFFF",
+    "inkSoft": "#FFFFFF",
+    "accent": "#FFFFFF",
+    "accentSoft": "#5B94A5",
+    "highlight": "#5C6E72",
+    "mist": "#83878A",
+    "wash": "#E7EBEC"
+  },
+  "fonts": {
+    "display": "Bodoni Moda",
+    "editorial": "Instrument Serif",
+    "serifCn": "Noto Serif SC",
+    "body": "Noto Sans SC",
+    "mono": "IBM Plex Mono"
+  },
+  "cover": "assets/cover.jpg",
+  "artist": "assets/artist.jpg"
+}
