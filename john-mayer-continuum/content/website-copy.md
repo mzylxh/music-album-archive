@@ -41,12 +41,12 @@ Wikipedia 将封面与内页设计署给 Mayer 与 Smog Design, Inc.；Smog Desi
 色彩元素取自 [assets/cover.jpg](../assets/cover.jpg)：以 Windows System.Drawing 每2像素抽样，共获535824个点，再按灰底、字标炭灰、高饱和青、低饱和青、近黑五个像素家族选取代表众数。方法、统计与主题角色记录于 [design/theme.json](../design/theme.json)。
 
 - **雾灰 #83878A**：封面底色，主题角色为 `palette.mist`；精确 RGB 的最高频值，482550点，占90.06%。
-- **字标炭灰 #707676**：CONTINUUM 主字标，主题角色为 `palette.inkSoft`；灰色家族高频众数，14182点，占2.65%。
-- **电子青 #02A0C3**：MUSIC BY JOHN MAYER 的主青色，主题角色为 `palette.accent`；高饱和青家族众数，精确值37点，高饱和青家族3884点，约占0.72%。
+- **字标炭灰 #707676**：CONTINUUM 主字标；主题以它为基础，为正文对比度将 `palette.inkSoft` 加深为 `#535757`；灰色家族高频众数，14182点，占2.65%。
+- **电子青 #02A0C3**：MUSIC BY JOHN MAYER 的主青色；主题以它为基础，将 `palette.accent` 加深为 `#015D71` 用于链接与强调；高饱和青家族众数，精确值37点，高饱和青家族3884点，约占0.72%。
 - **雾青 #5B94A5**：青色细字与灰底之间的过渡辅助色，主题角色为 `palette.accentSoft`；低饱和青众数，精确值32点。
 - **墨黑 #1F2324**：Columbia 标志、细字与最深墨线，主题角色为 `palette.ink`；205点，占0.038%。
 
-主题 active 预设为 `editorial`，雾灰、字标炭灰、电子青、雾青、墨黑五键直接采用封面提取色。浅色编辑版式另派生 paper `#F3F5F5`、highlight `#B7DDE5` 与 wash `#E7EBEC`；字体分工为 Bodoni Moda（display）、Instrument Serif（editorial）、Noto Serif SC（serifCn）、Noto Sans SC（body）、IBM Plex Mono（mono）。[design/theme.json](../design/theme.json)
+主题 active 预设为 `editorial`，以雾灰、字标炭灰、电子青、雾青、墨黑五色作为来源。字标炭灰与电子青在主题中分别加深为 inkSoft `#535757` 和 accent `#015D71`，雾灰 `#83878A` 与 paper 按 24% 混合为浅雾底 `#D8DBDB`，用于曲目与乐评区域。浅色编辑版式另派生 paper `#F3F5F5`、highlight `#B7DDE5` 与 wash `#E7EBEC`；字体分工为 Bodoni Moda（display）、Instrument Serif（editorial）、Noto Serif SC（serifCn）、Noto Sans SC（body）、IBM Plex Mono（mono）。[design/theme.json](../design/theme.json)
 
 ## 02 艺人背景
 
