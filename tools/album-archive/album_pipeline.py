@@ -497,6 +497,48 @@ def codex_timeout_seconds(stage: str) -> int:
     return value
 
 
+NETWORK_ERROR_MARKERS = (
+    "connection reset", "connection refused", "failed to connect", "could not connect",
+    "unable to access", "recv failure", "send failure", "network is unreachable", "network error",
+    "error sending request", "stream disconnected", "connection closed", "unexpected eof",
+    "timed out", "timeout", "etimedout", "econnreset", "enotfound", "econnrefused",
+    "dns", "lookup address", "resolve host", "temporary failure in name resolution",
+    "ssl error", "tls error", "handshake", "upstream", "service unavailable",
+    "bad gateway", "gateway timeout", "too many requests", "rate limit", "overloaded",
+)
+
+
+def network_retry_settings() -> tuple[int, int]:
+    raw_wait = os.environ.get("ALBUM_NETWORK_RETRY_WAIT", "60")
+    raw_count = os.environ.get("ALBUM_NETWORK_RETRY_COUNT", "3")
+    try:
+        wait_seconds = max(0, int(raw_wait))
+        retry_count = max(0, int(raw_count))
+    except ValueError as error:
+        raise PipelineError("网络重试设置必须是整数秒/次数。") from error
+    return wait_seconds, retry_count
+
+
+def is_network_error(text: str) -> bool:
+    lower = text.lower()
+    return any(marker in lower for marker in NETWORK_ERROR_MARKERS)
+
+
+def run_with_network_retry(command: list[str], cwd: Path, label: str = "命令") -> subprocess.CompletedProcess[str]:
+    wait_seconds, max_retries = network_retry_settings()
+    retries = 0
+    while True:
+        completed = subprocess.run(command, cwd=str(cwd), text=True, capture_output=True)
+        if completed.returncode == 0 or retries >= max_retries:
+            return completed
+        output = f"{completed.stdout}\n{completed.stderr}"
+        if not is_network_error(output):
+            return completed
+        retries += 1
+        print(f"[网络重试] {label} 遇到连接问题，等待 {wait_seconds} 秒后自动重试（{retries}/{max_retries}）…", flush=True)
+        time.sleep(wait_seconds)
+
+
 def codex_command(album_dir: Path, last_path: Path, session_id: str = "") -> list[str]:
     command = [
         find_codex(), "exec", "-C", str(album_dir), "-s", "workspace-write",
@@ -557,77 +599,102 @@ def run_codex_prompt(stage: str, album_dir: Path, prompt: str) -> str:
     session_path = album_dir / "logs" / f"{stage}.session"
     last_path = album_dir / "content" / ".codex-last.md"
     log_path.parent.mkdir(exist_ok=True)
-    timeout_seconds = codex_timeout_seconds(stage)
-    session_id = read_text(session_path).strip() if session_path.exists() else ""
-    resuming = bool(session_id)
-    if resuming:
-        input_prompt = codex_continuation_prompt(stage)
-        log_mode = "a"
-        seen_progress = len(read_progress_lines(progress_path, 0)[0])
-        print(f"[Codex] {stage} 继续上次会话，不重做已完成部分。日志：{log_path}")
-    else:
-        input_prompt = prompt
-        log_mode = "w"
-        seen_progress = 0
-        progress_path.write_text("", encoding="utf-8")
-        print(f"[Codex] {stage} 开始，日志：{log_path}")
-    print("[Codex] 核实到有价值的信息时会在这里简短播报，请保持窗口开启。", flush=True)
-    last_path.unlink(missing_ok=True)
-    command = codex_command(album_dir, last_path, session_id)
-    started = time.monotonic()
-    process: subprocess.Popen[str] | None = None
-    try:
-        with log_path.open(log_mode, encoding="utf-8") as log_handle:
-            process = subprocess.Popen(
-                command, cwd=str(album_dir), stdin=subprocess.PIPE, stdout=log_handle,
-                stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace"
-            )
-            if process.stdin:
-                process.stdin.write(input_prompt)
-                process.stdin.close()
-            while process.poll() is None:
-                elapsed = int(time.monotonic() - started)
-                if not session_id and elapsed < 30:
-                    session_id = extract_codex_session_id(read_log_head(log_path))
-                    if session_id:
-                        write_text(session_path, session_id + "\n")
-                if elapsed >= timeout_seconds:
-                    stop_codex_process(process)
-                    if not session_id:
+    wait_seconds, max_retries = network_retry_settings()
+    network_retries = 0
+    while True:
+        timeout_seconds = codex_timeout_seconds(stage)
+        session_id = read_text(session_path).strip() if session_path.exists() else ""
+        resuming = bool(session_id)
+        first_attempt = network_retries == 0
+        if resuming:
+            input_prompt = codex_continuation_prompt(stage)
+            log_mode = "a"
+            seen_progress = len(read_progress_lines(progress_path, 0)[0])
+            print(f"[Codex] {stage} 继续上次会话，不重做已完成部分。日志：{log_path}")
+        elif first_attempt:
+            input_prompt = prompt
+            log_mode = "w"
+            seen_progress = 0
+            progress_path.write_text("", encoding="utf-8")
+            print(f"[Codex] {stage} 开始，日志：{log_path}")
+        else:
+            input_prompt = prompt
+            log_mode = "a"
+            seen_progress = len(read_progress_lines(progress_path, 0)[0])
+            print(f"[Codex] {stage} 重新连接，保留已有进度与文件。日志：{log_path}")
+        print("[Codex] 核实到有价值的信息时会在这里简短播报，请保持窗口开启。", flush=True)
+        last_path.unlink(missing_ok=True)
+        command = codex_command(album_dir, last_path, session_id)
+        started = time.monotonic()
+        process: subprocess.Popen[str] | None = None
+        timed_out = False
+        try:
+            with log_path.open(log_mode, encoding="utf-8") as log_handle:
+                process = subprocess.Popen(
+                    command, cwd=str(album_dir), stdin=subprocess.PIPE, stdout=log_handle,
+                    stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace"
+                )
+                if process.stdin:
+                    process.stdin.write(input_prompt)
+                    process.stdin.close()
+                while process.poll() is None:
+                    elapsed = int(time.monotonic() - started)
+                    if not session_id and elapsed < 30:
                         session_id = extract_codex_session_id(read_log_head(log_path))
-                    if session_id:
-                        write_text(session_path, session_id + "\n")
-                    minutes = timeout_seconds // 60
-                    raise PipelineError(
-                        f"Codex {stage} 超时（超过 {minutes} 分钟上限）。"
-                        "已完成的成果已保留；再次运行“继续未完成专辑”(resume) 会恢复本次 Codex 会话，不从头重来。"
-                        f"日志：{log_path}"
-                    )
-                seen_progress = report_codex_progress(stage, progress_path, seen_progress)
-                time.sleep(1)
-            report_codex_progress(stage, progress_path, seen_progress)
-            code = process.returncode
-    except KeyboardInterrupt:
-        stop_codex_process(process)
-        if session_id:
-            write_text(session_path, session_id + "\n")
-        print(f"[Codex] {stage} 已中断；重新运行 resume 会接着本次会话继续。", flush=True)
-        raise
-    if not session_id:
-        session_id = extract_codex_session_id(read_log_head(log_path))
-    if code:
-        if session_id:
-            write_text(session_path, session_id + "\n")
-        tail = read_text(log_path).splitlines()[-12:]
-        print(f"[Codex] {stage} 失败，退出码 {code}。日志尾部：", flush=True)
-        for line in tail:
-            print(line)
-        raise PipelineError(f"Codex {stage} 失败，日志：{log_path}")
-    print(f"[Codex] {stage} 完成。", flush=True)
-    if not last_path.exists():
-        raise PipelineError(f"Codex {stage} 没有生成最终输出：{last_path}")
-    session_path.unlink(missing_ok=True)
-    return read_text(last_path).strip()
+                        if session_id:
+                            write_text(session_path, session_id + "\n")
+                    if elapsed >= timeout_seconds:
+                        stop_codex_process(process)
+                        timed_out = True
+                        break
+                    seen_progress = report_codex_progress(stage, progress_path, seen_progress)
+                    time.sleep(1)
+                if not timed_out:
+                    report_codex_progress(stage, progress_path, seen_progress)
+                    code = process.returncode
+        except KeyboardInterrupt:
+            stop_codex_process(process)
+            if session_id:
+                write_text(session_path, session_id + "\n")
+            print(f"[Codex] {stage} 已中断；重新运行 resume 会接着本次会话继续。", flush=True)
+            raise
+        if timed_out:
+            if not session_id:
+                session_id = extract_codex_session_id(read_log_head(log_path))
+            if session_id:
+                write_text(session_path, session_id + "\n")
+            minutes = timeout_seconds // 60
+            raise PipelineError(
+                f"Codex {stage} 超时（超过 {minutes} 分钟上限）。"
+                "已完成的成果已保留；再次运行“继续未完成专辑”(resume) 会恢复本次 Codex 会话，不从头重来。"
+                f"日志：{log_path}"
+            )
+        if not session_id:
+            session_id = extract_codex_session_id(read_log_head(log_path))
+        if code:
+            if session_id:
+                write_text(session_path, session_id + "\n")
+            tail_lines = read_text(log_path).splitlines()[-40:]
+            tail_text = "\n".join(tail_lines)
+            if is_network_error(tail_text) and network_retries < max_retries:
+                network_retries += 1
+                print(
+                    f"[Codex] {stage} 遇到网络连接问题，等待 {wait_seconds} 秒后自动继续"
+                    f"（第 {network_retries}/{max_retries} 次重试）…",
+                    flush=True,
+                )
+                time.sleep(wait_seconds)
+                continue
+            print(f"[Codex] {stage} 失败，退出码 {code}。日志尾部：", flush=True)
+            for line in tail_lines[-12:]:
+                print(line)
+            suffix = "（网络相关重试已用尽）" if is_network_error(tail_text) else ""
+            raise PipelineError(f"Codex {stage} 失败{suffix}，日志：{log_path}")
+        print(f"[Codex] {stage} 完成。", flush=True)
+        if not last_path.exists():
+            raise PipelineError(f"Codex {stage} 没有生成最终输出：{last_path}")
+        session_path.unlink(missing_ok=True)
+        return read_text(last_path).strip()
 
 
 def run_codex(stage: str, album_dir: Path, prompt_path: Path, values: dict[str, Any]) -> None:
@@ -1266,11 +1333,16 @@ def publish(args: argparse.Namespace) -> None:
     save_manifest(manifest)
     build_root_index()
     write_state(album_dir, stage="published")
-    for command in [["git", "add", "--", "index.html", "albums/manifest.json", "music-styles", args.slug], ["git", "commit", "-m", f"album: add {entry['artist']} - {entry['album']}"], ["git", "push", "github", "master"]]:
+    for command in [["git", "add", "--", "index.html", "albums/manifest.json", "music-styles", args.slug], ["git", "commit", "-m", f"album: add {entry['artist']} - {entry['album']}"]]:
         completed = subprocess.run(command, cwd=str(ROOT), text=True, capture_output=True)
         if completed.returncode:
             raise PipelineError(f"命令失败：{' '.join(command)}\n{completed.stdout}\n{completed.stderr}")
         print(completed.stdout.strip())
+    push_command = ["git", "push", "github", "master"]
+    completed = run_with_network_retry(push_command, ROOT, "Git push")
+    if completed.returncode:
+        raise PipelineError(f"命令失败：{' '.join(push_command)}\n{completed.stdout}\n{completed.stderr}")
+    print(completed.stdout.strip())
     public_url = f"https://mzylxh.github.io/music-album-archive/{args.slug}/site/"
     print(f"已推送，公开地址：{public_url}")
     for attempt in range(6):

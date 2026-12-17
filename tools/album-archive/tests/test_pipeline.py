@@ -3,6 +3,7 @@ import io
 import json
 import os
 import shutil
+import subprocess
 import sys
 import unittest
 from unittest.mock import patch
@@ -324,10 +325,26 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(pipeline.codex_timeout_seconds("research"), 120)
             os.environ["ALBUM_CODEX_RESEARCH_TIMEOUT"] = "7200"
             self.assertEqual(pipeline.codex_timeout_seconds("research"), 7200)
+            self.assertEqual(pipeline.network_retry_settings(), (60, 3))
+            os.environ["ALBUM_NETWORK_RETRY_WAIT"] = "7"
+            os.environ["ALBUM_NETWORK_RETRY_COUNT"] = "2"
+            self.assertEqual(pipeline.network_retry_settings(), (7, 2))
         with patch.object(pipeline, "find_codex", return_value="codex"):
             command = pipeline.codex_command(Path("album"), Path("last.md"), "session-123")
         self.assertIn('approval_policy="never"', command)
         self.assertEqual(command[-2:], ["resume", "session-123"])
+
+    def test_network_error_detection_and_retry_runner(self):
+        self.assertTrue(pipeline.is_network_error("fatal: unable to access repo: Recv failure: Connection was reset"))
+        self.assertFalse(pipeline.is_network_error("SyntaxError: invalid syntax"))
+        failed = subprocess.CompletedProcess(["git", "push"], 1, "", "fatal: unable to access repo: Failed to connect to github.com:443")
+        succeeded = subprocess.CompletedProcess(["git", "push"], 0, "pushed", "")
+        with patch.dict(os.environ, {"ALBUM_NETWORK_RETRY_WAIT": "7", "ALBUM_NETWORK_RETRY_COUNT": "2"}, clear=True):
+            with patch.object(pipeline.subprocess, "run", side_effect=[failed, succeeded]) as run_mock, patch.object(pipeline.time, "sleep") as sleep_mock:
+                completed = pipeline.run_with_network_retry(["git", "push", "github", "master"], pipeline.ROOT, "Git push")
+        self.assertEqual(completed.returncode, 0)
+        self.assertEqual(run_mock.call_count, 2)
+        sleep_mock.assert_called_once_with(7)
 
     def test_extract_session_and_research_timeout_state(self):
         log = "OpenAI Codex\nsession id: 01a28375-925e-7cf3-9ec7-65a7439212e3\n"
