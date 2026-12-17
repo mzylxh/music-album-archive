@@ -1058,11 +1058,21 @@ def style_categories() -> dict[str, list[dict[str, str]]]:
     return categories
 
 
+def style_term_candidates(term: str) -> set[str]:
+    cleaned = term.strip()
+    candidates = {cleaned.lower()}
+    parts = re.split(r"\s*(?:→|›)\s*", cleaned)
+    if len(parts) > 1 and parts[-1].strip():
+        candidates.add(parts[-1].strip().lower())
+    return candidates
+
+
 def style_link(term: str) -> str:
     lower = term.lower().strip()
+    candidates = style_term_candidates(term)
     for category, entries in style_categories().items():
         for item in entries:
-            if lower in {item["en"].lower(), item["zh"].lower()}:
+            if candidates & {item["en"].lower(), item["zh"].lower()}:
                 category_file = {
                     "Rock": "rock",
                     "Pop": "pop",
@@ -1088,7 +1098,7 @@ def build_pending_page() -> None:
     pending = load_json(ROOT / "music-styles" / "pending.json", {"styles": []})
     known = {entry["en"].lower() for entries in style_categories().values() for entry in entries if entry.get("en")}
     known.update({entry["zh"].lower() for entries in style_categories().values() for entry in entries if entry.get("zh")})
-    items = [item for item in pending.get("styles", []) if item.get("term", "").lower() not in known]
+    items = [item for item in pending.get("styles", []) if not (style_term_candidates(item.get("term", "")) & known)]
     if not items:
         (ROOT / "music-styles" / "pending.json").unlink(missing_ok=True)
         (ROOT / "music-styles" / "pending.html").unlink(missing_ok=True)

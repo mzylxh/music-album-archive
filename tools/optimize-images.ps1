@@ -1,4 +1,4 @@
-param(
+﻿param(
   [string]$Root = (Split-Path -Parent $PSScriptRoot),
   [int]$MaxCover = 1200,
   [int]$MaxArtist = 1800,
@@ -99,7 +99,8 @@ $manifestFiles = Get-ChildItem -LiteralPath $rootPath -Recurse -File -Filter 'ma
 foreach ($manifestFile in $manifestFiles) {
   if (-not (Test-Path -LiteralPath $manifestFile.FullName)) { continue }
   $albumDir = Split-Path -Parent (Split-Path -Parent $manifestFile.FullName)
-  $manifest = Get-Content -LiteralPath $manifestFile.FullName -Raw | ConvertFrom-Json
+  $manifestText = [System.IO.File]::ReadAllText($manifestFile.FullName, [System.Text.UTF8Encoding]::new($false))
+  $manifest = $manifestText | ConvertFrom-Json
   $assets = @()
   if ($manifest.cover) { $assets += $manifest.cover }
   if ($manifest.artist) { $assets += $manifest.artist }
@@ -118,7 +119,8 @@ foreach ($manifestFile in $manifestFiles) {
     }
   }
   if ($changed) {
-    $manifest | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath $manifestFile.FullName -Encoding utf8
+    [string]$manifestJson = $manifest | ConvertTo-Json -Depth 20
+    [System.IO.File]::WriteAllText($manifestFile.FullName, $manifestJson + [Environment]::NewLine, [System.Text.UTF8Encoding]::new($false))
   }
 }
 

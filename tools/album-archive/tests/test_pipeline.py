@@ -315,6 +315,7 @@ class PipelineTests(unittest.TestCase):
             "choral music": "classical.html#choral-music",
             "indie folk": "folk.html#indie-folk",
             "lo-fi": "rock.html#lo-fi",
+            "Rock → Art & Experimental Rock → art rock": "rock.html#art-rock",
         }
         for term, target in expected.items():
             self.assertTrue(pipeline.style_link(term).endswith(target))
@@ -356,6 +357,19 @@ class PipelineTests(unittest.TestCase):
                 pipeline.run_research_and_validate(self.album, {"ARTIST": "Test Artist"})
         state = pipeline.load_json(pipeline.state_path(self.album), {})
         self.assertEqual(state.get("stage"), "research")
+
+    def test_self_service_powershell_scripts_are_ps51_safe(self):
+        scripts = list((pipeline.ROOT / "tools").glob("*.ps1"))
+        self.assertGreaterEqual(len(scripts), 2)
+        for script in scripts:
+            raw = script.read_bytes()
+            if any(byte >= 0x80 for byte in raw):
+                self.assertTrue(raw.startswith(b"\xef\xbb\xbf"), f"{script.name} 含中文但缺少 UTF-8 BOM")
+        optimizer = (pipeline.ROOT / "tools" / "optimize-images.ps1").read_text(encoding="utf-8-sig")
+        self.assertNotIn("Set-Content -LiteralPath $manifestFile.FullName -Encoding utf8", optimizer)
+        self.assertNotIn("Get-Content -LiteralPath $manifestFile.FullName -Raw | ConvertFrom-Json", optimizer)
+        self.assertIn("ReadAllText($manifestFile.FullName", optimizer)
+        self.assertIn("[System.Text.UTF8Encoding]::new($false)", optimizer)
 
     def test_missing_track_field_is_critical(self):
         model = pipeline.parse_copy(self.album / "content" / "website-copy.md")

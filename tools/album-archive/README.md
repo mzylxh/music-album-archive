@@ -32,6 +32,12 @@
 
 运行期间不再每 10 秒播报耗时。Codex 会把新核实到的发行信息、曲序、制作人、封面线索、评分等写入 `logs/research-progress.md`，编辑阶段把章节进度写入 `logs/editorial-progress.md`；外层窗口只实时播报这些新增要点。
 
+## 编码与退出码
+
+- 自助入口由 `powershell.exe`（Windows PowerShell 5.1）运行。含中文的 `.ps1` 脚本必须保存为 UTF-8 with BOM；`optimize-images.ps1` 已按此保存并由回归测试检查。
+- `optimize-images.ps1` 以显式 UTF-8 读取 `assets/manifest.json`，并写回无 BOM UTF-8，避免 5.1 默认按 ANSI 解码中文或给 JSON 添加 BOM。
+- 图片优化失败会返回非零退出码并中止 `preview` / `publish`；自助窗口不会在检查失败后继续询问是否发布。
+
 ## 超时、网络重试与续跑
 
 - 研究阶段默认上限 90 分钟，编辑阶段默认 60 分钟；可用 `ALBUM_CODEX_RESEARCH_TIMEOUT`、`ALBUM_CODEX_EDITORIAL_TIMEOUT` 或通用 `ALBUM_CODEX_TIMEOUT` 以秒为单位覆盖。
