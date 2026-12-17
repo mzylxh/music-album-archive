@@ -102,7 +102,7 @@ function Publish-Album {
     Write-Host ''
     $confirm = (Read-Host '检查通过后，正式提交并推送到 GitHub？输入 PUBLISH 继续').Trim()
     if ($confirm -ne 'PUBLISH') { Write-Host '已取消发布。' -ForegroundColor Yellow; return }
-    Invoke-AlbumCommand @('publish', '-Slug', $slug)
+    Invoke-AlbumCommand @('publish', '-Slug', $slug, '--yes')
 }
 
 function Resume-Album {

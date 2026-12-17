@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import glob
 import hashlib
 import html
 import json
@@ -458,6 +459,51 @@ def find_codex() -> str:
     except Exception:
         pass
     raise PipelineError("找不到 Codex CLI。请把 codex.exe 加入 PATH，或设置 ALBUM_CODEX 环境变量。")
+
+
+def find_git() -> str:
+    configured = os.environ.get("ALBUM_GIT", "").strip()
+    if configured and Path(configured).is_file():
+        return configured
+    path = shutil.which("git")
+    if path:
+        return path
+    home = Path.home()
+    local_app = Path(os.environ.get("LOCALAPPDATA", str(home / "AppData" / "Local")))
+    program_files = Path(os.environ.get("ProgramFiles", r"C:\Program Files"))
+    program_files_x86 = Path(os.environ.get("ProgramFiles(x86)", r"C:\Program Files (x86)"))
+    candidates: list[Path] = []
+    for candidate in (
+        program_files / "Git" / "cmd" / "git.exe",
+        program_files / "Git" / "bin" / "git.exe",
+        program_files_x86 / "Git" / "cmd" / "git.exe",
+        local_app / "Programs" / "Git" / "cmd" / "git.exe",
+        local_app / "Programs" / "Git" / "bin" / "git.exe",
+        home / "scoop" / "shims" / "git.exe",
+        home / "scoop" / "apps" / "git" / "current" / "cmd" / "git.exe",
+        Path(os.environ.get("ChocolateyInstall", r"C:\ProgramData\chocolatey")) / "bin" / "git.exe",
+    ):
+        if candidate.is_file():
+            candidates.append(candidate)
+    patterns = (
+        str(home / ".cache" / "codex-runtimes" / "*" / "dependencies" / "native" / "git" / "cmd" / "git.exe"),
+        str(home / ".cache" / "codex-runtimes" / "*" / "dependencies" / "native" / "git" / "bin" / "git.exe"),
+        str(home / ".codex" / "runtimes" / "*" / "dependencies" / "native" / "git" / "cmd" / "git.exe"),
+        str(local_app / "GitHubDesktop" / "app-*" / "resources" / "app" / "git" / "cmd" / "git.exe"),
+    )
+    for pattern in patterns:
+        for match in glob.glob(pattern):
+            match_path = Path(match)
+            if match_path.is_file():
+                candidates.append(match_path)
+    if candidates:
+        unique = {str(candidate): candidate for candidate in candidates}
+        return str(max(unique.values(), key=lambda item: item.stat().st_mtime))
+    raise PipelineError("找不到 Git。请安装 Git、把 git.exe 加入 PATH，或设置 ALBUM_GIT 环境变量指向 git.exe。")
+
+
+def git_command(*args: str) -> list[str]:
+    return [find_git(), *args]
 
 
 def read_progress_lines(path: Path, seen_count: int) -> tuple[list[str], int]:
@@ -1329,6 +1375,7 @@ def validate_command(args: argparse.Namespace) -> None:
 
 def publish(args: argparse.Namespace) -> None:
     album_dir, entry, manifest = resolve(args.slug)
+    git = find_git()
     result = build_site(album_dir, entry, strict=True)
     if args.dry_run:
         print(f"发布前检查通过：{result['site'] / 'index.html'}")
@@ -1344,12 +1391,21 @@ def publish(args: argparse.Namespace) -> None:
     save_manifest(manifest)
     build_root_index()
     write_state(album_dir, stage="published")
-    for command in [["git", "add", "--", "index.html", "albums/manifest.json", "music-styles", args.slug], ["git", "commit", "-m", f"album: add {entry['artist']} - {entry['album']}"]]:
+    commands = [
+        [git, "add", "--", "index.html", "albums/manifest.json", "music-styles", args.slug],
+        [git, "commit", "-m", f"album: add {entry['artist']} - {entry['album']}"],
+    ]
+    for command in commands:
         completed = subprocess.run(command, cwd=str(ROOT), text=True, capture_output=True)
         if completed.returncode:
+            if command[1] == "commit":
+                staged = subprocess.run([git, "diff", "--cached", "--quiet"], cwd=str(ROOT), text=True, capture_output=True)
+                if staged.returncode == 0:
+                    print("没有新的变更需要提交，继续推送已有提交。")
+                    continue
             raise PipelineError(f"命令失败：{' '.join(command)}\n{completed.stdout}\n{completed.stderr}")
         print(completed.stdout.strip())
-    push_command = ["git", "push", "github", "master"]
+    push_command = [git, "push", "github", "master"]
     completed = run_with_network_retry(push_command, ROOT, "Git push")
     if completed.returncode:
         raise PipelineError(f"命令失败：{' '.join(push_command)}\n{completed.stdout}\n{completed.stderr}")

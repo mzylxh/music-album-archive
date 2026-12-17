@@ -370,6 +370,22 @@ class PipelineTests(unittest.TestCase):
         self.assertNotIn("Get-Content -LiteralPath $manifestFile.FullName -Raw | ConvertFrom-Json", optimizer)
         self.assertIn("ReadAllText($manifestFile.FullName", optimizer)
         self.assertIn("[System.Text.UTF8Encoding]::new($false)", optimizer)
+        interactive = (pipeline.ROOT / "tools" / "album-interactive.ps1").read_text(encoding="utf-8-sig")
+        self.assertIn("@('publish', '-Slug', $slug, '--yes')", interactive)
+
+    def test_find_git_uses_override_path_and_builds_commands(self):
+        fake_git = self.album / "fake-git.exe"
+        fake_git.write_text("", encoding="utf-8")
+        with patch.dict(os.environ, {"ALBUM_GIT": str(fake_git)}, clear=False):
+            self.assertEqual(pipeline.find_git(), str(fake_git))
+        with patch.dict(os.environ, {"ALBUM_GIT": ""}, clear=False):
+            with patch.object(pipeline.shutil, "which", return_value="C:/tools/git.exe"):
+                self.assertEqual(pipeline.find_git(), "C:/tools/git.exe")
+        with patch.object(pipeline, "find_git", return_value="C:/tools/git.exe"):
+            self.assertEqual(
+                pipeline.git_command("push", "github", "master"),
+                ["C:/tools/git.exe", "push", "github", "master"],
+            )
 
     def test_missing_track_field_is_critical(self):
         model = pipeline.parse_copy(self.album / "content" / "website-copy.md")

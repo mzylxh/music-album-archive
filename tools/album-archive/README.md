@@ -37,6 +37,7 @@
 - 自助入口由 `powershell.exe`（Windows PowerShell 5.1）运行。含中文的 `.ps1` 脚本必须保存为 UTF-8 with BOM；`optimize-images.ps1` 已按此保存并由回归测试检查。
 - `optimize-images.ps1` 以显式 UTF-8 读取 `assets/manifest.json`，并写回无 BOM UTF-8，避免 5.1 默认按 ANSI 解码中文或给 JSON 添加 BOM。
 - 图片优化失败会返回非零退出码并中止 `preview` / `publish`；自助窗口不会在检查失败后继续询问是否发布。
+- 发布器会通过 `ALBUM_GIT`、PATH、常见 Git 安装目录及 Codex 内置 Git 自动定位 `git.exe`；自助窗口确认一次 `PUBLISH` 后直接以 `--yes` 提交并推送，不再二次询问。
 
 ## 超时、网络重试与续跑
 
