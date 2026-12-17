@@ -298,13 +298,13 @@ class PipelineTests(unittest.TestCase):
 
     def test_style_links_follow_standard_taxonomy(self):
         categories = pipeline.style_categories()
-        self.assertEqual(list(categories), ["Rock", "Pop", "R&B / Soul", "Classical"])
-        self.assertEqual([len(items) for items in categories.values()], [7, 9, 3, 1])
+        self.assertEqual(list(categories), ["Rock", "Pop", "R&B / Soul", "Folk", "Classical"])
+        self.assertEqual([len(items) for items in categories.values()], [8, 9, 3, 1, 1])
         groups = pipeline.style_groups()
-        self.assertEqual([len(items) for items in groups.values()], [4, 4, 2, 1])
+        self.assertEqual([len(items) for items in groups.values()], [4, 4, 2, 1, 1])
         self.assertEqual(
             [[style["en"] for style in group["styles"]] for group in groups["Rock"]],
-            [["art rock"], ["alternative rock", "indie rock", "post-punk"], ["blues rock"], ["pop rock", "soft rock"]],
+            [["art rock"], ["alternative rock", "indie rock", "post-punk", "lo-fi"], ["blues rock"], ["pop rock", "soft rock"]],
         )
         self.assertEqual(categories["Pop"][0]["group"], "Synth & Electronic Pop / 合成器与电子流行")
         expected = {
@@ -313,6 +313,8 @@ class PipelineTests(unittest.TestCase):
             "R&B": "rnb-soul.html#r-b",
             "Québec chanson": "pop.html#quebec-chanson",
             "choral music": "classical.html#choral-music",
+            "indie folk": "folk.html#indie-folk",
+            "lo-fi": "rock.html#lo-fi",
         }
         for term, target in expected.items():
             self.assertTrue(pipeline.style_link(term).endswith(target))

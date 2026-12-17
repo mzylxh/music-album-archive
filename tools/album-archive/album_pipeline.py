@@ -1067,6 +1067,7 @@ def style_link(term: str) -> str:
                     "Rock": "rock",
                     "Pop": "pop",
                     "R&B / Soul": "rnb-soul",
+                    "Folk": "folk",
                     "Classical": "classical",
                 }.get(category)
                 if not category_file:

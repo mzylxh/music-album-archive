@@ -1,7 +1,7 @@
 # 唱片档案音乐风格词典
 
-> 版本：1.3
-> 日期：2026-12-16
+> 版本：1.4
+> 日期：2026-12-17
 > 结构：三级分类。一级为通用流派大类，二级为子流派家族，三级为具体风格词条；跨门类风格按历史来源与主要听感归入一个主类。
 
 ## Rock
@@ -33,6 +33,12 @@
 强调紧凑节奏、棱角分明的吉他和贝斯、克制音色与不安定的空间。旋律可以清楚，整体听感保持警觉和推进感。
 
 代表作品：*Neighborhood #3 (Power Out)*（Arcade Fire）、*maggots for brains*、*the cure*、*expectations*（Olivia Rodrigo）。
+
+#### lo-fi / 低保真
+
+以有意保留设备底噪、空间声、近距低音量演唱与未修饰的录音瑕疵为特征，让家庭录音、有限设备与环境声成为作品质感的一部分。
+
+代表作品：*No Shade in the Shadow of the Cross*、*Carrie & Lowell*、*Blue Bucket of Gold*（Sufjan Stevens）。
 
 ### Blues & Roots Rock / 蓝调与根源摇滚
 
@@ -143,6 +149,16 @@
 以节奏组、键盘、人声和声与顺滑旋律为核心，融合灵魂乐、放克与流行制作，重视律动、音色质感和演唱细节。
 
 代表作品：*I Don't Trust Myself (With Loving You)*、*Vultures*、*The Heart of Life*（John Mayer）。
+
+## Folk
+
+### Contemporary & Indie Folk / 当代与独立民谣
+
+#### indie folk / 独立民谣
+
+以原声吉他、钢琴与克制编配承载私人化叙事，保留民谣歌曲结构，同时吸收独立制作、室内乐器与少量电子质感。
+
+代表作品：*Death with Dignity*、*Should Have Known Better*、*Fourth of July*（Sufjan Stevens）。
 
 ## Classical
 
