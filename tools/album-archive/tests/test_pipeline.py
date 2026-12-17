@@ -1,9 +1,11 @@
 import contextlib
 import io
 import json
+import os
 import shutil
 import sys
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 TOOL = Path(__file__).resolve().parents[1]
@@ -313,6 +315,28 @@ class PipelineTests(unittest.TestCase):
         }
         for term, target in expected.items():
             self.assertTrue(pipeline.style_link(term).endswith(target))
+
+    def test_codex_timeout_settings_and_command(self):
+        with patch.dict(os.environ, {}, clear=True):
+            self.assertEqual(pipeline.codex_timeout_seconds("research"), 5400)
+            self.assertEqual(pipeline.codex_timeout_seconds("editorial"), 3600)
+            os.environ["ALBUM_CODEX_TIMEOUT"] = "120"
+            self.assertEqual(pipeline.codex_timeout_seconds("research"), 120)
+            os.environ["ALBUM_CODEX_RESEARCH_TIMEOUT"] = "7200"
+            self.assertEqual(pipeline.codex_timeout_seconds("research"), 7200)
+        with patch.object(pipeline, "find_codex", return_value="codex"):
+            command = pipeline.codex_command(Path("album"), Path("last.md"), "session-123")
+        self.assertIn('approval_policy="never"', command)
+        self.assertEqual(command[-2:], ["resume", "session-123"])
+
+    def test_extract_session_and_research_timeout_state(self):
+        log = "OpenAI Codex\nsession id: 01a28375-925e-7cf3-9ec7-65a7439212e3\n"
+        self.assertEqual(pipeline.extract_codex_session_id(log), "01a28375-925e-7cf3-9ec7-65a7439212e3")
+        with patch.object(pipeline, "run_codex", side_effect=pipeline.PipelineError("timeout")):
+            with self.assertRaises(pipeline.PipelineError):
+                pipeline.run_research_and_validate(self.album, {"ARTIST": "Test Artist"})
+        state = pipeline.load_json(pipeline.state_path(self.album), {})
+        self.assertEqual(state.get("stage"), "research")
 
     def test_missing_track_field_is_critical(self):
         model = pipeline.parse_copy(self.album / "content" / "website-copy.md")

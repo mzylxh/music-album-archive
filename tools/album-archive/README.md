@@ -32,6 +32,13 @@
 
 运行期间不再每 10 秒播报耗时。Codex 会把新核实到的发行信息、曲序、制作人、封面线索、评分等写入 `logs/research-progress.md`，编辑阶段把章节进度写入 `logs/editorial-progress.md`；外层窗口只实时播报这些新增要点。
 
+## 超时与续跑
+
+- 研究阶段默认上限 90 分钟，编辑阶段默认 60 分钟；可用 `ALBUM_CODEX_RESEARCH_TIMEOUT`、`ALBUM_CODEX_EDITORIAL_TIMEOUT` 或通用 `ALBUM_CODEX_TIMEOUT` 以秒为单位覆盖。
+- 非交互调用固定传递 `approval_policy="never"`，避免 Codex 发出无法处理的交互审批请求。
+- 超时或 `Ctrl+C` 时会保存 `logs/<stage>.session` 与已落盘文件，并把研究阶段状态写为 `research`。再次运行 `resume` 或菜单“继续未完成专辑”会恢复同一 Codex 会话，不从头重来。
+- 研究提示要求先完成核心事实并落盘第一版 `research-dossier.md`、`sources.md`、`gaps.md`，再补逐曲、素材与调色；不要求通读历史设计规范。
+
 ## 目录与职责
 
 - `album.ps1`：唯一 PowerShell 入口，调用共享 Python；`preview` 与 `publish` 前自动压缩图片。

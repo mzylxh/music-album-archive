@@ -381,6 +381,7 @@ def research_issues(album_dir: Path) -> list[str]:
 
 
 def run_research_and_validate(album_dir: Path, values: dict[str, Any]) -> None:
+    write_state(album_dir, stage="research")
     run_codex("research", album_dir, PROMPTS / "research.md", values)
     issues = research_issues(album_dir)
     if issues:
@@ -481,43 +482,142 @@ def report_codex_progress(stage: str, progress_path: Path, seen_count: int) -> i
     return seen_count
 
 
+def codex_timeout_seconds(stage: str) -> int:
+    name = stage.strip().lower()
+    raw = os.environ.get(f"ALBUM_CODEX_{name.upper()}_TIMEOUT") or os.environ.get("ALBUM_CODEX_TIMEOUT")
+    default = 5400 if name == "research" else 3600
+    if not raw:
+        return default
+    try:
+        value = int(raw)
+    except ValueError as error:
+        raise PipelineError(f"Codex 超时设置必须是整数秒：{raw}") from error
+    if value < 60:
+        raise PipelineError("Codex 超时不能少于 60 秒。")
+    return value
+
+
+def codex_command(album_dir: Path, last_path: Path, session_id: str = "") -> list[str]:
+    command = [
+        find_codex(), "exec", "-C", str(album_dir), "-s", "workspace-write",
+        "-c", 'approval_policy="never"', "--output-last-message", str(last_path),
+    ]
+    if session_id:
+        command.extend(["resume", session_id])
+    return command
+
+
+def extract_codex_session_id(text: str) -> str:
+    match = re.search(r"session id:\s*([0-9a-f-]{36})", text, re.IGNORECASE)
+    return match.group(1) if match else ""
+
+
+def read_log_head(path: Path, limit: int = 65536) -> str:
+    try:
+        with path.open("r", encoding="utf-8", errors="replace") as handle:
+            return handle.read(limit)
+    except OSError:
+        return ""
+
+
+def codex_continuation_prompt(stage: str) -> str:
+    if stage == "research":
+        return (
+            "继续上一次 research 会话，不要从头重做。先检查当前目录里已下载的素材、"
+            "logs/research-progress.md 和已有文件，立即把已经核实的内容落盘并补全 "
+            "research/research-dossier.md、references/sources.md、research/gaps.md；"
+            "随后只补必要缺口并收尾。不要修改其他专辑或提交 Git。"
+        )
+    if stage == "editorial":
+        return (
+            "继续上一次 editorial 会话，不要从头重做。先检查 logs/editorial-progress.md "
+            "与 content/website-copy.md 的当前内容，继续补全母稿并完成自检；不要修改其他专辑或提交 Git。"
+        )
+    return "继续上一次会话，先检查已有成果，再完成剩余任务。"
+
+
+def stop_codex_process(process: subprocess.Popen[str] | None) -> None:
+    if process is None or process.poll() is not None:
+        return
+    try:
+        process.terminate()
+        process.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        try:
+            process.kill()
+        except OSError:
+            pass
+    except OSError:
+        pass
+
+
 def run_codex_prompt(stage: str, album_dir: Path, prompt: str) -> str:
     log_path = album_dir / "logs" / f"{stage}.log"
     progress_path = album_dir / "logs" / f"{stage}-progress.md"
+    session_path = album_dir / "logs" / f"{stage}.session"
     last_path = album_dir / "content" / ".codex-last.md"
     log_path.parent.mkdir(exist_ok=True)
-    progress_path.write_text("", encoding="utf-8")
-    command = [find_codex(), "exec", "-C", str(album_dir), "-s", "workspace-write", "--output-last-message", str(last_path)]
-    print(f"[Codex] {stage} 开始，日志：{log_path}")
+    timeout_seconds = codex_timeout_seconds(stage)
+    session_id = read_text(session_path).strip() if session_path.exists() else ""
+    resuming = bool(session_id)
+    if resuming:
+        input_prompt = codex_continuation_prompt(stage)
+        log_mode = "a"
+        seen_progress = len(read_progress_lines(progress_path, 0)[0])
+        print(f"[Codex] {stage} 继续上次会话，不重做已完成部分。日志：{log_path}")
+    else:
+        input_prompt = prompt
+        log_mode = "w"
+        seen_progress = 0
+        progress_path.write_text("", encoding="utf-8")
+        print(f"[Codex] {stage} 开始，日志：{log_path}")
     print("[Codex] 核实到有价值的信息时会在这里简短播报，请保持窗口开启。", flush=True)
+    last_path.unlink(missing_ok=True)
+    command = codex_command(album_dir, last_path, session_id)
     started = time.monotonic()
+    process: subprocess.Popen[str] | None = None
     try:
-        with log_path.open("w", encoding="utf-8") as log_handle:
+        with log_path.open(log_mode, encoding="utf-8") as log_handle:
             process = subprocess.Popen(
                 command, cwd=str(album_dir), stdin=subprocess.PIPE, stdout=log_handle,
                 stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace"
             )
             if process.stdin:
-                process.stdin.write(prompt)
+                process.stdin.write(input_prompt)
                 process.stdin.close()
-            seen_progress = 0
             while process.poll() is None:
                 elapsed = int(time.monotonic() - started)
-                if elapsed >= 3600:
-                    process.terminate()
-                    raise PipelineError(f"Codex {stage} 超时。日志：{log_path}")
+                if not session_id and elapsed < 30:
+                    session_id = extract_codex_session_id(read_log_head(log_path))
+                    if session_id:
+                        write_text(session_path, session_id + "\n")
+                if elapsed >= timeout_seconds:
+                    stop_codex_process(process)
+                    if not session_id:
+                        session_id = extract_codex_session_id(read_log_head(log_path))
+                    if session_id:
+                        write_text(session_path, session_id + "\n")
+                    minutes = timeout_seconds // 60
+                    raise PipelineError(
+                        f"Codex {stage} 超时（超过 {minutes} 分钟上限）。"
+                        "已完成的成果已保留；再次运行“继续未完成专辑”(resume) 会恢复本次 Codex 会话，不从头重来。"
+                        f"日志：{log_path}"
+                    )
                 seen_progress = report_codex_progress(stage, progress_path, seen_progress)
                 time.sleep(1)
             report_codex_progress(stage, progress_path, seen_progress)
             code = process.returncode
     except KeyboardInterrupt:
-        try:
-            process.terminate()
-        except Exception:
-            pass
-        print(f"[Codex] {stage} 已中断；重新运行 resume 可继续。", flush=True)
+        stop_codex_process(process)
+        if session_id:
+            write_text(session_path, session_id + "\n")
+        print(f"[Codex] {stage} 已中断；重新运行 resume 会接着本次会话继续。", flush=True)
         raise
+    if not session_id:
+        session_id = extract_codex_session_id(read_log_head(log_path))
     if code:
+        if session_id:
+            write_text(session_path, session_id + "\n")
         tail = read_text(log_path).splitlines()[-12:]
         print(f"[Codex] {stage} 失败，退出码 {code}。日志尾部：", flush=True)
         for line in tail:
@@ -526,6 +626,7 @@ def run_codex_prompt(stage: str, album_dir: Path, prompt: str) -> str:
     print(f"[Codex] {stage} 完成。", flush=True)
     if not last_path.exists():
         raise PipelineError(f"Codex {stage} 没有生成最终输出：{last_path}")
+    session_path.unlink(missing_ok=True)
     return read_text(last_path).strip()
 
 
