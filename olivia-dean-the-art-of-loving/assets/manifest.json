@@ -9,15 +9,18 @@
     "height": 1200
   },
   "artist": {
-    "path": "assets/artist.jpg",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Olivia_Dean_-_4323.jpg",
-    "credit": "Harald Krichel",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "alt": "Olivia Dean 穿粉色礼服，手持红色麦克风微笑看向上方。",
-    "caption": "Olivia Dean，New Pop Festival，2023。摄影：Harald Krichel，CC BY-SA 4.0。",
-    "width": 1200,
-    "height": 1800
+    "path": "assets/artist-promo.jpg",
+    "sourceUrl": "https://www.deezer.com/artist/75659582",
+    "credit": "Deezer 艺人主页图；仅作艺人识别与评论性展示",
+    "license": "版权归原权利人；仅作艺人识别与评论性展示",
+    "alt": "Olivia Dean 在花园中侧身倚栏、口含白花的标准艺人肖像。",
+    "caption": "Deezer 艺人主页图 · 仅作艺人识别与评论性展示",
+    "width": 1000,
+    "height": 1000,
+    "downloadUrl": "https://cdn-images.dzcdn.net/images/artist/fed7c3b756cf6049da62988cb8e744be/1000x1000-000000-80-0-0.jpg",
+    "bytes": 343118,
+    "sha256": "c1bfbd21d8c7b4dfb67dee38cc6013c3d53fa3daf1182f664e1f0f257b818088",
+    "retrievedAt": "2026-12-18"
   },
   "discography": [
     {

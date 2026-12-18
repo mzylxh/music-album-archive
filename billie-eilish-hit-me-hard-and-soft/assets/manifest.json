@@ -10,15 +10,19 @@
     "height": 1200
   },
   "artist": {
-    "path": "assets/artist.jpg",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:BillieEilishO2160622_%2811_of_45%29_%2852152972296%29_%28cropped_2%29.jpg",
-    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/BillieEilishO2160622_%2811_of_45%29_%2852152972296%29_%28cropped_2%29.jpg",
-    "credit": "Raph_PH / Wikimedia Commons",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "width": 767,
-    "height": 1088,
-    "alt": "Billie Eilish 在 2022 年现场演出中的近景照片"
+    "path": "assets/artist-promo.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Billie_Eilish_2019_by_Glenn_Francis_(cropped).jpg",
+    "downloadUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Billie_Eilish_2019_by_Glenn_Francis_%28cropped%29.jpg?width=1000",
+    "credit": "Glenn Francis / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 1280,
+    "height": 1920,
+    "alt": "Billie Eilish 在 2019 iHeartRadio Music Awards 的标准肖像，黑色长发与黑色服装。",
+    "bytes": 492492,
+    "sha256": "c70a19ebed18ba431cf2a2a59bf0fca68ed6a6a6f6d41886686e2fc680e4f3c4",
+    "retrievedAt": "2026-12-18",
+    "caption": "Glenn Francis / Wikimedia Commons · CC BY-SA 4.0"
   },
   "discography": []
 }

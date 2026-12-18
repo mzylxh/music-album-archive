@@ -2,10 +2,18 @@
 
 按专辑独立归档的静态音乐网站与资料库。仓库根目录只保留共享入口、部署配置和本说明。
 
-## 当前专辑
+## 当前已发布专辑
 
 - [Arcade Fire - Funeral](./arcade-fire-funeral/)
 - [Olivia Rodrigo - you seem pretty sad for a girl so in love](./olivia-rodrigo-you-seem-pretty-sad/)
+- [Radiohead - OK Computer](./radiohead-ok-computer/)
+- [Billie Eilish - HIT ME HARD AND SOFT](./billie-eilish-hit-me-hard-and-soft/)
+- [Olivia Dean - The Art of Loving](./olivia-dean-the-art-of-loving/)
+- [John Mayer - Continuum](./john-mayer-continuum/)
+- [Sufjan Stevens - Carrie & Lowell](./sufjan-stevens-carrie-lowell/)
+- [Pink Floyd - The Dark Side of the Moon](./pink-floyd-the-dark-side-of-the-moon/)
+
+全站内容规范见 [tools/album-archive/README.md](./tools/album-archive/README.md#全站内容规范新专辑与旧专辑共用)：00 填写单个英文单词的首页主风格、01–07 正文无超链接、01 只写封面、02 艺人照使用标准宣传肖像、结构字段用短行、04 四个普通正文小节、05 元素写职责短行且文学只保留一句歌词与中译、06 只保留分数与英文原文/中译、08 资料来源平铺多列。新增专辑由模板、编辑提示词和 `validate_model()` 自动约束。
 
 ## 目录约定
 

@@ -2,92 +2,92 @@ const TRACKS = [
   {
     "number": "01",
     "title": "Speak to Me",
-    "music": "渐入的合成心跳、循环音效、Peter Watts 的笑声、讲话采样与 Clare Torry 的人声碎片叠成开场拼贴；[Billboard 的逐曲回顾](https://www.billboard.com/music/music-news/pink-floyd-the-dark-side-of-the-moon-at-40-classic-track-by-track-review-1552399/)记该曲单独署名 Nick Mason。",
+    "music": "词曲：Nick Mason\n声音拼贴：Nick Mason\n人声样本：Peter Watts、Clare Torry",
     "meaning": "以碎片化声音模拟意识初醒与精神失衡，把“疯狂”设为全专的入口。",
-    "literature": "开场采样可辨出“I've always been mad”一类自白；疯狂主题由说话碎片先行提出，随后才进入正式歌词。",
-    "transitionLabel": "01 → 02",
-    "transition": "心跳动机在终曲 Eclipse 末尾返回，形成首尾闭环；Breathe 从这片声音拼贴中绽放出来。"
+    "literature": "“I've always been mad”\n“我一直都是疯的。”",
+    "transitionLabel": "",
+    "transition": ""
   },
   {
     "number": "02",
     "title": "Breathe (In the Air)",
-    "music": "Gilmour 主唱、Waters 旋律化贝斯、Mason 轻巧打击、回声吉他、电钢琴、双轨和声与踏板钢棒吉他铺开；[Pitchfork](https://pitchfork.com/reviews/albums/pink-floyd-the-dark-side-of-the-moon/)特别点出 Fender 1000 双颈踏板钢棒吉他、开放 G 定弦与 Stratocaster 上的 Uni-Vibe 颤音。",
+    "music": "词曲：Roger Waters、David Gilmour、Richard Wright\n主唱、吉他：David Gilmour\n贝斯：Roger Waters\n键盘：Richard Wright\n鼓：Nick Mason\n踏板钢棒吉他：David Gilmour",
     "meaning": "从出生、呼吸、劳作写到过早死亡；“Breathe”既像分娩时的指令，也像冥想或惊恐发作时的自我安抚，温柔音响与不安主题并置。",
-    "literature": "短句“For long you live and high you fly”把人生写成飞行与坠落并存的短暂弧线。",
-    "transitionLabel": "02 → 03",
-    "transition": "接续 Speak to Me 的人声碎片；Breathe 的第三段歌词在 Time 结尾以约一分钟的再现段返回，把生与死、年轻与衰老接在一起。"
+    "literature": "“Breathe, breathe in the air”\n“呼吸，呼吸这空气。”",
+    "transitionLabel": "",
+    "transition": ""
   },
   {
     "number": "03",
     "title": "On the Run",
-    "music": "脉冲合成器、循环音效、失真效果、节拍器式鼓点、太空感电子音与磁带噪声层层推进，中段以飞机坠毁般声响达到顶点；Pitchfork 补充 EMS Synthi-A 八步音序器与机场航站楼广播。",
+    "music": "词曲：David Gilmour、Roger Waters\n合成器、音效：David Gilmour、Roger Waters\n鼓、打击乐：Nick Mason",
     "meaning": "模拟巡演途中的旅行恐慌、现代交通的眩晕与异化劳动循环。",
-    "literature": "纯器乐，无歌词；“On the Run”题名与机场广播、引擎与坠机声响共同构成一则无字的逃亡叙事。",
-    "transitionLabel": "03 → 04",
-    "transition": "接在 Breathe 之后，把生命旅程推入失控速度；结尾的坠机声无缝切入 Time 的闹钟与钟声。"
+    "literature": "器乐曲，无歌词。",
+    "transitionLabel": "",
+    "transition": ""
   },
   {
     "number": "04",
     "title": "Time",
-    "music": "闹钟与钟声开场（原为 Parsons 录制的四声道测试素材）、rototom、沉重和弦、Mason 鼓组、Gilmour 蓝调化吉他及灵魂乐式桥段；Billboard 称四位核心成员共同参与。",
-    "meaning": "写时间流逝、青春浪费、成年后的焦虑与死亡迫近；Pitchfork 以“杀时间、省时间、花时间，直到突然用完”概括歌词的时间经济。",
-    "literature": "“Hanging on in quiet desperation is the English way”把日常忍耐写成民族性格与存在困境。",
-    "transitionLabel": "04 → 05",
-    "transition": "由 On the Run 的坠机噪声接入；末尾转入 Breathe 再现段，为 Side A 后半的死亡主题预留回声。"
+    "music": "词曲：Roger Waters、David Gilmour、Richard Wright、Nick Mason\n主唱、吉他：David Gilmour\n贝斯：Roger Waters\n键盘：Richard Wright\n鼓：Nick Mason",
+    "meaning": "写时间流逝、青春浪费、成年后的焦虑与死亡迫近：人们杀时间、省时间、花时间，直到时间突然用完。柔和的旋律包裹着警醒，使日常动作带上倒计时意味。",
+    "literature": "“Hanging on in quiet desperation is the English way”\n“在无声的绝望中硬撑，是英国人的方式。”",
+    "transitionLabel": "",
+    "transition": ""
   },
   {
     "number": "05",
     "title": "The Great Gig in the Sky",
-    "music": "Richard Wright 的钢琴和弦循环构成骨架，早期器乐版本有 Gilmour 的踏板钢棒吉他；Clare Torry 的无词即兴人声成为主旋律。",
-    "meaning": "直面死亡与宗教情感。早期工作标题包括“The Mortality Sequence”与“Religious Theme”，Billboard 记早期现场版曾使用读经录音；Torry 以“出生与死亡”为想象完成演唱。",
-    "literature": "全曲无正式歌词，文学性集中在“The Great Gig in the Sky”的死亡与来世隐喻、早期标题的宗教指向，以及无词人声承担的哀悼功能。",
-    "transitionLabel": "05 → 06",
-    "transition": "作为 Side A 终曲，Pitchfork 认为它兼具过渡点与向天空上升的叙事作用；翻面后接 Money 的收银机声，死亡哀歌与商业噪音形成尖锐反差，也成为 Pitchfork 所称全专少见的黑色幽默时刻。"
+    "music": "词曲：Richard Wright、Clare Torry\n钢琴：Richard Wright\n无词人声：Clare Torry\n踏板钢棒吉他：David Gilmour",
+    "meaning": "直面死亡与宗教情感。早期工作标题包括“The Mortality Sequence”与“Religious Theme”，早期现场版曾使用读经录音；Clare Torry 以“出生与死亡”为想象完成无词演唱，把恐惧与释然交给声音本身。",
+    "literature": "器乐曲，无歌词。",
+    "transitionLabel": "",
+    "transition": ""
   },
   {
     "number": "06",
     "title": "Money",
-    "music": "收银机与硬币循环拼贴、Waters 行进感布鲁斯贝斯、Gilmour 主唱与多段吉他独奏、Dick Parry 次中音萨克斯；开头为奇数拍，后转 4/4。Billboard 记 7/8，Pitchfork 与 [Rolling Stone](https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/pink-floyd-the-dark-side-of-the-moon-3-1063178)记 7/4，母稿并列保留两种记谱。",
-    "meaning": "讽刺贪婪、资本主义与金钱拜物教；Billboard 称其歌词以戏谑口吻评论贪婪与资本主义，Pitchfork 把它视为带讽刺歌词的布鲁斯。",
-    "literature": "短句“Money, it's a crime”以第一人称反讽直接亮出歌曲的金钱伦理命题。",
-    "transitionLabel": "06 → 07",
-    "transition": "作为 Side B 开篇，它从 The Great Gig in the Sky 的死亡哀歌切到商业声景，完成全专最明显的翻面转折；“Money”也是专辑唯一进入 Billboard Hot 100 的歌曲，最高第13名。"
+    "music": "词曲：Roger Waters\n主唱、吉他：David Gilmour\n贝斯：Roger Waters\n键盘：Richard Wright\n鼓：Nick Mason\n萨克斯：Dick Parry",
+    "meaning": "讽刺贪婪、资本主义与金钱拜物教。收银机与硬币声被编进七拍律动，戏谑口吻与布鲁斯吉他独奏一起，把批判包装成醒目的流行讽刺。",
+    "literature": "“Money, it's a crime”\n“金钱，它是一种罪。”",
+    "transitionLabel": "",
+    "transition": ""
   },
   {
     "number": "07",
     "title": "Us and Them",
-    "music": "全专最长曲（7:52）；Wright 的调式和声、舒缓长句与灵魂乐和声组构成主体，Pitchfork 确认伴唱组含 Doris Troy。原型是 Wright 为《Zabriskie Point》写的器乐，被 Antonioni 以“太悲伤”退回。",
+    "music": "词曲：Roger Waters、Richard Wright\n主唱：David Gilmour\n贝斯：Roger Waters\n键盘：Richard Wright\n鼓：Nick Mason\n萨克斯：Dick Parry\n和声：Doris Troy 等",
     "meaning": "聚焦战争、民权、“我们／他们”的阵营抽象化与旁观者冷漠；Waters 父亲在 Anzio 阵亡的经历影响反战主题，第三段写路过流浪者却因“另有心事”而无动于衷。",
-    "literature": "短句“I've got other things on my mind”把宏大道德问题压回一句日常托词，旁人受难被轻轻推开，冷漠因此更具体。",
-    "transitionLabel": "07 → 08",
-    "transition": "紧接 Money，把商业讽刺推向战争与群体隔阂；Pitchfork 称其为全专最佳歌曲，认为 Wright 的和声与和声组撑起后半段最宽阔的情感场。"
+    "literature": "“I've got other things on my mind”\n“我脑子里还有别的事。”",
+    "transitionLabel": "",
+    "transition": ""
   },
   {
     "number": "08",
     "title": "Any Colour You Like",
-    "music": "全专第三首纯器乐；田园感合成器铺底、轻打击与 Gilmour 带摩擦感的和声吉他独奏展开，末段发展为迷幻放克即兴；作曲署名为 Gilmour、Mason、Wright。",
+    "music": "词曲：David Gilmour、Nick Mason、Richard Wright\n吉他：David Gilmour\n键盘：Richard Wright\n鼓：Nick Mason\n贝斯：Roger Waters",
     "meaning": "在密集歌词后提供无词释放；题名“Any Colour You Like”保持开放，让听者自行投射色彩与情绪。",
-    "literature": "无歌词；题名像一句开放邀请，与封面棱镜展开的多色光谱形成视觉与听觉的呼应（编辑分析）。",
-    "transitionLabel": "08 → 09",
-    "transition": "位于 Us and Them 与 Brain Damage 之间，是后半段唯一的纯器乐曲，承担由社会议题转向个体精神崩溃的缓冲与过渡。"
+    "literature": "器乐曲，无歌词。",
+    "transitionLabel": "",
+    "transition": ""
   },
   {
     "number": "09",
     "title": "Brain Damage",
-    "music": "下行吉他琶音、Gilmour 大调与小调和弦交替、Waters 主唱、低沉男声与狂笑，以及向福音摇滚抬升的合唱。",
+    "music": "词曲：Roger Waters\n主唱：Roger Waters\n吉他：David Gilmour\n贝斯：Roger Waters\n键盘：Richard Wright\n鼓：Nick Mason",
     "meaning": "直接受 Syd Barrett 精神崩溃启发；Waters 在 Meddle 时期已开始构思，歌名先后为“Lunatic”“The Lunatic Song”“The Dark Side of the Moon”。“乐队开始演奏不同曲调”被认为影射 Barrett 后期演出失序，副歌则被 Waters 解释为捍卫“与众不同”。",
-    "literature": "短句“The lunatic is on the grass”源自 Waters 童年在 Cambridge 目睹的围栏草坪；Pitchfork 还点出“lunatic”与月亮相连的古老词源，让一个日常场景带上疯狂的原始联想。",
-    "transitionLabel": "09 → 10",
-    "transition": "作为倒数第二曲，Billboard 称 Eclipse 几乎是“Brain Damage Part II”；福音式副歌把个人疯狂推向全专的宇宙性收束。"
+    "literature": "“The lunatic is on the grass”\n“疯子就在草地上。”",
+    "transitionLabel": "",
+    "transition": ""
   },
   {
     "number": "10",
     "title": "Eclipse",
-    "music": "戏剧性鼓组过门、Waters 主唱、层层推进的器乐与合唱；结尾回到 Speak to Me 的合成心跳，并加入 Abbey Road 门房 Jerry Driscoll 的旁白。",
+    "music": "词曲：Roger Waters\n主唱：Roger Waters\n吉他：David Gilmour\n贝斯：Roger Waters\n键盘：Richard Wright\n鼓：Nick Mason\n旁白：Jerry Driscoll",
     "meaning": "以日食象征 totality（全食）与存在终点，也象征一切人类行为最终被吞没；歌词列举给予、交易、购买、偷窃、创造、毁灭等行为，全部归于日食。",
-    "literature": "短句“the sun is eclipsed by the moon”把天体现象压缩成存在主义结论；结尾旁白提醒月球的“暗面”其实始终黑暗，回应专辑标题。",
-    "transitionLabel": "10 → 结束",
-    "transition": "与 Brain Damage 连续成篇；结尾心跳回收开场，Driscoll 的旁白完成从第一人称自白到宇宙视角的闭合，全专回到起点后结束。"
+    "literature": "“The sun is eclipsed by the moon”\n“太阳被月亮遮住了。”",
+    "transitionLabel": "",
+    "transition": ""
   }
 ];
 const AUTHOR_EVALUATION = {
@@ -106,14 +106,14 @@ const AUTHOR_EVALUATION = {
 };
 const TRACK_GROUPS = [{"label": "曲目 · 01—10", "start": 0, "end": 10}];
 const DIMENSIONS = [
-  { key: "replayDesire", label: "重听意愿", hint: "现在还想不想再听一遍。" },
-  { key: "emotionalImpact", label: "情绪冲击", hint: "第一次听时是否出现明显反应。" },
-  { key: "durability", label: "耐听度", hint: "多听几遍后是否掉分。" },
-  { key: "albumCohesion", label: "专辑整体感", hint: "整张作品是否形成完整结构。" },
-  { key: "memorability", label: "记忆点", hint: "是否留下可记住的旋律、氛围、歌词或段落。" },
-  { key: "novelty", label: "新鲜与独特", hint: "是否提供此前没有听过的内容或角度。" },
-  { key: "situationalCompanionship", label: "场景陪伴", hint: "是否贴合这一年的某些真实时刻。" },
-  { key: "afterglow", label: "后劲", hint: "听完后是否还会回想、搜索或想与人讨论。" }
+  { key: "replayDesire", label: "重听意愿" },
+  { key: "emotionalImpact", label: "情绪冲击" },
+  { key: "durability", label: "耐听度" },
+  { key: "albumCohesion", label: "专辑整体感" },
+  { key: "memorability", label: "记忆点" },
+  { key: "novelty", label: "新鲜与独特" },
+  { key: "situationalCompanionship", label: "场景陪伴" },
+  { key: "afterglow", label: "后劲" }
 ];
 
 (() => {
@@ -128,9 +128,9 @@ const DIMENSIONS = [
   })[character]);
 
   const inlineMarkup = (value) => escapeHtml(value)
-    .replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1</a>')
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-    .replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>");
+    .replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>")
+    .replace(/\n/g, "<br>");
 
   const renderTrackPanel = (index) => {
     const track = TRACKS[index];
@@ -145,8 +145,8 @@ const DIMENSIONS = [
       <div class="track-copy">
         <section><p class="track-copy__label">元素</p><p>${inlineMarkup(track.music)}</p></section>
         <section><p class="track-copy__label">表达</p><p>${inlineMarkup(track.meaning)}</p></section>
-        <section class="track-literature"><p class="track-copy__label">文学</p><p>${inlineMarkup(track.literature)}</p></section>
-        <section class="track-transition"><p class="track-copy__label">衔接 ${escapeHtml(track.transitionLabel)}</p><p>${inlineMarkup(track.transition)}</p></section>
+        <section><p class="track-copy__label">文学</p><p>${inlineMarkup(track.literature)}</p></section>
+        ${track.transition ? `<section class="track-transition"><p class="track-copy__label">衔接 ${escapeHtml(track.transitionLabel)}</p><p>${inlineMarkup(track.transition)}</p></section>` : ""}
       </div>`;
     trackPanel.setAttribute("aria-labelledby", "track-panel-title");
   };
@@ -236,7 +236,7 @@ const DIMENSIONS = [
       row.dataset.dimension = dimension.key;
       const legend = document.createElement("legend");
       legend.className = "rating-label";
-      legend.innerHTML = escapeHtml(dimension.label) + '<span class="rating-hint">' + escapeHtml(dimension.hint) + '</span>';
+      legend.textContent = dimension.label;
       const control = document.createElement("div");
       control.className = "rating-control";
       for (let score = 1; score <= 5; score += 1) {

@@ -9,12 +9,17 @@
     "height": 1200
   },
   "artist": {
-    "path": "assets/artist.jpg",
-    "sourceUrl": null,
-    "credit": "Composite of Radiohead members Thom Yorke, Jonny Greenwood, Ed O'Brien, Colin Greenwood and Philip Selway; individual photographers unverified.",
-    "license": "Unverified; do not assume CC or public-domain reuse rights.",
-    "alt": "Radiohead 五名成员的分格现场肖像，依次以灰、绿、紫、蓝、绿色舞台光照呈现。",
-    "width": 1800,
-    "height": 600
+    "path": "assets/artist-promo.jpg",
+    "sourceUrl": "https://www.imdb.com/",
+    "credit": "IMDb 艺人肖像；仅作艺人识别与评论性展示",
+    "license": "版权归原权利人；仅作艺人识别与评论性展示",
+    "alt": "Radiohead 五名成员的标准乐队肖像，深蓝背景前正面合影。",
+    "width": 1000,
+    "height": 655,
+    "downloadUrl": "https://m.media-amazon.com/images/M/MV5BZmU1OGNmZjMtY2ZlZi00YTI3LTk2ODctYjg1YjYyMDNmZTc0XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+    "bytes": 51987,
+    "sha256": "a0e2350374d15b580d9a6c7d722fa9470ac9cc683bd57b1c950407ee7c905d8e",
+    "retrievedAt": "2026-12-18",
+    "caption": "IMDb 艺人肖像 · 仅作艺人识别与评论性展示"
   }
 }

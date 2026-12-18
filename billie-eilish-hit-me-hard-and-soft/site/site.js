@@ -2,92 +2,92 @@ const TRACKS = [
   {
     "number": "01",
     "title": "SKINNY",
-    "music": "以稀疏伴奏、低声演唱和缓慢展开的旋律开场。Apple Music 将它与《What Was I Made For?》的脆弱语汇相连，Rolling Stone 把这种处理概括为“sparse fragility”。鼓与低频在歌曲内部逐步确立，整体保持室内近景。[Apple Music](https://music.apple.com/us/album/hit-me-hard-and-soft/1739659134)、[Rolling Stone](https://www.rollingstone.com/music/music-features/billie-eilish-hit-me-hard-and-soft-mental-health-fame-1235003585/)",
-    "meaning": "歌曲把外界对体重的评价与“瘦就会快乐”的误解并置，同时写到名声中的孤独感。它是整张专辑的低音量入口，也是 FINNEAS 所说的“false promise”：听者先进入安静、私密的 Eilish，随后被《LUNCH》突然打断。[Rolling Stone](https://www.rollingstone.com/music/music-features/billie-eilish-hit-me-hard-and-soft-mental-health-fame-1235003585/)",
-    "literature": "短引：`“You don’t wanna know how alone I’ve been”`。叙述者指出对方不想知道，把被观看的压力转成拒绝解释的姿态。引文见 [Rolling Stone 评论](https://www.rollingstone.com/music/music-album-reviews/billie-eilish-hit-me-hard-and-soft-review-1235022854/)。",
-    "transitionLabel": "01 → 02",
-    "transition": "安静、克制的开场在下一首被鼓点和低频打破。能量从私人低语跳到身体性欲望，构成整张专辑第一次明确的反差。"
+    "music": "词曲：Billie Eilish、FINNEAS\n主唱：Billie Eilish\n制作、演奏：FINNEAS",
+    "meaning": "歌曲把外界对体重的评价与“瘦就会快乐”的误解并置，同时写到名声中的孤独感。它是整张专辑的低音量入口，也是 FINNEAS 所说的“false promise”：听者先进入安静、私密的 Eilish，随后被《LUNCH》突然打断。",
+    "literature": "“People say I look happy / Just because I got skinny”\n“人们说我看起来很快乐，只因为我变瘦了。”",
+    "transitionLabel": "",
+    "transition": ""
   },
   {
     "number": "02",
     "title": "LUNCH",
-    "music": "低频驱动、鼓点直接进入，配合切分的钢琴与吉他 riff。Rolling Stone 称它为 bass-heavy banger，并把其中的性张力归入“electro-goth lust”；Apple Music 的编辑说明强调，这首歌把 Eilish 的幽默、欲望与低声演唱同时放大。[Rolling Stone](https://www.rollingstone.com/music/music-album-reviews/billie-eilish-hit-me-hard-and-soft-review-1235022854/)、[Apple Music](https://music.apple.com/us/album/hit-me-hard-and-soft/1739659134)",
-    "meaning": "这是全辑最直白的酷儿欲望段落。Eilish 将一个朋友描述的“animal magnetism”转写成带玩笑色彩的求爱歌，让欲望、食欲和日常亲密共享同一套比喻。[Apple Music](https://music.apple.com/us/album/hit-me-hard-and-soft/1739659134)",
-    "literature": "短引：`“I’m interested in more than just being your friend”`。句子使用校园式、近乎礼貌的“more than friends”说法，整首歌的食欲双关随后把这句话推向更直接的身体含义。引文见 [Apple Music 编辑说明](https://music.apple.com/us/album/hit-me-hard-and-soft/1739659134)。",
-    "transitionLabel": "02 → 03",
-    "transition": "《LUNCH》的具身欲望释放之后，《CHIHIRO》把同一股冲劲转入更密集的合成器与迷幻追逐。"
+    "music": "词曲：Billie Eilish、FINNEAS\n主唱：Billie Eilish\n制作、演奏：FINNEAS",
+    "meaning": "这是全辑最直白的酷儿欲望段落。Eilish 将一个朋友描述的“animal magnetism”转写成带玩笑色彩的求爱歌，让欲望、食欲和日常亲密共享同一套比喻。",
+    "literature": "“I could eat that girl for lunch”\n“我可以把那女孩当作午餐吃掉。”",
+    "transitionLabel": "",
+    "transition": ""
   },
   {
     "number": "03",
     "title": "CHIHIRO",
-    "music": "快节奏电子编曲、体积很大的合成器音色、层叠人声和多段推进。Pitchfork 把它与早期《Bellyache》的轻快节奏相对照，指出这里用“big, expensive synths”替换原声吉他，并靠密度弥补传统副歌的缺席。[Pitchfork](https://pitchfork.com/reviews/albums/billie-eilish-hit-me-hard-and-soft/)",
+    "music": "词曲：Billie Eilish、FINNEAS\n主唱：Billie Eilish\n制作、演奏：FINNEAS",
     "meaning": "歌曲呈现被牵引、被追逐和难以脱身的心理空间。标题中的人物名让对象保持神秘；不断叠加的音色把“靠近”和“失去控制”放在同一条推进线上。",
-    "literature": "段落在歌曲内部不断换层，中心句始终没有稳定停留。递进式重复与缺席的副歌共同制造失衡感，让听者始终处于移动状态。这个结构判断来自 Pitchfork 对歌曲密度的分析。[Pitchfork](https://pitchfork.com/reviews/albums/billie-eilish-hit-me-hard-and-soft/)",
-    "transitionLabel": "03 → 04",
-    "transition": "密集合成器之后，《BIRDS OF A FEATHER》用更清楚的旋律和依恋感接住听者，把“追逐”转成“承诺”。"
+    "literature": "“Open up the door, can you open up the door?”\n“打开那扇门，你能打开那扇门吗？”",
+    "transitionLabel": "",
+    "transition": ""
   },
   {
     "number": "04",
     "title": "BIRDS OF A FEATHER",
-    "music": "干净、明亮的合成器流行框架，旋律先行。Pitchfork 提到它使用接近《Last Christmas》的和弦进行，容易被放进怀旧成长电影的语境；Eilish 在结尾持续上行，达到她自认“highest I’ve ever belted in my life”的位置。[Pitchfork](https://pitchfork.com/reviews/albums/billie-eilish-hit-me-hard-and-soft/)、[Apple Music](https://music.apple.com/us/album/hit-me-hard-and-soft/1739659134)",
+    "music": "词曲：Billie Eilish、FINNEAS\n主唱：Billie Eilish\n制作、演奏：FINNEAS",
     "meaning": "歌曲把爱情承诺写成带有终局意识的依恋：希望被记住，也害怕失去。明亮的表层保留温柔，末段的持续高音把这种温柔推到接近恳求的强度。",
-    "literature": "标题借用“birds of a feather”的固定说法，把“同类相随”变成关系誓言。结尾的上行演唱承担修辞动作，温柔在持续高音中显出紧迫感。公开演唱说明见 [Apple Music 编辑说明](https://music.apple.com/us/album/hit-me-hard-and-soft/1739659134)。",
-    "transitionLabel": "04 → 05",
-    "transition": "高音和明亮旋律落下后，《WILDFLOWER》改为低声、稀疏的自我审问。听感从“我愿意”转向“我该如何面对她”。"
+    "literature": "“Birds of a feather / We should stick together, I know”\n“物以类聚，我们该在一起，我知道。”",
+    "transitionLabel": "",
+    "transition": ""
   },
   {
     "number": "05",
     "title": "WILDFLOWER",
-    "music": "以稀疏吉他、轻缓人声和近乎耳语的近景为主。Pitchfork 把这首歌视为专辑中叙事最清楚、情感最细的段落之一。[Pitchfork](https://pitchfork.com/reviews/albums/billie-eilish-hit-me-hard-and-soft/)",
-    "meaning": "歌曲写叙述者爱上现任伴侣的前任，重点落在没有发生越界行为之后持续存在的心虚。Eilish 把它称作“girl code song”，明确这是关系伦理与过度思考的压力。[Apple Music](https://music.apple.com/us/album/hit-me-hard-and-soft/1739659134)",
-    "literature": "短引：`“You say no one knows you so well”`。这句话把伴侣与前任的亲密度变成叙述者无法摆脱的比较；“你”既是伴侣，也是叙述者试图理解的另一个女性。引文见 [Pitchfork](https://pitchfork.com/reviews/albums/billie-eilish-hit-me-hard-and-soft/)。",
-    "transitionLabel": "05 → 06",
-    "transition": "《WILDFLOWER》的内疚不断积累，到《THE GREATEST》变成对单向付出的正面质问。两首连续出现的长篇段落把专辑中段推向情绪高点。"
+    "music": "词曲：Billie Eilish、FINNEAS\n主唱：Billie Eilish\n制作、演奏：FINNEAS",
+    "meaning": "歌曲写叙述者爱上现任伴侣的前任，重点落在没有发生越界行为之后持续存在的心虚。Eilish 把它称作“girl code song”，明确这是关系伦理与过度思考的压力。",
+    "literature": "“Things fall apart / And time breaks your heart”\n“万物分崩离析，时间让人心碎。”",
+    "transitionLabel": "",
+    "transition": ""
   },
   {
     "number": "06",
     "title": "THE GREATEST",
-    "music": "以抒情曲为骨架，逐步加入乐队式动态和强力演唱。Pitchfork 称它是 Eilish 的 career-best belt，同时指出它在结构上容易让人想到《Happier Than Ever》。[Pitchfork](https://pitchfork.com/reviews/albums/billie-eilish-hit-me-hard-and-soft/)",
-    "meaning": "这是专辑的情感核心：叙述者意识到自己愿意牺牲、消耗、妥协，而对方不会进入同样的深度。FINNEAS 说，歌曲写的是“你根本不想知道这有多孤独”的关系经验；Eilish 称它是整张专辑完成过程中的转折点。[Apple Music](https://music.apple.com/us/album/hit-me-hard-and-soft/1739659134)",
-    "literature": "短引：`“you don’t even want to know how lonely this is”`。FINNEAS 的这句话把指责收在“你不想知道”里，既说明对方的回避，也说明叙述者已经承担了全部理解工作。引文见 [Apple Music 编辑说明](https://music.apple.com/us/album/hit-me-hard-and-soft/1739659134)。",
-    "transitionLabel": "06 → 07",
-    "transition": "情绪峰值之后，《L’AMOUR DE MA VIE》先用同样心碎的语气开场，再把同一段关系改写成“算了，去跳舞”的抗体。专辑在这里完成由痛感到舞曲的换挡。"
+    "music": "词曲：Billie Eilish、FINNEAS\n主唱：Billie Eilish\n制作、演奏：FINNEAS",
+    "meaning": "这是专辑的情感核心：叙述者意识到自己愿意牺牲、消耗、妥协，而对方不会进入同样的深度。FINNEAS 说，歌曲写的是“你根本不想知道这有多孤独”的关系经验；Eilish 称它是整张专辑完成过程中的转折点。",
+    "literature": "“And you don't wanna know / How alone I've been”\n“而你并不想知道，我曾有多孤独。”",
+    "transitionLabel": "",
+    "transition": ""
   },
   {
     "number": "07",
     "title": "L’AMOUR DE MA VIE",
-    "music": "前半段是节奏舒缓的分手抒情曲，后半段切入合成器流行与舞曲节拍。Pitchfork 把第二段描述为带有“chintzy synths”的突然转向；Apple Music 用“她去了 club”概括这种情绪上的反转。[Pitchfork](https://pitchfork.com/reviews/albums/billie-eilish-hit-me-hard-and-soft/)、[Apple Music](https://music.apple.com/us/album/hit-me-hard-and-soft/1739659134)",
-    "meaning": "法文标题“我一生所爱”保留最宏大的浪漫措辞，歌曲却把这段爱处理成可以转身离开的过去。FINNEAS 说第二段像前一首歌的“antibody”，把心碎转成一种带攻击性的解脱。[Apple Music](https://music.apple.com/us/album/hit-me-hard-and-soft/1739659134)",
-    "literature": "Pitchfork 用 `“Billie Bossa Nova 2”` 形容其中的局部语汇。这个短评指出 Eilish 把熟悉的爵士流行标签变成歌曲内部的角色扮演；标题里的永恒爱情与舞池里的临时释放形成反差。来源：[Pitchfork](https://pitchfork.com/reviews/albums/billie-eilish-hit-me-hard-and-soft/)。",
-    "transitionLabel": "07 → 08",
-    "transition": "第二段的舞曲脉冲没有把情绪真正清空，反而把听者送进《THE DINER》更阴冷的执念场景。舞池的亲密在下一首变成侵入。"
+    "music": "词曲：Billie Eilish、FINNEAS\n主唱：Billie Eilish\n制作、演奏：FINNEAS",
+    "meaning": "法文标题“我一生所爱”保留最宏大的浪漫措辞，歌曲却把这段爱处理成可以转身离开的过去。FINNEAS 说第二段像前一首歌的“antibody”，把心碎转成一种带攻击性的解脱。",
+    "literature": "“I said you were the love of my life”\n“我说过，你是我一生的挚爱。”",
+    "transitionLabel": "",
+    "transition": ""
   },
   {
     "number": "08",
     "title": "THE DINER",
-    "music": "低声、贴近麦克风的演唱与稳定的低频推进形成不安的亲密感。Pitchfork 将这首歌概括为一个闯入者视角的“stalker song”：叙述者进入对方厨房，把持续纠缠说成爱情。[Pitchfork](https://pitchfork.com/reviews/albums/billie-eilish-hit-me-hard-and-soft/)",
+    "music": "词曲：Billie Eilish、FINNEAS\n主唱：Billie Eilish\n制作、演奏：FINNEAS",
     "meaning": "歌曲把迷恋、威胁和家庭生活的词藻混在一起。它让听者暂时进入执念者的语言，再通过不合时宜的亲密感暴露危险性。",
-    "literature": "短引：`“you could be my wife”`。婚姻承诺放在闯入和跟踪的语境里，立刻变成占有欲的证词。引文见 [Pitchfork](https://pitchfork.com/reviews/albums/billie-eilish-hit-me-hard-and-soft/)。",
-    "transitionLabel": "08 → 09",
-    "transition": "电话、低语和不安的尾音把《THE DINER》留在耳内；《BITTERSUITE》从更深的低频和更长的组曲结构里接续这种压迫感。"
+    "literature": "“Don't be afraid of me / I'm what you need”\n“别害怕我，我就是你需要的人。”",
+    "transitionLabel": "",
+    "transition": ""
   },
   {
     "number": "09",
     "title": "BITTERSUITE",
-    "music": "多段式组曲，前段带有深海底噪与 dub 空间，随后转入 bossa nova 式律动和更复杂的电子层次。Pitchfork 形容它从“deep-sea dub intro”滑向类似《Billie Bossa Nova》的第二段。[Pitchfork](https://pitchfork.com/reviews/albums/billie-eilish-hit-me-hard-and-soft/)",
+    "music": "词曲：Billie Eilish、FINNEAS\n主唱：Billie Eilish\n制作、演奏：FINNEAS",
     "meaning": "“Bitter”与“suite”的拼合把苦涩情绪装进组曲形式。歌曲连续更换视角和节奏，让听者无法把前面的执念、欲望与自嘲归结为单一情绪。",
-    "literature": "标题本身是文字游戏：`suite` 既指音乐组曲，也暗示一套连续的房间或心理空间。Pitchfork 的 `“deep-sea dub intro”` 把低频、下潜和专辑的水下视觉连在一起。来源：[Pitchfork](https://pitchfork.com/reviews/albums/billie-eilish-hit-me-hard-and-soft/)。",
-    "transitionLabel": "09 → 10",
-    "transition": "组曲最后把多段声音收束成一条旋律线，《BLUE》接着把旧作素材和全辑动机带回开头，开始真正的收尾。"
+    "literature": "“I can't fall in love with you”\n“我无法爱上你。”",
+    "transitionLabel": "",
+    "transition": ""
   },
   {
     "number": "10",
     "title": "BLUE",
-    "music": "以合成器流行和抒情旋律为主，包含早年《True Blue》与未发行《Born Blue》的材料，也重新使用《THE GREATEST》的桥段与《SKINNY》的旋律动机。Pitchfork 把《BLUE》归入 plaintive synth-pop 一侧；Rolling Stone 把它视为专辑收束。[Pitchfork](https://pitchfork.com/reviews/albums/billie-eilish-hit-me-hard-and-soft/)、[Rolling Stone](https://www.rollingstone.com/music/music-album-reviews/billie-eilish-hit-me-hard-and-soft-review-1235022854/)",
-    "meaning": "歌曲写关系结束后的疲惫、自由感与困住感。Eilish 在 Apple Music 的说明中回忆，《BLUE》把 14 岁时写的《True Blue》、未用的《Born Blue》和本专辑的弦乐动机合并，形成对过去与当下的双重回望。[Apple Music](https://music.apple.com/us/album/hit-me-hard-and-soft/1739659134)",
-    "literature": "短引：`“bird in a cage”`。这个意象在开场与收尾之间形成回环，把名声、爱情和自我监视压缩成同一只笼子；蓝色同时是歌名、情绪和封面色。引文见 [Rolling Stone 评论](https://www.rollingstone.com/music/music-album-reviews/billie-eilish-hit-me-hard-and-soft-review-1235022854/)。",
-    "transitionLabel": "10 → 结束",
-    "transition": "《BLUE》的弦乐动机来自《THE GREATEST》的桥段，并与开场《SKINNY》的旋律相接。专辑在最后一首把入口、核心情感和视觉主色重新合并，在回望中走向结束。[Apple Music 编辑说明](https://music.apple.com/us/album/hit-me-hard-and-soft/1739659134)"
+    "music": "词曲：Billie Eilish、FINNEAS\n主唱：Billie Eilish\n制作、演奏：FINNEAS",
+    "meaning": "歌曲写关系结束后的疲惫、自由感与困住感。它把早年写下的《True Blue》、未用的《Born Blue》与本专辑的弦乐动机合并，形成对过去与当下的双重回望，也让专辑在尾声重新回到开头的自我辨认。",
+    "literature": "“I try to live in black and white, but I'm so blue”\n“我试着活成黑白分明，却如此忧郁。”",
+    "transitionLabel": "",
+    "transition": ""
   }
 ];
 const AUTHOR_EVALUATION = {
@@ -106,14 +106,14 @@ const AUTHOR_EVALUATION = {
 };
 const TRACK_GROUPS = [{"label": "曲目 · 01—10", "start": 0, "end": 10}];
 const DIMENSIONS = [
-  { key: "replayDesire", label: "重听意愿", hint: "现在还想不想再听一遍。" },
-  { key: "emotionalImpact", label: "情绪冲击", hint: "第一次听时是否出现明显反应。" },
-  { key: "durability", label: "耐听度", hint: "多听几遍后是否掉分。" },
-  { key: "albumCohesion", label: "专辑整体感", hint: "整张作品是否形成完整结构。" },
-  { key: "memorability", label: "记忆点", hint: "是否留下可记住的旋律、氛围、歌词或段落。" },
-  { key: "novelty", label: "新鲜与独特", hint: "是否提供此前没有听过的内容或角度。" },
-  { key: "situationalCompanionship", label: "场景陪伴", hint: "是否贴合这一年的某些真实时刻。" },
-  { key: "afterglow", label: "后劲", hint: "听完后是否还会回想、搜索或想与人讨论。" }
+  { key: "replayDesire", label: "重听意愿" },
+  { key: "emotionalImpact", label: "情绪冲击" },
+  { key: "durability", label: "耐听度" },
+  { key: "albumCohesion", label: "专辑整体感" },
+  { key: "memorability", label: "记忆点" },
+  { key: "novelty", label: "新鲜与独特" },
+  { key: "situationalCompanionship", label: "场景陪伴" },
+  { key: "afterglow", label: "后劲" }
 ];
 
 (() => {
@@ -128,9 +128,9 @@ const DIMENSIONS = [
   })[character]);
 
   const inlineMarkup = (value) => escapeHtml(value)
-    .replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1</a>')
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-    .replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>");
+    .replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>")
+    .replace(/\n/g, "<br>");
 
   const renderTrackPanel = (index) => {
     const track = TRACKS[index];
@@ -145,8 +145,8 @@ const DIMENSIONS = [
       <div class="track-copy">
         <section><p class="track-copy__label">元素</p><p>${inlineMarkup(track.music)}</p></section>
         <section><p class="track-copy__label">表达</p><p>${inlineMarkup(track.meaning)}</p></section>
-        <section class="track-literature"><p class="track-copy__label">文学</p><p>${inlineMarkup(track.literature)}</p></section>
-        <section class="track-transition"><p class="track-copy__label">衔接 ${escapeHtml(track.transitionLabel)}</p><p>${inlineMarkup(track.transition)}</p></section>
+        <section><p class="track-copy__label">文学</p><p>${inlineMarkup(track.literature)}</p></section>
+        ${track.transition ? `<section class="track-transition"><p class="track-copy__label">衔接 ${escapeHtml(track.transitionLabel)}</p><p>${inlineMarkup(track.transition)}</p></section>` : ""}
       </div>`;
     trackPanel.setAttribute("aria-labelledby", "track-panel-title");
   };
@@ -236,7 +236,7 @@ const DIMENSIONS = [
       row.dataset.dimension = dimension.key;
       const legend = document.createElement("legend");
       legend.className = "rating-label";
-      legend.innerHTML = escapeHtml(dimension.label) + '<span class="rating-hint">' + escapeHtml(dimension.hint) + '</span>';
+      legend.textContent = dimension.label;
       const control = document.createElement("div");
       control.className = "rating-control";
       for (let score = 1; score <= 5; score += 1) {

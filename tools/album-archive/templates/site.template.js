@@ -2,14 +2,14 @@ const TRACKS = __TRACKS_JSON__;
 const AUTHOR_EVALUATION = __AUTHOR_EVALUATION_JSON__;
 const TRACK_GROUPS = __TRACK_GROUPS_JSON__;
 const DIMENSIONS = [
-  { key: "replayDesire", label: "重听意愿", hint: "现在还想不想再听一遍。" },
-  { key: "emotionalImpact", label: "情绪冲击", hint: "第一次听时是否出现明显反应。" },
-  { key: "durability", label: "耐听度", hint: "多听几遍后是否掉分。" },
-  { key: "albumCohesion", label: "专辑整体感", hint: "整张作品是否形成完整结构。" },
-  { key: "memorability", label: "记忆点", hint: "是否留下可记住的旋律、氛围、歌词或段落。" },
-  { key: "novelty", label: "新鲜与独特", hint: "是否提供此前没有听过的内容或角度。" },
-  { key: "situationalCompanionship", label: "场景陪伴", hint: "是否贴合这一年的某些真实时刻。" },
-  { key: "afterglow", label: "后劲", hint: "听完后是否还会回想、搜索或想与人讨论。" }
+  { key: "replayDesire", label: "重听意愿" },
+  { key: "emotionalImpact", label: "情绪冲击" },
+  { key: "durability", label: "耐听度" },
+  { key: "albumCohesion", label: "专辑整体感" },
+  { key: "memorability", label: "记忆点" },
+  { key: "novelty", label: "新鲜与独特" },
+  { key: "situationalCompanionship", label: "场景陪伴" },
+  { key: "afterglow", label: "后劲" }
 ];
 
 (() => {
@@ -24,9 +24,9 @@ const DIMENSIONS = [
   })[character]);
 
   const inlineMarkup = (value) => escapeHtml(value)
-    .replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1</a>')
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-    .replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>");
+    .replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>")
+    .replace(/\n/g, "<br>");
 
   const renderTrackPanel = (index) => {
     const track = TRACKS[index];
@@ -41,8 +41,8 @@ const DIMENSIONS = [
       <div class="track-copy">
         <section><p class="track-copy__label">元素</p><p>${inlineMarkup(track.music)}</p></section>
         <section><p class="track-copy__label">表达</p><p>${inlineMarkup(track.meaning)}</p></section>
-        <section class="track-literature"><p class="track-copy__label">文学</p><p>${inlineMarkup(track.literature)}</p></section>
-        <section class="track-transition"><p class="track-copy__label">衔接 ${escapeHtml(track.transitionLabel)}</p><p>${inlineMarkup(track.transition)}</p></section>
+        <section><p class="track-copy__label">文学</p><p>${inlineMarkup(track.literature)}</p></section>
+        ${track.transition ? `<section class="track-transition"><p class="track-copy__label">衔接 ${escapeHtml(track.transitionLabel)}</p><p>${inlineMarkup(track.transition)}</p></section>` : ""}
       </div>`;
     trackPanel.setAttribute("aria-labelledby", "track-panel-title");
   };
@@ -132,7 +132,7 @@ const DIMENSIONS = [
       row.dataset.dimension = dimension.key;
       const legend = document.createElement("legend");
       legend.className = "rating-label";
-      legend.innerHTML = escapeHtml(dimension.label) + '<span class="rating-hint">' + escapeHtml(dimension.hint) + '</span>';
+      legend.textContent = dimension.label;
       const control = document.createElement("div");
       control.className = "rating-control";
       for (let score = 1; score <= 5; score += 1) {

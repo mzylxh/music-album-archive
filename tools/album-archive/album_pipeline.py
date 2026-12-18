@@ -81,21 +81,81 @@ def clean(value: str) -> str:
     return "" if not value or is_placeholder(value) else value
 
 
-def md_inline(value: str) -> str:
+def _is_supported_link_url(url: str) -> bool:
+    return bool(url and not re.search(r"\s", url) and re.match(r"^(?:https?://|mailto:|\.{0,2}/|#)", url))
+
+
+def find_markdown_links(text: str) -> list[tuple[str, str, int, int]]:
+    links: list[tuple[str, str, int, int]] = []
+    index = 0
+    while index < len(text):
+        if text[index] != "[":
+            index += 1
+            continue
+        label_end = text.find("](", index + 1)
+        if label_end == -1:
+            index += 1
+            continue
+        url_start = label_end + 2
+        depth = 0
+        cursor = url_start
+        url_end = -1
+        while cursor < len(text):
+            char = text[cursor]
+            if char == "(":
+                depth += 1
+            elif char == ")":
+                if depth == 0:
+                    url_end = cursor
+                    break
+                depth -= 1
+            cursor += 1
+        if url_end == -1:
+            index += 1
+            continue
+        label = text[index + 1:label_end]
+        url = text[url_start:url_end].strip()
+        if _is_supported_link_url(url):
+            links.append((label, url, index, url_end + 1))
+            index = url_end + 1
+        else:
+            index += 1
+    return links
+
+
+def markdown_links_to_text(value: str) -> str:
     value = value or ""
-    links: list[str] = []
-    def hide(match: re.Match[str]) -> str:
-        label = html.escape(match.group(1), quote=False)
-        url = html.escape(match.group(2), quote=False)
-        links.append(f'<a href="{url}" target="_blank" rel="noreferrer">{label}</a>')
-        return f"\x00L{len(links)-1}\x00"
-    value = LINK_RE.sub(hide, value)
-    value = html.escape(value, quote=False)
-    value = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", value)
-    value = re.sub(r"(^|[^*])\*([^*]+)\*", r"\1<em>\2</em>", value)
-    for index, link in enumerate(links):
-        value = value.replace(f"\x00L{index}\x00", link)
+    for label, _url, start, end in reversed(find_markdown_links(value)):
+        value = value[:start] + label + value[end:]
     return value
+
+
+def md_inline(value: str, allow_links: bool = False) -> str:
+    value = value or ""
+    tokens: list[str] = []
+
+    def stash(fragment: str) -> str:
+        tokens.append(fragment)
+        return f"\x00MD{len(tokens) - 1}\x00"
+
+    value = re.sub(r"`([^`\n]+)`", lambda match: stash(f"<code>{html.escape(match.group(1), quote=False)}</code>"), value)
+    for label, url, start, end in reversed(find_markdown_links(value)):
+        if allow_links:
+            fragment = f'<a href="{html.escape(url, quote=True)}" target="_blank" rel="noreferrer">{html.escape(label, quote=False)}</a>'
+        else:
+            fragment = html.escape(label, quote=False)
+        value = value[:start] + stash(fragment) + value[end:]
+    escaped = html.escape(value, quote=False)
+    escaped = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", escaped)
+    escaped = re.sub(r"(^|[^*])\*([^*]+)\*", r"\1<em>\2</em>", escaped)
+    for index, fragment in enumerate(tokens):
+        escaped = escaped.replace(f"\x00MD{index}\x00", fragment)
+    return escaped
+
+
+def md_lines(value: str, allow_links: bool = False) -> str:
+    parts = [part.strip() for part in re.split(r"[｜\n]+", value or "") if part.strip()]
+    return "<br>".join(md_inline(part, allow_links=allow_links) for part in parts)
 
 
 def split_sections(text: str) -> dict[str, dict[str, str]]:
@@ -173,6 +233,8 @@ def parse_copy(path: Path) -> dict[str, Any]:
         timeline = paragraphs(make_sub["创作时间线"]) or [line[2:].strip() for line in make_sub["创作时间线"].splitlines() if line.strip().startswith("- ")]
     style_body = sec.get("04", {}).get("body", "")
     style_sub = {name: chunk for name, chunk in split_subheads(style_body)}
+    style_sound = style_sub.get("音乐风格", style_sub.get("声音", ""))
+    style_content = style_sub.get("表现内容", style_sub.get("内容", ""))
     style_fields = fields(style_body)
     terms = [item.strip() for item in re.split(r"[｜|,，]", style_fields.get("风格词条", "")) if item.strip() and not is_placeholder(item)]
     tracks = []
@@ -188,8 +250,9 @@ def parse_copy(path: Path) -> dict[str, Any]:
             continue
         parts = re.split(r"\s*[｜|]\s*", heading, maxsplit=1)
         review_fields = fields(block)
-        url_match = LINK_RE.search(review_fields.get("链接", "")) or LINK_RE.search(block)
-        reviews.append({"source": parts[0].strip(), "score": parts[1].strip() if len(parts) > 1 else "", "tag": review_fields.get("标签", ""), "quote": review_fields.get("英文评语", ""), "translation": review_fields.get("中文翻译", ""), "summary": review_fields.get("评语", "") or " ".join(paragraphs(block)), "credit": review_fields.get("作者、年份", review_fields.get("作者", "")), "url": url_match.group(2) if url_match else ""})
+        review_links = find_markdown_links(review_fields.get("链接", "")) or find_markdown_links(block)
+        review_url = review_links[0][1] if review_links else ""
+        reviews.append({"source": parts[0].strip(), "score": parts[1].strip() if len(parts) > 1 else "", "tag": review_fields.get("标签", ""), "quote": review_fields.get("英文评语", ""), "translation": review_fields.get("中文翻译", ""), "summary": review_fields.get("评语", "") or " ".join(paragraphs(block)), "credit": review_fields.get("作者、年份", review_fields.get("作者", "")), "url": review_url})
     if not reviews:
         overall = overall or " ".join(paragraphs(sec.get("06", {}).get("body", "")))
     personal_body = sec.get("07", {}).get("body", "")
@@ -200,8 +263,8 @@ def parse_copy(path: Path) -> dict[str, Any]:
         raw = rating_fields.get(label, "").strip()
         if raw.isdigit() and 1 <= int(raw) <= 5:
             scores[key] = int(raw)
-    sources = [{"label": m.group(1), "url": m.group(2)} for m in LINK_RE.finditer(sec.get("08", {}).get("body", ""))]
-    return {"path": str(path), "meta": meta, "artwork": {"title": sec.get("01", {}).get("title", "视觉设计"), "paletteTitle": art_fields.get("色彩模块标题", "色彩元素"), "paragraphs": paragraphs(art_body)}, "artist": {"title": sec.get("02", {}).get("title", "艺人背景"), "paragraphs": paragraphs(artist_sub.get("艺人背景正文", artist_body)), "profile": artist_fields}, "making": {"title": sec.get("03", {}).get("title", "创作故事"), "paragraphs": paragraphs(make_sub.get("创作故事正文", make_body)), "metrics": make_fields, "timeline": [x for x in timeline if clean(x)]}, "style": {"title": sec.get("04", {}).get("title", "音乐风格、表现内容、情感与价值观"), "terms": terms, "sound": paragraphs(style_sub.get("声音", "")), "content": paragraphs(style_sub.get("内容", "")), "emotion": paragraphs(style_sub.get("情感", "")), "values": paragraphs(style_sub.get("价值观", ""))}, "tracks": tracks, "reviews": reviews, "reviewOverall": overall, "personal": {"scores": scores, "summary": rating_fields.get("作者评分总述", ""), "body": " ".join(paragraphs(personal_sub.get("第一人称评价正文", "")))}, "sources": sources, "sections": sec, "raw": text}
+    sources = [{"label": label, "url": url} for label, url, _, _ in find_markdown_links(sec.get("08", {}).get("body", "")) if url.startswith(("http://", "https://"))]
+    return {"path": str(path), "meta": meta, "artwork": {"title": sec.get("01", {}).get("title", "视觉设计"), "paletteTitle": art_fields.get("色彩模块标题", "色彩元素"), "paragraphs": paragraphs(art_body)}, "artist": {"title": sec.get("02", {}).get("title", "艺人背景"), "paragraphs": paragraphs(artist_sub.get("艺人背景正文", artist_body)), "profile": artist_fields}, "making": {"title": sec.get("03", {}).get("title", "创作故事"), "paragraphs": paragraphs(make_sub.get("创作故事正文", make_body)), "metrics": make_fields, "timeline": [x for x in timeline if clean(x)]}, "style": {"title": sec.get("04", {}).get("title", "音乐风格、表现内容、情感与价值观"), "terms": terms, "sound": paragraphs(style_sound), "content": paragraphs(style_content), "emotion": paragraphs(style_sub.get("情感", "")), "values": paragraphs(style_sub.get("价值观", ""))}, "tracks": tracks, "reviews": reviews, "reviewOverall": overall, "personal": {"scores": scores, "summary": rating_fields.get("作者评分总述", ""), "body": " ".join(paragraphs(personal_sub.get("第一人称评价正文", "")))}, "sources": sources, "sections": sec, "raw": text}
 
 
 def _hex_luminance(value: str) -> float:
@@ -274,7 +337,28 @@ def normalize_theme(theme: dict[str, Any] | None) -> dict[str, Any]:
     palette["inkSoft"] = _ensure_contrast(palette.get("inkSoft", ink), text_surfaces, 5.2)
     palette["accent"] = _ensure_contrast(palette.get("accent", ink), text_surfaces, 5.2)
     palette["highlight"] = _ensure_contrast(palette.get("highlight", paper), [ink], 5.2)
-    return {"active": incoming.get("active", "editorial"), "palette": palette, "fonts": fonts, "cover": incoming.get("cover", "assets/cover.jpg"), "artist": incoming.get("artist", "assets/artist.jpg")}
+    return {"active": incoming.get("active", "editorial"), "palette": palette, "fonts": fonts, "cover": incoming.get("cover", "assets/cover.jpg"), "artist": incoming.get("artist", "assets/artist-promo.jpg")}
+
+
+RATING_SCORE_RE = re.compile(r"^\d+(?:\.\d+)?(?:\s*/\s*\d+(?:\.\d+)?)?$")
+MAIN_STYLE_RE = re.compile(r"^[A-Za-z]+$")
+
+
+def is_numeric_rating(value: str) -> bool:
+    score = clean(value)
+    if not score or not RATING_SCORE_RE.fullmatch(score):
+        return False
+    if "/" in score:
+        numerator, denominator = [float(part.strip()) for part in score.split("/", 1)]
+        return denominator > 0 and 0 <= numerator <= denominator
+    return True
+
+
+def normalize_main_style(value: str) -> str:
+    cleaned = clean(value)
+    if not cleaned or is_placeholder(cleaned) or not MAIN_STYLE_RE.fullmatch(cleaned):
+        return ""
+    return cleaned[:1].upper() + cleaned[1:].lower()
 
 
 def validate_model(model: dict[str, Any], strict: bool = False) -> list[str]:
@@ -282,18 +366,56 @@ def validate_model(model: dict[str, Any], strict: bool = False) -> list[str]:
     for label in ("浏览器标题", "首屏小标题", "首屏主标题", "Year", "Tracks"):
         if not model["meta"].get(label) or is_placeholder(model["meta"].get(label, "")):
             issues.append(f"首屏字段“{label}”尚未填写。")
+    if "首页主风格" in model["meta"] and not normalize_main_style(model["meta"].get("首页主风格", "")):
+        issues.append("首屏字段“首页主风格”必须是单个英文单词，例如 Rock、Pop、Alternative、Soul、Folk。")
     if not model["tracks"]:
         issues.append("没有识别到标准版曲目。")
+    artwork_text = " ".join(model["artwork"]["paragraphs"])
+    for marker in ("像素统计", "颜色统计", "主题预设", "字体配置", "素材清单", "内页", "十周年", "艺人形象照"):
+        if marker in artwork_text:
+            issues.append(f"01 视觉设计只写封面本身，检测到越界信息：{marker}。")
+    sections = model.get("sections", {})
+    for section_id in ("01", "02", "03", "04", "05", "06", "07"):
+        body = sections.get(section_id, {}).get("body", "")
+        plain = markdown_links_to_text(body)
+        if find_markdown_links(body) or re.search(r"https?://", plain) or re.search(r"<a\b", body, re.I):
+            issues.append(f"{section_id} 正文包含超链接；只有 08 资料来源允许链接。")
+    style_heads = [name for name, _ in split_subheads(sections.get("04", {}).get("body", ""))]
+    missing_style_heads = [label for label in ("音乐风格", "表现内容", "情感", "价值观") if label not in style_heads]
+    if missing_style_heads:
+        issues.append("04 必须完整写出四个小标题：" + "、".join(missing_style_heads) + "。")
     for track in model["tracks"]:
-        for key, label in (("music", "元素"), ("meaning", "表达"), ("literature", "文学"), ("transition", "衔接")):
+        for key, label in (("music", "元素"), ("meaning", "表达"), ("literature", "文学")):
             if not track[key].strip():
                 issues.append(f'{track["number"]} {track["title"]} 的“{label}”为空。')
+        music_lines = [line.strip() for line in track["music"].splitlines() if line.strip()]
+        if any("：" not in line and ":" not in line for line in music_lines):
+            issues.append(f'{track["number"]} {track["title"]} 的“元素”要按“职责：姓名”逐行填写。')
+        literature = track["literature"].strip()
+        if literature and "器乐曲" not in literature and "\n" not in literature and "／" not in literature:
+            issues.append(f'{track["number"]} {track["title"]} 的“文学”只保留一句歌词与中文翻译。')
+    raw_reviews = split_subheads(sections.get("06", {}).get("body", ""))
+    for heading, block in raw_reviews:
+        if heading == "综合判断":
+            issues.append("06 乐评只保留分数、英文原文与中文翻译，不要写综合判断。")
+            continue
+        review_fields = fields(block)
+        deprecated = [key for key in ("标签", "评语", "作者、年份", "作者", "链接") if key in review_fields]
+        if deprecated or paragraphs(block):
+            issues.append(f'06 乐评“{heading}”只保留分数、英文原文与中文翻译，不要写额外说明。')
+        score = re.split(r"\s*[｜|]\s*", heading, maxsplit=1)
+        if len(score) > 1 and score[1].strip() and not is_numeric_rating(score[1]):
+            issues.append(f'06 乐评“{heading}”的分数不是数字评分，请省略分数。')
+        if not review_fields.get("英文评语") and not review_fields.get("中文翻译"):
+            issues.append(f'06 乐评“{heading}”没有英文原文或中文翻译，应删除。')
+    personal_text = sections.get("07", {}).get("body", "")
+    for marker in ("现在还想不想再听一遍", "评分过程提示", "评分提示"):
+        if marker in personal_text:
+            issues.append(f"07 私人评价不要写评分提示语：{marker}。")
     if not model["sources"]:
         issues.append("资料来源为空。")
     if not model["reviews"]:
         issues.append("乐评资料为空。")
-    if strict:
-        return issues
     return issues
 
 
@@ -817,9 +939,9 @@ def scaffold(artist: str, album: str, year: str | None, slug: str, manifest: dic
     write_text(target / "research" / "research-dossier.md", render_template(read_text(TEMPLATES / "research-dossier.template.md"), values))
     write_text(target / "research" / "gaps.md", "# 资料缺口与冲突\n\n待资料研究后补充。\n")
     write_text(target / "references" / "sources.md", render_template(read_text(TEMPLATES / "sources.template.md"), values))
-    save_json(target / "assets" / "manifest.json", {"cover": {"path": "assets/cover.jpg", "alt": f"{artist}《{album}》专辑封面"}, "artist": {"path": "assets/artist.jpg", "alt": f"{artist} 形象照"}, "discography": []})
+    save_json(target / "assets" / "manifest.json", {"cover": {"path": "assets/cover.jpg", "alt": f"{artist}《{album}》专辑封面"}, "artist": {"path": "assets/artist-promo.jpg", "alt": f"{artist} 标准艺人宣传肖像"}, "discography": []})
     save_json(target / "design" / "theme.json", normalize_theme(load_json(TEMPLATES / "theme.template.json", DEFAULT_THEME)))
-    write_text(target / "README.md", f"# {artist}《{album}》\n\n由 tools/album.ps1 new 创建。\n\n- content/website-copy.md：唯一文字编辑母稿\n- research/：研究资料与缺口\n- references/：来源索引\n- assets/：封面、艺人照与前作素材\n- design/theme.json：页面色彩和字体配置\n")
+    write_text(target / "README.md", f"# {artist}《{album}》\n\n由 tools/album.ps1 new 创建。\n\n- content/website-copy.md：唯一文字编辑母稿\n- research/：研究资料与缺口\n- references/：来源索引\n- assets/：封面、标准艺人宣传肖像与前作素材\n- design/theme.json：页面色彩和字体配置\n")
     write_text(target / "design" / "README.md", render_template(read_text(TEMPLATES / "design-readme.template.md"), values))
     save_json(state_path(target), {"slug": slug, "artist": artist, "album": album, "year": int(year) if year and year.isdigit() else None, "stage": "scaffold", "createdAt": now_iso(), "updatedAt": now_iso()})
     manifest.setdefault("albums", []).append({"slug": slug, "artist": artist, "album": album, "year": int(year) if year and year.isdigit() else None, "index": index, "status": "draft", "kind": "generated", "path": f"{slug}/site/index.html", "cover": f"{slug}/assets/cover.jpg", "coverAlt": f"{artist}《{album}》专辑封面", "accent": DEFAULT_THEME["palette"]["accent"]})
@@ -864,7 +986,7 @@ def ensure_assets(album_dir: Path, model: dict[str, Any], theme: dict[str, Any])
     cover.setdefault("alt", model["meta"].get("封面替代文本", "专辑封面"))
     artist = assets.setdefault("artist", {})
     if not artist.get("path"):
-        artist["path"] = theme.get("artist", "assets/artist.jpg")
+        artist["path"] = theme.get("artist", "assets/artist-promo.jpg")
     if not (album_dir / artist["path"]).exists():
         make_svg(album_dir / "assets" / "artist.svg", model["meta"].get("首屏小标题", "ARTIST"), theme)
         artist["path"] = "assets/artist.svg"
@@ -923,10 +1045,10 @@ def render_artwork(model: dict[str, Any], theme: dict[str, Any]) -> str:
 def render_artist(model: dict[str, Any], theme: dict[str, Any], assets: dict[str, Any], album_dir: Path) -> str:
     if not model["artist"]["paragraphs"]:
         return ""
-    profile = "".join(f'<div><dt>{html.escape(key)}</dt><dd>{md_inline(value)}</dd></div>' for key, value in model["artist"]["profile"].items() if clean(value))
+    profile = "".join(f'<div><dt>{html.escape(key)}</dt><dd>{md_lines(value)}</dd></div>' for key, value in model["artist"]["profile"].items() if clean(value))
     profile_html = f'<aside class="profile-card" aria-label="艺人档案"><dl class="profile-facts">{profile}</dl></aside>' if profile else ""
     photo = assets.get("artist", {})
-    photo_path = asset_link(album_dir, photo.get("path", "assets/artist.jpg"), model["meta"].get("首屏小标题", "ARTIST"), theme)
+    photo_path = asset_link(album_dir, photo.get("path", "assets/artist-promo.jpg"), model["meta"].get("首屏小标题", "ARTIST"), theme)
     photo_size = ""
     if photo.get("width") and photo.get("height"):
         photo_size = f' width="{int(photo["width"])}" height="{int(photo["height"])}"'
@@ -950,9 +1072,9 @@ def render_making(model: dict[str, Any]) -> str:
     if not (data["paragraphs"] or data["metrics"] or data["timeline"]):
         return ""
     prose = f'<div class="prose">{render_paragraphs(data["paragraphs"])}</div>' if data["paragraphs"] else ""
-    cards = "".join(f'<article class="metric-card"><span>{html.escape(key)}</span><strong>{md_inline(value)}</strong></article>' for key, value in data["metrics"].items() if clean(value) and key != "章节标题")
+    cards = "".join(f'<article class="metric-card"><span>{html.escape(key)}</span><strong>{md_lines(value)}</strong></article>' for key, value in data["metrics"].items() if clean(value) and key != "章节标题")
     metrics = f'<div class="archive-metrics" aria-label="制作档案">{cards}</div>' if cards else ""
-    timeline = '<section class="making-timeline" aria-label="创作时间线"><ol>' + "".join(f"<li>{md_inline(item)}</li>" for item in data["timeline"]) + '</ol></section>' if data["timeline"] else ""
+    timeline = '<section class="making-timeline" aria-label="创作时间线"><ol>' + "".join(f"<li>{md_lines(item)}</li>" for item in data["timeline"]) + '</ol></section>' if data["timeline"] else ""
     return section("03", data["title"], prose + metrics + timeline, "making")
 
 
@@ -960,42 +1082,49 @@ def render_style(model: dict[str, Any]) -> str:
     data = model["style"]
     if not (data["terms"] or data["sound"] or data["content"] or data["emotion"] or data["values"]):
         return ""
-    nav = ""
+    terms = ""
     if data["terms"]:
-        links = "".join(f'<a href="{html.escape(style_link(term))}">{html.escape(term)}</a>' for term in data["terms"])
-        nav = f'<nav class="style-link-row" aria-label="音乐风格词条">{links}</nav>'
-    sound = f'<div class="sound-stack"><div class="prose">{render_paragraphs(data["sound"])}</div></div>' if data["sound"] else ""
-    cards = []
-    for label, key in (("内容", "content"), ("情感", "emotion"), ("价值观", "values")):
-        if data[key]:
-            cards.append(f'<article class="theme-card"><h3>{label}</h3>{render_paragraphs(data[key])}</article>')
-    themes = f'<div class="theme-grid">{"".join(cards)}</div>' if cards else ""
-    return section("04", data["title"], nav + sound + themes, "style-themes", "chapter--style")
+        chips = "".join(f"<span>{html.escape(term)}</span>" for term in data["terms"])
+        terms = f'<p class="style-terms"><strong>风格词条</strong>{chips}</p>'
+    specs = (
+        ("music-style", "音乐风格", data["sound"]),
+        ("subject", "表现内容", data["content"]),
+        ("emotion", "情感", data["emotion"]),
+        ("values", "价值观", data["values"]),
+    )
+    blocks = "".join(
+        f'<section class="style-block" aria-labelledby="style-block-{key}"><h3 id="style-block-{key}">{label}</h3><div class="prose">{render_paragraphs(items)}</div></section>'
+        for key, label, items in specs
+    )
+    return section("04", data["title"], terms + f'<div class="style-blocks">{blocks}</div>', "style-themes", "chapter--style")
 
 
 def render_tracks(model: dict[str, Any]) -> str:
     if not model["tracks"]:
         return ""
     names = "、".join(item["title"] for item in model["tracks"])
-    inner = '<div class="track-intro"><div class="track-intro__heading"><p class="track-section-label">Lyrics as literature</p><h3 class="track-intro__title">歌词文学鉴赏</h3></div></div><div class="track-workbench"><div class="track-list-wrap"><div id="track-list" role="tablist" aria-label="选择曲目" aria-orientation="vertical"></div></div><div id="track-panel" class="track-panel" role="tabpanel" aria-live="polite"></div></div><noscript><p class="noscript-note">逐曲档案需要启用 JavaScript。曲序：' + html.escape(names) + '。</p></noscript>'
+    inner = '<div class="track-workbench"><div class="track-list-wrap"><div id="track-list" role="tablist" aria-label="选择曲目" aria-orientation="vertical"></div></div><div id="track-panel" class="track-panel" role="tabpanel" aria-live="polite"></div></div><noscript><p class="noscript-note">逐曲档案需要启用 JavaScript。曲序：' + html.escape(names) + '。</p></noscript>'
     return section("05", "曲目", inner, "tracks", "chapter--tracks")
 
 
 def render_reviews(model: dict[str, Any]) -> str:
-    if not model["reviews"] and not model["reviewOverall"]:
+    if not model["reviews"]:
         return ""
     cards = []
-    for index, item in enumerate(model["reviews"]):
-        klass = "review-card review-card--featured review-card--wide" if index == 0 else "review-card"
-        quote = f'<blockquote lang="en">{md_inline(item["quote"])}</blockquote>' if item["quote"] else ""
-        translation = f'<p class="quote-translation">中文翻译：{md_inline(item["translation"])}</p>' if item["translation"] else ""
-        summary = f'<p class="review-summary">{md_inline(item["summary"])}</p>' if item["summary"] else ""
-        credit = md_inline(item["credit"])
-        if item["url"]:
-            credit += f' · <a href="{html.escape(item["url"])}" target="_blank" rel="noreferrer">评论原文</a>'
-        cards.append(f'<article class="{klass}"><div class="review-card__top"><p class="review-source">{html.escape(item["source"])}</p><p class="review-score">{html.escape(item["score"])}</p></div><p class="review-tag">{html.escape(item["tag"])}</p>{quote}{translation}{summary}<p class="review-credit">{credit}</p></article>')
-    overall = f'<div class="review-context"><article><h3>综合判断</h3><p>{md_inline(model["reviewOverall"])}</p></article></div>' if model["reviewOverall"] else ""
-    return section("06", "乐评", '<div class="review-grid">' + "".join(cards) + "</div>" + overall, "reviews")
+    for item in model["reviews"]:
+        quote_text = item.get("quote", "").strip()
+        translation_text = item.get("translation", "").strip()
+        if not quote_text and not translation_text:
+            continue
+        klass = "review-card review-card--featured review-card--wide" if not cards else "review-card"
+        score_value = item.get("score", "").strip()
+        score = f'<p class="review-score">{html.escape(score_value)}</p>' if is_numeric_rating(score_value) else ""
+        quote = f'<blockquote lang="en">{md_inline(quote_text)}</blockquote>' if quote_text else ""
+        translation = f'<p class="quote-translation">中文翻译：{md_inline(translation_text)}</p>' if translation_text else ""
+        cards.append(f'<article class="{klass}"><div class="review-card__top"><p class="review-source">{html.escape(item["source"])}</p>{score}</div>{quote}{translation}</article>')
+    if not cards:
+        return ""
+    return section("06", "乐评", '<div class="review-grid">' + "".join(cards) + "</div>", "reviews")
 
 
 def render_personal() -> str:
@@ -1007,18 +1136,18 @@ def render_sources(model: dict[str, Any]) -> str:
     if not model["sources"]:
         return ""
     items = "".join(f'<li><a href="{html.escape(item["url"])}" target="_blank" rel="noreferrer">{html.escape(item["label"])}</a></li>' for item in model["sources"])
-    return section("08", "来源与资料", f'<div class="sources-grid"><section class="sources-group"><h3>来源索引</h3><ul class="source-list">{items}</ul></section></div>', "sources")
+    return section("08", "资料来源", f'<ul class="source-list source-list--wide">{items}</ul>', "sources")
 
 
-def render_site(model: dict[str, Any], theme: dict[str, Any], assets: dict[str, Any], album_dir: Path, entry: dict[str, Any], style_version: str = "") -> str:
+def render_site(model: dict[str, Any], theme: dict[str, Any], assets: dict[str, Any], album_dir: Path, entry: dict[str, Any], style_version: str = "", script_version: str = "") -> str:
     meta = model["meta"]
     title = meta.get("浏览器标题", f'{meta.get("首屏小标题", "")}《{meta.get("首屏主标题", "")}》专辑档案')
     cover = assets.get("cover", {})
     cover_path = asset_link(album_dir, cover.get("path", "assets/cover.jpg"), meta.get("首屏主标题", "LP"), theme)
-    hero = f'<section class="hero" id="top" aria-labelledby="hero-title"><div class="hero__copy"><p class="eyebrow">{html.escape(meta.get("首屏小标题", ""))}</p><h1 id="hero-title">{html.escape(meta.get("首屏主标题", ""))}</h1><dl class="hero__meta"><div><dt>Year</dt><dd>{html.escape(meta.get("Year", ""))}</dd></div><div><dt>Genre</dt><dd>{html.escape(meta.get("Genre", ""))}</dd></div><div><dt>City</dt><dd>{html.escape(meta.get("City", ""))}</dd></div><div><dt>Tracks</dt><dd>{len(model["tracks"])}</dd></div></dl><a class="text-link" href="#artwork">走进专辑 <span aria-hidden="true">↓</span></a></div><figure class="hero__cover"><img src="{html.escape(cover_path)}" alt="{html.escape(cover.get("alt", meta.get("封面替代文本", "专辑封面")))}" width="1200" height="1200" decoding="async" fetchpriority="high"><figcaption><span>{md_inline(meta.get("封面图注", "封面图注待补"))}</span></figcaption></figure></section>'
+    hero = f'<section class="hero" id="top" aria-labelledby="hero-title"><div class="hero__copy"><p class="eyebrow">{html.escape(meta.get("首屏小标题", ""))}</p><h1 id="hero-title">{html.escape(meta.get("首屏主标题", ""))}</h1><dl class="hero__meta"><div><dt>Year</dt><dd>{html.escape(meta.get("Year", ""))}</dd></div><div><dt>Genre</dt><dd>{html.escape(meta.get("Genre", ""))}</dd></div><div><dt>City</dt><dd>{html.escape(meta.get("City", ""))}</dd></div><div><dt>Tracks</dt><dd>{len(model["tracks"])}</dd></div></dl><a class="text-link" href="#artwork">走进专辑 <span aria-hidden="true">↓</span></a></div><figure class="hero__cover"><img src="{html.escape(cover_path)}" alt="{html.escape(cover.get("alt", meta.get("封面替代文本", "专辑封面")))}" width="1200" height="1200" decoding="async" fetchpriority="high"></figure></section>'
     sections = [render_artwork(model, theme), render_artist(model, theme, assets, album_dir), render_making(model), render_style(model), render_tracks(model), render_reviews(model), render_personal(), render_sources(model)]
     template = read_text(TEMPLATES / "site.template.html")
-    replacements = {"__META_DESCRIPTION__": html.escape(meta.get("页面描述", title)), "__THEME_COLOR__": theme["palette"]["paper"], "__BODY_CLASS__": "theme-" + theme["active"], "__SKIP_LINK__": html.escape(meta.get("跳至正文链接", "跳至正文")), "__SITE_TITLE__": html.escape(title), "__BRAND__": html.escape(meta.get("页头品牌", f'唱片档案 · No. {entry.get("index", 0):02d}')), "__NAV__": nav_links(model), "__HERO__": hero, "__ARTWORK__": sections[0], "__ARTIST__": sections[1], "__MAKING__": sections[2], "__STYLE__": sections[3], "__TRACKS__": sections[4], "__REVIEWS__": sections[5], "__PERSONAL__": sections[6], "__SOURCES__": sections[7], "__FOOTER_BRAND__": html.escape(meta.get("页头品牌", f'唱片档案 · No. {entry.get("index", 0):02d}')), "__STYLE_VERSION__": html.escape(style_version)}
+    replacements = {"__META_DESCRIPTION__": html.escape(meta.get("页面描述", title)), "__THEME_COLOR__": theme["palette"]["paper"], "__BODY_CLASS__": "theme-" + theme["active"], "__SKIP_LINK__": html.escape(meta.get("跳至正文链接", "跳至正文")), "__SITE_TITLE__": html.escape(title), "__BRAND__": html.escape(meta.get("页头品牌", f'唱片档案 · No. {entry.get("index", 0):02d}')), "__NAV__": nav_links(model), "__HERO__": hero, "__ARTWORK__": sections[0], "__ARTIST__": sections[1], "__MAKING__": sections[2], "__STYLE__": sections[3], "__TRACKS__": sections[4], "__REVIEWS__": sections[5], "__PERSONAL__": sections[6], "__SOURCES__": sections[7], "__FOOTER_BRAND__": html.escape(meta.get("页头品牌", f'唱片档案 · No. {entry.get("index", 0):02d}')), "__STYLE_VERSION__": html.escape(style_version), "__SCRIPT_VERSION__": html.escape(script_version)}
     for key, value in replacements.items():
         template = template.replace(key, value)
     return template
@@ -1038,8 +1167,17 @@ def render_js(model: dict[str, Any]) -> str:
     scores = model["personal"]["scores"]
     author = {"configured": all(isinstance(value, int) for value in scores.values()), "scores": scores, "summary": model["personal"]["summary"]}
     groups = [{"label": f'曲目 · 01—{len(model["tracks"]):02d}', "start": 0, "end": len(model["tracks"])}]
+    tracks = []
+    for track in model["tracks"]:
+        item = dict(track)
+        for key in ("music", "meaning", "literature", "transition"):
+            item[key] = markdown_links_to_text(str(item.get(key, "")))
+        if not item["transition"].strip():
+            item["transition"] = ""
+            item["transitionLabel"] = ""
+        tracks.append(item)
     template = read_text(TEMPLATES / "site.template.js")
-    template = template.replace("__TRACKS_JSON__", json.dumps(model["tracks"], ensure_ascii=False, indent=2))
+    template = template.replace("__TRACKS_JSON__", json.dumps(tracks, ensure_ascii=False, indent=2))
     template = template.replace("__AUTHOR_EVALUATION_JSON__", json.dumps(author, ensure_ascii=False, indent=2))
     template = template.replace("__TRACK_GROUPS_JSON__", json.dumps(groups, ensure_ascii=False))
     return template
@@ -1185,7 +1323,13 @@ def build_site(album_dir: Path, entry: dict[str, Any], strict: bool = False) -> 
         entry["year"] = int(year_match.group(0))
     if model["meta"].get("封面替代文本"):
         entry["coverAlt"] = model["meta"]["封面替代文本"]
+    raw_main_style = model["meta"].get("首页主风格")
+    main_style = normalize_main_style(raw_main_style or "")
+    if main_style:
+        entry["mainStyle"] = main_style
     issues = validate_model(model, strict=strict)
+    if raw_main_style is None and not entry.get("mainStyle"):
+        issues.append("首屏字段“首页主风格”尚未填写。")
     core_issues = critical_issues(issues)
     if strict and core_issues:
         raise PipelineError("文字稿仍有必须处理的问题：\n- " + "\n- ".join(core_issues))
@@ -1196,8 +1340,9 @@ def build_site(album_dir: Path, entry: dict[str, Any], strict: bool = False) -> 
     site_css = render_css(theme)
     write_text(site_dir / "site.css", site_css)
     style_version = hashlib.sha256((site_dir / "site.css").read_bytes()).hexdigest()[:12]
-    write_text(site_dir / "index.html", render_site(model, theme, assets, album_dir, entry, style_version))
     write_text(site_dir / "site.js", render_js(model))
+    script_version = hashlib.sha256((site_dir / "site.js").read_bytes()).hexdigest()[:12]
+    write_text(site_dir / "index.html", render_site(model, theme, assets, album_dir, entry, style_version, script_version))
     ensure_favicon(album_dir, theme)
     redirect = site_dir / "music-styles"
     redirect.mkdir(exist_ok=True)
@@ -1209,11 +1354,26 @@ def build_site(album_dir: Path, entry: dict[str, Any], strict: bool = False) -> 
     return {"model": model, "theme": theme, "issues": issues, "site": site_dir}
 
 
+def format_release_time(value: str) -> str:
+    value = (value or "").strip()
+    if not value:
+        return "未记录"
+    try:
+        parsed = datetime.fromisoformat(value)
+    except ValueError:
+        return value
+    label = parsed.strftime("%Y-%m-%d %H:%M")
+    offset = parsed.utcoffset()
+    if offset is not None and int(offset.total_seconds()) == 8 * 3600:
+        label += "（北京时间）"
+    return label
+
+
 def build_root_index(include_slug: str | None = None) -> None:
     manifest = load_manifest()
     albums = [item for item in manifest.get("albums", []) if item.get("status") == "published" or item.get("slug") == include_slug]
     cards = []
-    for item in albums:
+    for position, item in enumerate(albums):
         cover = item.get("cover") or f'{item.get("slug")}/assets/cover.jpg'
         if not (ROOT / cover).exists():
             fallback = ROOT / item.get("slug", "") / "assets" / "cover.svg"
@@ -1222,9 +1382,50 @@ def build_root_index(include_slug: str | None = None) -> None:
         cover_file = ROOT / cover
         cover_version = hashlib.sha256(cover_file.read_bytes()).hexdigest()[:12] if cover_file.exists() else "missing"
         cover_url = cover + "?v=" + cover_version
-        cards.append(f'<a class="album-card" href="{html.escape(item.get("path", ""))}"><img class="album-card__cover" src="{html.escape(cover_url)}" alt="{html.escape(item.get("coverAlt", "专辑封面"))}" width="1200" height="1200" loading="lazy" decoding="async"><div class="album-card__copy"><p class="album-card__artist">{html.escape(item.get("artist", ""))}</p><h2>{html.escape(item.get("album", ""))}</h2><p class="album-card__meta">{html.escape(str(item.get("year", "")))}<br>唱片档案 · No. {int(item.get("index", 0)):02d}</p><span class="album-card__enter">打开档案</span></div></a>')
-    page = f'<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="唱片档案：个人专辑资料与文字档案。"><link rel="icon" type="image/svg+xml" href="./favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet"><title>唱片档案</title><style>:root{{--paper:#e7d7b7;--ink:#211e18;--sky:#dfe9ec;--display:"Bodoni Moda","Times New Roman",serif;--serif:"Noto Serif SC","Songti SC",serif;--sans:"Noto Sans SC","Microsoft YaHei UI",sans-serif;--mono:"IBM Plex Mono",Consolas,monospace;}}*{{box-sizing:border-box}}img{{display:block;max-width:100%;height:auto}}body{{margin:0;color:var(--ink);background:linear-gradient(112deg,var(--paper) 0 47%,var(--sky) 47% 100%);font-family:var(--sans);line-height:1.8}}a{{color:inherit;text-decoration:none}}.shell{{width:min(1180px,calc(100% - 40px));margin:auto;padding:clamp(46px,8vw,100px) 0 42px}}.masthead{{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:clamp(44px,7vw,82px);padding-bottom:20px;border-bottom:1px solid rgba(33,30,24,.25)}}h1{{margin:0;font-family:var(--serif);font-size:clamp(3rem,7vw,6.3rem);font-weight:600;letter-spacing:-.055em;line-height:1.06}}.masthead__link{{color:var(--ink);font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;border-bottom:1px solid currentColor}}.album-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,250px));justify-content:center;gap:clamp(22px,3.5vw,38px)}}.album-card{{display:flex;flex-direction:column;padding:14px;border:1px solid rgba(33,30,24,.25);background:var(--paper);color:var(--ink);box-shadow:0 12px 28px rgba(33,30,24,.12);transition:transform .25s ease}}.album-card:hover{{transform:translateY(-6px)}}.album-card__cover{{width:100%;aspect-ratio:1;object-fit:cover}}.album-card__copy{{display:flex;flex:1;flex-direction:column;padding:18px 4px 4px}}.album-card__artist{{margin:0 0 8px;color:var(--ink);font-family:var(--mono);font-size:.68rem;letter-spacing:.09em;text-transform:uppercase}}.album-card h2{{margin:0;font-family:var(--display);font-size:clamp(1.78rem,2.6vw,2.35rem);font-weight:500;line-height:1}}.album-card__meta{{margin:22px 0 0;font-family:var(--mono);font-size:.6rem;letter-spacing:.07em;line-height:1.8;text-transform:uppercase;color:var(--ink);opacity:1}}.album-card__enter{{margin-top:auto;padding-top:20px;color:var(--ink);font-family:var(--mono);font-size:.64rem;letter-spacing:.05em}}@media(max-width:520px){{.album-grid{{grid-template-columns:1fr}}.masthead{{align-items:flex-start;flex-direction:column}}}}</style></head><body><main class="shell"><header class="masthead"><h1>唱片档案</h1><a class="masthead__link" href="music-styles/index.html">音乐风格词典 →</a></header><div class="album-grid">{"".join(cards)}</div></main></body></html>'
-    write_text(ROOT / "index.html", page)
+        priority = 'fetchpriority="high" decoding="async"' if position == 0 else 'loading="lazy" decoding="async"'
+        path = html.escape(str(item.get("path", "")), quote=True)
+        artist = html.escape(str(item.get("artist", "")))
+        album = html.escape(str(item.get("album", "")))
+        year = html.escape(str(item.get("year", "")))
+        main_style = html.escape(str(item.get("mainStyle", "")).strip())
+        alt = html.escape(str(item.get("coverAlt", "专辑封面")), quote=True)
+        src = html.escape(cover_url, quote=True)
+        style_span = f'<span class="album-card__genre">{main_style}</span>' if main_style else ""
+        cards.append(
+            f'<a class="album-card" href="{path}">'
+            f'<div class="album-card__media"><img class="album-card__cover" src="{src}" alt="{alt}" width="1200" height="1200" {priority}></div>'
+            f'<div class="album-card__copy"><p class="album-card__artist">{artist}</p><h2>{album}</h2>'
+            f'<div class="album-card__meta"><span>{year}</span>{style_span}</div></div></a>'
+        )
+    years: list[int] = []
+    for item in albums:
+        try:
+            years.append(int(item.get("year")))
+        except (TypeError, ValueError):
+            pass
+    year_range = f"{min(years)}—{max(years)}" if years else "按编号归档"
+    description = (
+        f"唱片档案：{len(albums)} 张专辑的独立资料与文字档案，涵盖封面、创作背景、音乐风格、曲目、乐评和私人评分。"
+        if albums else "唱片档案：个人专辑资料与文字档案。"
+    )
+    styles = read_text(TEMPLATES / "root-index.template.css").strip()
+    template = read_text(TEMPLATES / "root-index.template.html")
+    release = manifest.get("siteRelease") or {}
+    release_datetime = str(release.get("uploadedAt", "")).strip()
+    release_version = str(release.get("version", "")).strip() or "未记录"
+    replacements = {
+        "__DESCRIPTION__": html.escape(description, quote=True),
+        "__COUNT__": str(len(albums)),
+        "__YEAR_RANGE__": html.escape(year_range),
+        "__STYLES__": styles,
+        "__CARDS__": "\n".join(cards),
+        "__RELEASE_DATETIME__": html.escape(release_datetime, quote=True),
+        "__RELEASE_TIME__": html.escape(format_release_time(release_datetime)),
+        "__RELEASE_VERSION__": html.escape(release_version),
+    }
+    for key, value in replacements.items():
+        template = template.replace(key, value)
+    write_text(ROOT / "index.html", template)
 
 
 def continue_album(slug: str) -> None:

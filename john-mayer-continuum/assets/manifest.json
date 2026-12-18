@@ -13,19 +13,19 @@
     "height": 1200
   },
   "artist": {
-    "path": "assets/artist.jpg",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Mayer_in_Concert_at_Madison_Square_Garden_(July_2019).jpg",
-    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/John_Mayer_in_Concert_at_Madison_Square_Garden_%28July_2019%29.jpg",
+    "path": "assets/artist-promo.jpg",
+    "sourceUrl": "https://www.deezer.com/artist/598",
+    "downloadUrl": "https://cdn-images.dzcdn.net/images/artist/021b6f7bc353de6e84e45809a3943054/1000x1000-000000-80-0-0.jpg",
     "originalFlickrUrl": "https://www.flickr.com/photos/slgc/48377555347/",
-    "credit": "slgckgc（Flickr / Wikimedia Commons）",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "bytes": 232763,
-    "sha256": "789c5be353d48aa727006ba4f4cf885a5410fc98db91056fbd20495371e031d3",
-    "retrievedAt": "2026-12-16",
-    "alt": "John Mayer 在纽约麦迪逊广场花园演出的近景，他手持白色电吉他并靠近麦克风。",
-    "width": 1800,
-    "height": 1440
+    "credit": "Deezer 艺人主页图；仅作艺人识别与评论性展示",
+    "license": "版权归原权利人；仅作艺人识别与评论性展示",
+    "bytes": 76062,
+    "sha256": "1b781d802d0445b2796a685ca1bf14c451296d95287943d925bcf899a5a2b959",
+    "retrievedAt": "2026-12-18",
+    "alt": "John Mayer 穿深色开衫与灰色 T 恤、白色背景前的标准艺人肖像。",
+    "width": 1000,
+    "height": 1000,
+    "caption": "Deezer 艺人主页图 · 仅作艺人识别与评论性展示"
   },
   "discography": [],
   "notes": "本轮下载官方数字专辑封面与一张 CC BY 2.0 艺人现场照；前作封面未下载，discography 暂留空。"

@@ -9,13 +9,18 @@
     "height": 1200
   },
   "artist": {
-    "path": "assets/artist.jpg",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sufjan_Stevens,_April_2016.jpg",
-    "credit": "Flohmann，Wikimedia Commons，摄于2016年4月15日 Coachella Valley Music and Arts Festival",
-    "license": "CC0 1.0 公有领域贡献",
-    "alt": "Sufjan Stevens在2016年科切拉音乐节演出，身穿彩色纹样服装、背着一对白色羽翼，举起双手面对麦克风演唱，身前挎着班卓琴。",
-    "width": 1800,
-    "height": 1350
+    "path": "assets/artist-promo.jpg",
+    "sourceUrl": "https://www.deezer.com/artist/1999",
+    "credit": "Deezer 艺人主页图；仅作艺人识别与评论性展示",
+    "license": "版权归原权利人；仅作艺人识别与评论性展示",
+    "alt": "Sufjan Stevens 在雪景前戴黑色帽子的标准艺人肖像。",
+    "width": 1000,
+    "height": 1000,
+    "downloadUrl": "https://cdn-images.dzcdn.net/images/artist/fcb3f42cddc90dd79a061d44aaa90c56/1000x1000-000000-80-0-0.jpg",
+    "bytes": 135953,
+    "sha256": "9a4713699f1875bc1ea4f7669cf33d74daa172bff33ff6b99473fcac728455ab",
+    "retrievedAt": "2026-12-18",
+    "caption": "Deezer 艺人主页图 · 仅作艺人识别与评论性展示"
   },
   "discography": []
 }

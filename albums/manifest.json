@@ -1,11 +1,16 @@
 {
   "version": 1,
+  "siteRelease": {
+    "version": "v2026.12.18",
+    "uploadedAt": "2026-12-18T16:22:00+08:00"
+  },
   "albums": [
     {
       "slug": "arcade-fire-funeral",
       "artist": "Arcade Fire",
       "album": "Funeral",
       "year": 2004,
+      "mainStyle": "Rock",
       "index": 1,
       "status": "published",
       "kind": "legacy",
@@ -19,6 +24,7 @@
       "artist": "Olivia Rodrigo",
       "album": "you seem pretty sad for a girl so in love",
       "year": 2026,
+      "mainStyle": "Pop",
       "index": 2,
       "status": "published",
       "kind": "legacy",
@@ -32,6 +38,7 @@
       "artist": "Radiohead",
       "album": "OK Computer",
       "year": 1997,
+      "mainStyle": "Alternative",
       "index": 3,
       "status": "published",
       "kind": "generated",
@@ -45,6 +52,7 @@
       "artist": "Billie Eilish",
       "album": "HIT ME HARD AND SOFT",
       "year": 2024,
+      "mainStyle": "Alternative",
       "index": 4,
       "status": "published",
       "kind": "generated",
@@ -58,6 +66,7 @@
       "artist": "Olivia Dean",
       "album": "The Art of Loving",
       "year": 2025,
+      "mainStyle": "Pop",
       "index": 5,
       "status": "published",
       "kind": "generated",
@@ -71,19 +80,21 @@
       "artist": "John Mayer",
       "album": "Continuum",
       "year": 2006,
+      "mainStyle": "Soul",
       "index": 6,
       "status": "published",
       "kind": "generated",
       "path": "john-mayer-continuum/site/index.html",
       "cover": "john-mayer-continuum/assets/cover.jpg",
       "coverAlt": "John Mayer《Continuum》官方数字封面：冷灰底上是深灰色加宽字标 CONTINUUM，下方以青蓝色写着 MUSIC BY JOHN MAYER，底部有 Columbia Records 标志与编号。",
-      "accent": "#FFFFFF"
+      "accent": "#015D71"
     },
     {
       "slug": "sufjan-stevens-carrie-lowell",
       "artist": "Sufjan Stevens",
       "album": "Carrie & Lowell",
       "year": 2015,
+      "mainStyle": "Folk",
       "index": 7,
       "status": "published",
       "kind": "generated",
@@ -97,6 +108,7 @@
       "artist": "Pink Floyd",
       "album": "The Dark Side of the Moon",
       "year": 1973,
+      "mainStyle": "Rock",
       "index": 8,
       "status": "published",
       "kind": "generated",
@@ -104,6 +116,19 @@
       "cover": "pink-floyd-the-dark-side-of-the-moon/assets/cover.jpg",
       "coverAlt": "Pink Floyd《The Dark Side of the Moon》封面：深色背景上白光穿过三角棱镜，向右展开彩虹光谱",
       "accent": "#FFFFFF"
+    },
+    {
+      "slug": "daft-punk-random-access-memories",
+      "artist": "Daft Punk",
+      "album": "Random Access Memories",
+      "year": null,
+      "index": 9,
+      "status": "draft",
+      "kind": "generated",
+      "path": "daft-punk-random-access-memories/site/index.html",
+      "cover": "daft-punk-random-access-memories/assets/cover.jpg",
+      "coverAlt": "Daft Punk《Random Access Memories》专辑封面",
+      "accent": "#A45F53"
     }
   ]
 }

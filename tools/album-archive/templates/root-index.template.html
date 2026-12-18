@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="__DESCRIPTION__">
+  <meta name="theme-color" id="theme-color" content="#e7d7b7">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>唱片档案</title>
+  <style>
+__STYLES__
+  </style>
+  <script>
+    (() => {
+      const palettes = [
+        ["#e7d7b7", "#dfe9ec"],
+        ["#ebd9b8", "#c6d8c8"],
+        ["#e6d8bd", "#c7dbe4"],
+        ["#e4c8b6", "#c6d1dc"],
+        ["#ede0bd", "#c2d9ce"],
+        ["#dfd6bd", "#cfd6d0"]
+      ];
+      let index = Math.floor(Math.random() * palettes.length);
+      try {
+        const last = Number(sessionStorage.getItem("archiveBgPair"));
+        if (palettes.length > 1 && Number.isInteger(last) && index === last) {
+          index = (index + 1) % palettes.length;
+        }
+        sessionStorage.setItem("archiveBgPair", String(index));
+      } catch (_) {}
+      const [start, end] = palettes[index];
+      document.documentElement.style.setProperty("--bg-a", start);
+      document.documentElement.style.setProperty("--bg-b", end);
+      const themeColor = document.getElementById("theme-color");
+      if (themeColor) themeColor.setAttribute("content", start);
+    })();
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#album-grid">跳至专辑列表</a>
+  <main class="shell">
+    <header class="masthead">
+      <div class="masthead__title-row">
+        <h1>唱片档案</h1>
+        <p class="masthead__count"><strong>__COUNT__</strong><span>张专辑<br>__YEAR_RANGE__</span></p>
+      </div>
+      <div class="masthead__intro">
+        <p class="masthead__lede">封面是入口，曲目是路径，故事在歌与歌之间发生。这里收藏着我听见的整个世界。</p>
+        <a class="masthead__link" href="music-styles/index.html">音乐风格词典 <span aria-hidden="true">→</span></a>
+      </div>
+    </header>
+    <section id="album-grid" class="album-grid" aria-label="专辑列表" tabindex="-1">
+__CARDS__
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>唱片档案 · 共 __COUNT__ 张专辑</p>
+    <p class="site-footer__release">
+      <span>上传时间：<time datetime="__RELEASE_DATETIME__">__RELEASE_TIME__</time></span>
+      <span>上传版本：<strong class="site-footer__version">__RELEASE_VERSION__</strong></span>
+    </p>
+    <a href="#top">回到顶部 ↑</a>
+  </footer>
+</body>
+</html>

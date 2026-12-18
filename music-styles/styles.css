@@ -500,3 +500,38 @@ body.theme-classical { --accent: #455d6a; --accent-soft: #d9e2e6; }
 .dictionary-footer__inner { color: var(--ink-soft); }
 .dictionary-footer a { color: var(--ink); }
 .dictionary-footer a:hover { color: var(--accent); }
+
+/* 2026-12-18 readability polish for the shared dictionary pages. */
+.site-brand,
+.site-nav a,
+.eyebrow,
+.dictionary-count,
+.taxonomy-note strong,
+.category-card__top,
+.category-card__enter,
+.breadcrumbs,
+.category-meta,
+.category-rail a,
+.style-group__level,
+.style-group__meta,
+.style-entry__level,
+.style-examples span,
+.dictionary-footer__inner {
+  font-size: 0.72rem;
+}
+h1, h2, h3 { text-wrap: balance; }
+.taxonomy-note,
+.dictionary-hero p,
+.style-entry p,
+.style-examples { text-wrap: pretty; }
+.site-nav a { line-height: 1.25; }
+@media (max-width: 760px) {
+  .site-brand,
+  .site-nav a { font-size: 0.72rem; }
+}/* Mobile style-entry subtitle legibility */
+
+@media (max-width: 760px) {
+  .style-entry h3 span { font-size: 0.42em; }
+}
+/* Keep nested style subtitles readable at tablet widths as well. */
+.style-entry h3 span { font-size: max(0.34em, 0.72rem); }

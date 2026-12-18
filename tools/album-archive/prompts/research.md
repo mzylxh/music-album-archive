@@ -26,7 +26,7 @@
 3. 核实：发行日期、厂牌、录音地点、制作人、标准版曲序、版本差异、相关艺人/乐队背景、视觉设计、创作背景、音乐风格、评论分数与评语。
 4. 为每首歌整理“元素、表达、文学、衔接”四项资料；文学部分只摘录必要的一句以内英文歌词或公开评论，并记录来源。
 5. 所有事实保留来源链接；冲突写入“冲突与缺口”，不要自行猜测。资料不足时写清楚缺口，不要编造。
-6. 尽可能下载专辑封面和一张可公开使用的艺人照到 assets/，不要用低清缩略图冒充正式素材；在 assets/manifest.json 记录 path、sourceUrl、credit、license、width、height、alt。找不到可用图片时写明缺口。
+6. 尽可能下载专辑封面和一张标准艺人宣传肖像到 assets/：优先使用唱片公司、厂牌或音乐平台艺人主页的标准肖像/宣传照，保存为 assets/artist-promo.jpg；不要使用演唱会、音乐节、粉丝拍摄等 live 现场照，也不要用低清缩略图冒充正式素材。在 assets/manifest.json 记录 path、sourceUrl、credit、license、width、height、alt。找不到可用图片时写明缺口。
 7. 从封面提取五个核心色，写入 design/theme.json，并选择 paper、editorial、nocturnal 之一作为预设；保留可直接编辑的 palette 与 fonts 字段。
 8. 更新 references/sources.md，按官方与制作、采访与视觉、评论与评分分组，每条包含标题、网址、访问日期。
 9. 完成后用简短中文总结已核实内容、下载素材和仍待补的资料。
