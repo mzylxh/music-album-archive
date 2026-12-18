@@ -121,14 +121,15 @@
       "slug": "daft-punk-random-access-memories",
       "artist": "Daft Punk",
       "album": "Random Access Memories",
-      "year": null,
+      "year": 2013,
       "index": 9,
-      "status": "draft",
+      "status": "published",
       "kind": "generated",
       "path": "daft-punk-random-access-memories/site/index.html",
       "cover": "daft-punk-random-access-memories/assets/cover.jpg",
-      "coverAlt": "Daft Punk《Random Access Memories》专辑封面",
-      "accent": "#A45F53"
+      "coverAlt": "黑色背景上，银白与黑金两半机器人头盔沿垂直中缝合成正面头像，左上角为白色手写体专辑标题",
+      "accent": "#E5BF66",
+      "mainStyle": "Electronic"
     }
   ]
 }
