@@ -98,11 +98,11 @@ Paul Williams 在格莱美口述中回忆，Daft Punk 因反复观看《Phantom 
 ## 04 音乐风格、表现内容、情感与价值观
 
 - 章节标题：音乐风格、表现内容、情感与价值观
-- 风格词条：electro-pop｜art pop｜synth-pop｜soul
+- 风格词条：disco｜soft rock｜prog-pop｜house｜electro-pop｜funk｜jazz fusion｜electro-jazz-funk｜art pop｜synth-pop｜soul
 
 ### 音乐风格
 
-评论为 RAM 贴上的风格坐标包括 disco、soft rock、prog-pop、house、electro-pop、electro-jazz-funk、jazz fusion 与百老汇式流行；其中 electro-pop、art pop、synth-pop、soul 对应本站共享词典的正式词条，其余名称保留在专辑分析语境里。评论也用“reverse-engineered dance music”形容它把现场乐器与舞蹈节奏结合起来的方式。
+评论为 RAM 贴上的风格坐标包括 disco、soft rock、prog-pop、house、electro-pop、funk、jazz fusion 与 electro-jazz-funk；这些正式词条均已收录在共享词典，art pop、synth-pop 与 soul 则补足专辑的其他声音坐标。评论也用“reverse-engineered dance music”形容它把现场乐器与舞蹈节奏结合起来的方式，并把部分段落形容为百老汇式的华丽铺陈。
 
 从制作方法看，RAM 用高保真录音、真人乐手和不依赖采样的编配重建1970—80年代唱片工业的声音。它同时容纳电台单曲式的 disco、soft rock 与 house，以及更长、更迷幻的 proggy 支线。Nile Rodgers 的切分吉他与 JR Robinson、Omar Hakim 的鼓组推动舞曲骨架，弦乐、合唱、铜管与合成器扩展场面，踏板钢吉他为《Beyond》《Motherboard》《Fragments of Time》添上暖色与开阔感。
 

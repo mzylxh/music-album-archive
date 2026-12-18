@@ -196,8 +196,10 @@ img { display: block; max-width: 100%; height: auto; }
 .category-card:nth-child(1) { --card-bg: #263d28; --card-ink: #f4ead6; }
 .category-card:nth-child(2) { --card-bg: #d79589; --card-ink: #27201e; }
 .category-card:nth-child(3) { --card-bg: #6a3f4a; --card-ink: #f8f4ed; }
-.category-card:nth-child(4) { --card-bg: #7b573d; --card-ink: #f8f4ed; }
-.category-card:nth-child(5) { --card-bg: #4c6371; --card-ink: #f8f4ed; }
+.category-card:nth-child(4) { --card-bg: #2f4b57; --card-ink: #f8f4ed; }
+.category-card:nth-child(5) { --card-bg: #6f4a2d; --card-ink: #f8f4ed; }
+.category-card:nth-child(6) { --card-bg: #7b573d; --card-ink: #f8f4ed; }
+.category-card:nth-child(7) { --card-bg: #4c6371; --card-ink: #f8f4ed; }
 .category-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .category-card__top {
   position: relative;
@@ -237,7 +239,9 @@ img { display: block; max-width: 100%; height: auto; }
 body.theme-rock { --accent: #42553c; --accent-soft: #d8dfd2; }
 body.theme-pop { --accent: #88444a; --accent-soft: #edd7d4; }
 body.theme-rnb { --accent: #6a3f4a; --accent-soft: #ead9dc; }
-body.theme-folk { --accent: #6f4a2d; --accent-soft: #e7d8c1; }
+body.theme-electronic { --accent: #2f4b57; --accent-soft: #d9e3e8; }
+body.theme-jazz { --accent: #6f4a2d; --accent-soft: #ead8c7; }
+body.theme-folk { --accent: #7b573d; --accent-soft: #e7d8c1; }
 body.theme-classical { --accent: #455d6a; --accent-soft: #d9e2e6; }
 
 .breadcrumbs {
@@ -525,8 +529,10 @@ body.theme-classical { --accent: #455d6a; --accent-soft: #d9e2e6; }
 
 /* Detail contrast roles for shared dictionary pages. */
 .category-card:nth-child(3) { --card-bg: #6a3f4a; --card-ink: #f8f4ed; }
-.category-card:nth-child(4) { --card-bg: #7b573d; --card-ink: #f8f4ed; }
-.category-card:nth-child(5) { --card-bg: #4c6371; --card-ink: #f8f4ed; }
+.category-card:nth-child(4) { --card-bg: #2f4b57; --card-ink: #f8f4ed; }
+.category-card:nth-child(5) { --card-bg: #6f4a2d; --card-ink: #f8f4ed; }
+.category-card:nth-child(6) { --card-bg: #7b573d; --card-ink: #f8f4ed; }
+.category-card:nth-child(7) { --card-bg: #4c6371; --card-ink: #f8f4ed; }
 .site-header { background: var(--paper-light); border-bottom-color: var(--line); }
 .site-nav a { color: var(--ink-soft); }
 .site-nav a:hover,

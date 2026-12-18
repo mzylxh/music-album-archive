@@ -1084,8 +1084,8 @@ def render_style(model: dict[str, Any]) -> str:
         return ""
     terms = ""
     if data["terms"]:
-        chips = "".join(f"<span>{html.escape(term)}</span>" for term in data["terms"])
-        terms = f'<p class="style-terms"><strong>风格词条</strong>{chips}</p>'
+        chips = "".join(f'<a href="{html.escape(style_link(term))}">{html.escape(term)}</a>' for term in data["terms"])
+        terms = f'<nav class="style-terms" aria-label="音乐风格词条"><strong>风格词条</strong>{chips}</nav>'
     specs = (
         ("music-style", "音乐风格", data["sound"]),
         ("subject", "表现内容", data["content"]),
@@ -1261,6 +1261,8 @@ def style_link(term: str) -> str:
                     "Rock": "rock",
                     "Pop": "pop",
                     "R&B / Soul": "rnb-soul",
+                    "Electronic": "electronic",
+                    "Jazz": "jazz",
                     "Folk": "folk",
                     "Classical": "classical",
                 }.get(category)

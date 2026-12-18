@@ -1,6 +1,6 @@
 # 唱片档案音乐风格词典
 
-> 版本：1.5
+> 版本：1.6
 > 日期：2026-12-18
 
 ## Rock
@@ -133,6 +133,15 @@
 已收集作品：*Wake Up*（Arcade Fire）；*what's wrong with me*（Olivia Rodrigo）；*cigarette smoke*（Olivia Rodrigo）；*A Couple Minutes*（Olivia Dean）。
 未收集作品：*God Only Knows*（The Beach Boys）；*Eleanor Rigby*（The Beatles）。
 
+### Progressive Pop / 前卫流行
+
+#### prog-pop / 前卫流行
+
+用多段式结构、非典型和声、主题动机与录音室编排扩展流行歌曲，保留可唱旋律与清晰副歌，作品常带有概念化或艺术化倾向。
+
+已收集作品：*Giorgio by Moroder*（Daft Punk）；*Touch*（Daft Punk）。
+未收集作品：*Bohemian Rhapsody*（Queen）；*A Day in the Life*（The Beatles）；*Good Vibrations*（The Beach Boys）。
+
 ### Chanson & Song Tradition / 香颂与歌曲传统
 
 #### Québec chanson / 魁北克香颂
@@ -168,6 +177,51 @@
 
 已收集作品：*I Don't Trust Myself (With Loving You)*（John Mayer）；*Vultures*（John Mayer）；*The Heart of Life*（John Mayer）。
 未收集作品：*No Scrubs*（TLC）；*Adorn*（Miguel）。
+
+### Disco & Funk / 迪斯科与放克
+
+#### disco / 迪斯科
+
+以四拍底鼓、律动鲜明的贝斯、弦乐与切分吉他推进，围绕舞池、释放与集体欢愉展开，保留可唱副歌与清晰的身体节拍。
+
+已收集作品：*Get Lucky*（Daft Punk）；*Lose Yourself to Dance*（Daft Punk）；*Give Life Back to Music*（Daft Punk）。
+未收集作品：*Stayin’ Alive*（Bee Gees）；*Le Freak*（Chic）；*I Will Survive*（Gloria Gaynor）。
+
+#### funk / 放克
+
+以切分贝斯、单音吉他拨弦、紧凑鼓组和呼应式铜管为核心，强调律动与集体互动，常把节奏本身放在歌词之前。
+
+已收集作品：*Get Lucky*（Daft Punk）；*Lose Yourself to Dance*（Daft Punk）；*Give Life Back to Music*（Daft Punk）。
+未收集作品：*Superstition*（Stevie Wonder）；*Give Up the Funk (Tear the Roof off the Sucker)*（Parliament）；*Uptown Funk*（Mark Ronson feat. Bruno Mars）。
+
+## Electronic
+
+### House & Club / 浩室与俱乐部
+
+#### house / 浩室
+
+以持续的四拍底鼓、合成器低音、切分打击乐与循环人声采样为核心，用重复和细微变化推动舞池律动。
+
+已收集作品：*Doin’ It Right*（Daft Punk）；*Contact*（Daft Punk）。
+未收集作品：*Move Your Body*（Marshall Jefferson）；*Can You Feel It*（Mr. Fingers）；*Around the World*（Daft Punk）。
+
+## Jazz
+
+### Fusion & Electronic Jazz / 融合与电子爵士
+
+#### jazz fusion / 融合爵士
+
+把爵士即兴与和声语汇同摇滚或放克的电声节奏组结合，常见长篇独奏、复杂和弦进行与高密度器乐互动。
+
+已收集作品：*Giorgio by Moroder*（Daft Punk）；*Touch*（Daft Punk）。
+未收集作品：*Birdland*（Weather Report）；*Chameleon*（Herbie Hancock）。
+
+#### electro-jazz-funk / 电子爵士放克
+
+电子合成器、爵士和声与放克贝斯、切分吉他交汇的混合风格，篇幅较长，常以合成器主旋律、管弦重击和舞曲节拍逐步推进。
+
+已收集作品：*Giorgio by Moroder*（Daft Punk）。
+未收集作品：*Them Changes*（Thundercat）；*Chameleon*（Herbie Hancock）。
 
 ## Folk
 

@@ -212,7 +212,8 @@ class PipelineTests(unittest.TestCase):
         for heading in ("音乐风格", "表现内容", "情感", "价值观"):
             self.assertIn(f">{heading}</h3>", rendered)
         self.assertNotIn("theme-card", rendered)
-        self.assertNotIn("<a ", rendered)
+        self.assertIn('href="../../music-styles/rock.html#art-rock"', rendered)
+        self.assertIn('href="../../music-styles/rock.html#post-punk"', rendered)
 
     def test_reviews_only_keep_score_quote_and_translation(self):
         model = pipeline.parse_copy(self.album / "content" / "website-copy.md")
@@ -370,10 +371,10 @@ class PipelineTests(unittest.TestCase):
 
     def test_style_links_follow_standard_taxonomy(self):
         categories = pipeline.style_categories()
-        self.assertEqual(list(categories), ["Rock", "Pop", "R&B / Soul", "Folk", "Classical"])
-        self.assertEqual([len(items) for items in categories.values()], [8, 9, 3, 1, 1])
+        self.assertEqual(list(categories), ["Rock", "Pop", "R&B / Soul", "Electronic", "Jazz", "Folk", "Classical"])
+        self.assertEqual([len(items) for items in categories.values()], [8, 10, 5, 1, 2, 1, 1])
         groups = pipeline.style_groups()
-        self.assertEqual([len(items) for items in groups.values()], [4, 4, 2, 1, 1])
+        self.assertEqual([len(items) for items in groups.values()], [4, 5, 3, 1, 1, 1, 1])
         self.assertEqual(
             [[style["en"] for style in group["styles"]] for group in groups["Rock"]],
             [["art rock"], ["alternative rock", "indie rock", "post-punk", "lo-fi"], ["blues rock"], ["pop rock", "soft rock"]],
@@ -388,6 +389,12 @@ class PipelineTests(unittest.TestCase):
             "indie folk": "folk.html#indie-folk",
             "lo-fi": "rock.html#lo-fi",
             "Rock → Art & Experimental Rock → art rock": "rock.html#art-rock",
+            "prog-pop": "pop.html#prog-pop",
+            "disco": "rnb-soul.html#disco",
+            "funk": "rnb-soul.html#funk",
+            "house": "electronic.html#house",
+            "jazz fusion": "jazz.html#jazz-fusion",
+            "electro-jazz-funk": "jazz.html#electro-jazz-funk",
         }
         for term, target in expected.items():
             self.assertTrue(pipeline.style_link(term).endswith(target))
@@ -554,13 +561,13 @@ class PipelineTests(unittest.TestCase):
     def test_dictionary_styles_have_collected_and_uncollected_works(self):
         groups = pipeline.style_groups()
         styles = [style for entries in groups.values() for group in entries for style in group["styles"]]
-        self.assertEqual(len(styles), 22)
+        self.assertEqual(len(styles), 28)
         for style in styles:
             self.assertNotIn("已收集作品：", style["body"])
             self.assertNotIn("未收集作品：", style["body"])
         raw = (pipeline.ROOT / "music-styles" / "content.md").read_text(encoding="utf-8")
-        self.assertEqual(raw.count("已收集作品："), 22)
-        self.assertEqual(raw.count("未收集作品："), 22)
+        self.assertEqual(raw.count("已收集作品："), 28)
+        self.assertEqual(raw.count("未收集作品："), 28)
 
     def test_missing_track_field_is_critical(self):
         model = pipeline.parse_copy(self.album / "content" / "website-copy.md")
