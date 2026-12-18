@@ -551,6 +551,17 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("不要为了加粗把词语生硬提前到句首", editorial_prompt)
         self.assertIn("而不是", editorial_prompt)
 
+    def test_dictionary_styles_have_collected_and_uncollected_works(self):
+        groups = pipeline.style_groups()
+        styles = [style for entries in groups.values() for group in entries for style in group["styles"]]
+        self.assertEqual(len(styles), 22)
+        for style in styles:
+            self.assertNotIn("已收集作品：", style["body"])
+            self.assertNotIn("未收集作品：", style["body"])
+        raw = (pipeline.ROOT / "music-styles" / "content.md").read_text(encoding="utf-8")
+        self.assertEqual(raw.count("已收集作品："), 22)
+        self.assertEqual(raw.count("未收集作品："), 22)
+
     def test_missing_track_field_is_critical(self):
         model = pipeline.parse_copy(self.album / "content" / "website-copy.md")
         model["tracks"][0]["literature"] = ""

@@ -1224,7 +1224,7 @@ def style_groups() -> dict[str, list[dict[str, Any]]]:
             group["styles"].append(entry)
         elif entry is not None and current:
             text = line.strip()
-            if text and not text.startswith("代表作品："):
+            if text and not text.startswith(("代表作品：", "已收集作品：", "未收集作品：")):
                 entry["body"] = (entry["body"] + " " + text).strip()
     return categories
 

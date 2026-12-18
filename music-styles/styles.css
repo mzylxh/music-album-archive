@@ -276,7 +276,7 @@ body.theme-classical { --accent: #455d6a; --accent-soft: #d9e2e6; }
   margin: 12px 0 0;
   color: var(--ink-soft);
   font-family: var(--serif-cn);
-  font-size: 1rem;
+  font-size: 1.25rem;
 }
 .category-meta {
   color: var(--ink-soft);
@@ -343,7 +343,7 @@ body.theme-classical { --accent: #455d6a; --accent-soft: #d9e2e6; }
   margin-left: 0.5em;
   color: var(--ink-soft);
   font-family: var(--serif-cn);
-  font-size: 0.3em;
+  font-size: max(0.42em, 1rem);
   font-weight: 500;
   letter-spacing: 0;
   vertical-align: middle;
@@ -397,7 +397,7 @@ body.theme-classical { --accent: #455d6a; --accent-soft: #d9e2e6; }
   margin-left: 0.45em;
   color: var(--ink-soft);
   font-family: var(--serif-cn);
-  font-size: 0.34em;
+  font-size: max(0.5em, 1.04rem);
   font-weight: 500;
   letter-spacing: 0;
   vertical-align: middle;
@@ -410,26 +410,64 @@ body.theme-classical { --accent: #455d6a; --accent-soft: #d9e2e6; }
   font-size: 1.04rem;
   line-height: 1.95;
 }
-.style-examples {
+.style-works {
   display: grid;
-  grid-template-columns: 86px minmax(0, 1fr);
-  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2.4vw, 24px);
   margin-top: 22px;
-  padding-top: 16px;
+  padding-top: 18px;
   border-top: 1px solid var(--line);
-  font-size: 0.82rem;
-  line-height: 1.75;
 }
-.style-examples span {
+.style-work-column {
+  min-width: 0;
+  padding: 16px 18px;
+  background: color-mix(in srgb, var(--paper-light) 68%, transparent);
+  border: 1px solid var(--line);
+}
+.style-work-column h4 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin: 0 0 10px;
   color: var(--accent);
   font-family: var(--mono);
-  font-size: 0.58rem;
+  font-size: 0.72rem;
+  font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-.style-examples em {
+.style-work-column h4 span {
+  color: var(--ink-soft);
+  font-size: 0.86em;
+  letter-spacing: 0.03em;
+}
+.style-work-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.style-work-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 8px;
+  line-height: 1.6;
+}
+.style-work-list em {
+  color: var(--ink);
   font-family: var(--display);
-  font-size: 1.08em;
+  font-size: 1.08rem;
+}
+.style-work-artist {
+  color: var(--ink-soft);
+  font-family: var(--body);
+  font-size: 0.92rem;
+}
+.style-work-artist::before {
+  content: "— ";
 }
 .dictionary-footer {
   border-top: 1px solid var(--line);
@@ -465,12 +503,12 @@ body.theme-classical { --accent: #455d6a; --accent-soft: #d9e2e6; }
   .category-hero { grid-template-columns: 1fr; }
   .category-meta { text-align: left; }
   .style-group__head { grid-template-columns: 1fr; }
-  .style-group__head h2 span { display: block; margin: 8px 0 0; font-size: 0.36em; }
+  .style-group__head h2 span { display: block; margin: 8px 0 0; font-size: max(0.46em, 1.04rem); }
   .style-group__meta { margin-top: 4px; }
   .style-entry { grid-template-columns: 1fr; gap: 12px; }
   .style-entry__number { font-size: 2.6rem; }
-  .style-entry h3 span { display: block; margin: 8px 0 0; font-size: 0.38em; }
-  .style-examples { grid-template-columns: 1fr; gap: 5px; }
+  .style-entry h3 span { display: block; margin: 8px 0 0; font-size: max(0.48em, 1.04rem); }
+  .style-works { grid-template-columns: 1fr; }
   .dictionary-footer__inner { flex-direction: column; }
 }
 
@@ -515,7 +553,7 @@ body.theme-classical { --accent: #455d6a; --accent-soft: #d9e2e6; }
 .style-group__level,
 .style-group__meta,
 .style-entry__level,
-.style-examples span,
+.style-work-column h4,
 .dictionary-footer__inner {
   font-size: 0.72rem;
 }
@@ -523,7 +561,7 @@ h1, h2, h3 { text-wrap: balance; }
 .taxonomy-note,
 .dictionary-hero p,
 .style-entry p,
-.style-examples { text-wrap: pretty; }
+.style-works { text-wrap: pretty; }
 .site-nav a { line-height: 1.25; }
 @media (max-width: 760px) {
   .site-brand,
@@ -531,7 +569,7 @@ h1, h2, h3 { text-wrap: balance; }
 }/* Mobile style-entry subtitle legibility */
 
 @media (max-width: 760px) {
-  .style-entry h3 span { font-size: 0.42em; }
+  .style-entry h3 span { font-size: max(0.48em, 1.04rem); }
 }
 /* Keep nested style subtitles readable at tablet widths as well. */
-.style-entry h3 span { font-size: max(0.34em, 0.72rem); }
+.style-entry h3 span { font-size: max(0.5em, 1.04rem); }
