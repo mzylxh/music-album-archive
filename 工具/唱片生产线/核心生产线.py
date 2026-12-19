@@ -536,10 +536,12 @@ def find_entry(manifest: dict[str, Any], slug: str) -> dict[str, Any] | None:
 
 
 def slugify(artist: str, album: str, year: str | None, override: str | None) -> str:
-    if override:
-        return re.sub(r"[^a-z0-9-]+", "-", override.lower()).strip("-")
-    raw = f"{artist}-{album}" + (f"-{year}" if year else "")
-    normalized = re.sub(r"[^a-z0-9]+", "-", raw.lower()).strip("-")
+    def normalize(value: str) -> str:
+        value = unicodedata.normalize("NFKC", value).lower()
+        return re.sub(r"[\W_]+", "-", value, flags=re.UNICODE).strip("-")
+
+    raw = override if override else f"{artist}-{album}" + (f"-{year}" if year else "")
+    normalized = normalize(raw)
     return normalized if len(normalized) >= 3 else "album-" + hashlib.sha1(raw.encode()).hexdigest()[:8]
 
 

@@ -171,9 +171,11 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(pipeline.format_release_time("2026-12-18T16:20:00+08:00"), "2026-12-18 16:20（北京时间）")
         self.assertEqual(pipeline.format_release_time(""), "未记录")
 
-    def test_slugify_ascii_and_fallback(self):
+    def test_slugify_ascii_and_unicode(self):
         self.assertEqual(pipeline.slugify("Test Artist", "Test Album", "2026", None), "test-artist-test-album-2026")
-        self.assertTrue(pipeline.slugify("测试歌手", "测试专辑", None, None).startswith("album-"))
+        self.assertEqual(pipeline.slugify("测试歌手", "测试专辑", None, None), "测试歌手-测试专辑")
+        self.assertEqual(pipeline.slugify("ヨルシカ", "二人称", None, None), "ヨルシカ-二人称")
+        self.assertTrue(pipeline.slugify("🎵", "🎶", None, None).startswith("album-"))
 
     def test_parse_track_labels(self):
         model = pipeline.parse_copy(self.album / "文字稿" / "文字稿.md")
