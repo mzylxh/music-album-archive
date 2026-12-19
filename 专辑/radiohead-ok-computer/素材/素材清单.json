@@ -1,0 +1,25 @@
+{
+  "cover": {
+    "path": "素材/封面.jpg",
+    "sourceUrl": null,
+    "credit": "Artwork by Stanley Donwood and Thom Yorke; copyright held by original rights holders (Parlophone/EMI and related licensees).",
+    "license": "Copyrighted album artwork; no standalone reuse license verified. Archive display only.",
+    "alt": "Radiohead《OK Computer》标准版专辑封面，含道路交叉口拼贴、蓝色图形、黑色 X 与 Lost Child 字样。",
+    "width": 1200,
+    "height": 1200
+  },
+  "artist": {
+    "path": "素材/艺人宣传照.jpg",
+    "sourceUrl": "https://www.imdb.com/",
+    "credit": "IMDb 艺人肖像；仅作艺人识别与评论性展示",
+    "license": "版权归原权利人；仅作艺人识别与评论性展示",
+    "alt": "Radiohead 五名成员的标准乐队肖像，深蓝背景前正面合影。",
+    "width": 1000,
+    "height": 655,
+    "downloadUrl": "https://m.media-amazon.com/images/M/MV5BZmU1OGNmZjMtY2ZlZi00YTI3LTk2ODctYjg1YjYyMDNmZTc0XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+    "bytes": 51987,
+    "sha256": "a0e2350374d15b580d9a6c7d722fa9470ac9cc683bd57b1c950407ee7c905d8e",
+    "retrievedAt": "2026-12-18",
+    "caption": "IMDb 艺人肖像 · 仅作艺人识别与评论性展示"
+  }
+}

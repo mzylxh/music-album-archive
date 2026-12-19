@@ -1,0 +1,28 @@
+{
+  "cover": {
+    "path": "素材/封面.jpg",
+    "sourceUrl": "https://music.apple.com/us/album/hit-me-hard-and-soft/1739659134",
+    "downloadUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/92/9f/69/929f69f1-9977-3a44-d674-11f70c852d1b/24UMGIM36186.rgb.jpg/3000x3000bb.jpg",
+    "credit": "Cover photography: William Drumm; artwork © 2024 Darkroom/Interscope Records",
+    "license": "Copyrighted promotional artwork; editorial identification and commentary use only, not an open license",
+    "alt": "Billie Eilish 在水下向下沉落，上方是一扇白色门板",
+    "width": 1200,
+    "height": 1200
+  },
+  "artist": {
+    "path": "素材/艺人宣传照.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Billie_Eilish_2019_by_Glenn_Francis_(cropped).jpg",
+    "downloadUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Billie_Eilish_2019_by_Glenn_Francis_%28cropped%29.jpg?width=1000",
+    "credit": "Glenn Francis / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Billie Eilish 在 2019 iHeartRadio Music Awards 的标准肖像，黑色长发与黑色服装。",
+    "bytes": 312896,
+    "sha256": "87260bf9ccaa5292794e7c1f5c4a2070e37d5382c80231498d1fd6b26d230007",
+    "retrievedAt": "2026-12-18",
+    "caption": "Glenn Francis / Wikimedia Commons · CC BY-SA 4.0",
+    "width": 1200,
+    "height": 1800
+  },
+  "discography": []
+}

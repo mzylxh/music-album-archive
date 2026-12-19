@@ -1,0 +1,22 @@
+{
+  "active": "editorial",
+  "palette": {
+    "paper": "#FCFCFC",
+    "ink": "#0C0C0E",
+    "inkSoft": "#44545C",
+    "accent": "#035D94",
+    "accentSoft": "#9CBCCC",
+    "highlight": "#C4E4F4",
+    "mist": "#C4E4F4",
+    "wash": "#EEF7FA"
+  },
+  "fonts": {
+    "display": "Archivo Black",
+    "editorial": "IBM Plex Mono",
+    "serifCn": "Noto Serif SC",
+    "body": "Noto Sans SC",
+    "mono": "IBM Plex Mono"
+  },
+  "cover": "素材/封面.jpg",
+  "artist": "素材/艺人照.jpg"
+}
