@@ -1,0 +1,21 @@
+{
+  "cover": {
+    "path": "素材/封面.jpg",
+    "sourceUrl": "https://s3-aop.plusmember.jp/prod/public/yorushika/contents/discography/b0f4bb69f886926b8ad8f16ead07f38c.jpeg",
+    "credit": "© YORUSHIKA / UNIVERSAL MUSIC LLC；来源为ヨルシカ官方唱片目录对应封面",
+    "license": "官方发行封面；版权归原权利人，仅用于非商业专辑识别、评论与研究归档，未另行取得再分发许可",
+    "alt": "浅灰白背景上一只居中的牛皮纸绕线信封，两枚深蓝圆扣与交叉黑绳，右侧带柔和投影",
+    "width": 1200,
+    "height": 1200
+  },
+  "artist": {
+    "path": "素材/艺人宣传照.jpg",
+    "sourceUrl": "https://resources.tidal.com/images/1844a12e/48c0/49d4/a1e5/03e16efb1548/1280x1280.jpg",
+    "credit": "TIDAL ヨルシカ艺人主页标准资料图；图像版权归原权利人，平台页面未列具体插画师",
+    "license": "公开艺人资料图；版权归原权利人，仅用于非商业专辑识别、评论与研究归档，未另行取得再分发许可",
+    "width": 1280,
+    "height": 1280,
+    "alt": "水彩质感插画：红裙人物执一朵白色大花立于浅水，周围有气泡、枝叶与远处人影"
+  },
+  "discography": []
+}

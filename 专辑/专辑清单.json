@@ -1,8 +1,8 @@
 {
   "version": 1,
   "siteRelease": {
-    "version": "v2026.12.19",
-    "uploadedAt": "2026-12-19T13:16:14+08:00"
+    "version": "v2026.12.19.2",
+    "uploadedAt": "2026-12-19T13:35:21+08:00"
   },
   "albums": [
     {
@@ -130,6 +130,20 @@
       "coverAlt": "黑色背景上，银白与黑金两半机器人头盔沿垂直中缝合成正面头像，左上角为白色手写体专辑标题",
       "accent": "#E5BF66",
       "mainStyle": "Electronic"
+    },
+    {
+      "slug": "ヨルシカ-二人称",
+      "artist": "ヨルシカ",
+      "album": "二人称",
+      "year": 2026,
+      "index": 10,
+      "status": "published",
+      "kind": "generated",
+      "path": "专辑/ヨルシカ-二人称/网页/index.html",
+      "cover": "专辑/ヨルシカ-二人称/素材/封面.jpg",
+      "coverAlt": "浅灰白背景上一只居中的牛皮纸绕线信封，两枚深蓝圆扣与交叉黑绳，右侧带柔和投影",
+      "accent": "#715C4E",
+      "mainStyle": "Pop"
     }
   ]
 }
