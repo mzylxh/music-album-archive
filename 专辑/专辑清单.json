@@ -144,6 +144,20 @@
       "coverAlt": "浅灰白背景上一只居中的牛皮纸绕线信封，两枚深蓝圆扣与交叉黑绳，右侧带柔和投影",
       "accent": "#715C4E",
       "mainStyle": "Pop"
+    },
+    {
+      "slug": "prince-purple-rain",
+      "artist": "Prince",
+      "album": "Purple Rain",
+      "year": 1984,
+      "index": 11,
+      "status": "published",
+      "kind": "generated",
+      "path": "专辑/prince-purple-rain/网页/index.html",
+      "cover": "专辑/prince-purple-rain/素材/封面.jpg",
+      "coverAlt": "Prince《Purple Rain》专辑封面：紫色黄边手写标题下，Prince 穿紫色外套跨坐深色摩托车，身后有暖橙门光、蓝紫烟雾与两侧白底花卉。",
+      "accent": "#9E95C4",
+      "mainStyle": "Rock"
     }
   ]
 }

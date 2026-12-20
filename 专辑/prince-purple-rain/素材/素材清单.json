@@ -1,0 +1,23 @@
+{
+  "cover": {
+    "path": "素材/封面.jpg",
+    "sourceUrl": "https://music.apple.com/us/album/purple-rain/1746833068",
+    "assetUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/00/17/f2/0017f24f-e580-b77a-71a8-1bc7b75881bf/603497822065.jpg/3000x3000bb.jpg",
+    "credit": "Apple Music 标准专辑封面；录音版权标识为 ℗ 1984 NPG Records, Inc. under exclusive license to Warner Records Inc.",
+    "license": "受版权保护；权利归原摄影、设计及唱片权利方所有，Apple Music 未声明开放许可。本轮仅作档案研究与评论配图保存，公开再利用前须确认授权。",
+    "alt": "Prince《Purple Rain》标准封面：深紫黑底上，紫色黄边手写标题位于上方，Prince穿紫色外套跨坐深色摩托车，身后有暖橙门光、蓝紫烟雾与两侧白底干花。",
+    "width": 1200,
+    "height": 1200
+  },
+  "artist": {
+    "path": "素材/艺人宣传照.jpg",
+    "sourceUrl": "https://www.prince.com/article/prince-originals",
+    "assetUrl": "https://backend.princeestate.com/storage/content_block/41/regular_image-4cbf41ee226e06d8b93845ee50987ccc.jpg",
+    "credit": "The Prince Estate | Allen Beaulieu",
+    "license": "版权归 The Prince Estate 与摄影师所有；图片由 Prince 官网在 Originals 专题公开展示，未声明开放许可。本轮仅作档案研究与编辑识别保存，公开再利用前须确认授权。",
+    "width": 1500,
+    "height": 1500,
+    "alt": "Prince官方宣传肖像：他身穿灰色铆钉外套、白衬衫与红色花纹围巾，侧身凝视镜头；白色背景上方有红色喷漆字样Prince。"
+  },
+  "discography": []
+}
