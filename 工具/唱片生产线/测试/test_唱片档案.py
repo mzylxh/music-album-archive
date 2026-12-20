@@ -455,6 +455,12 @@ class PipelineTests(unittest.TestCase):
         interactive = (pipeline.ROOT / "工具" / "交互菜单.ps1").read_text(encoding="utf-8-sig")
         self.assertIn("@('publish', '-Slug', $slug, '--yes')", interactive)
 
+    def test_launcher_batch_is_ascii_only_and_finds_interactive_menu(self):
+        raw = (pipeline.ROOT / "启动专辑生产线.bat").read_bytes()
+        self.assertTrue(all(byte < 128 for byte in raw))
+        self.assertIn(b"function Show-Status", raw)
+        self.assertNotIn(b"chcp 65001", raw)
+
     def test_find_git_uses_override_path_and_builds_commands(self):
         fake_git = self.album / "fake-git.exe"
         fake_git.write_text("", encoding="utf-8")

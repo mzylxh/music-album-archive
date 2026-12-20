@@ -1,5 +1,6 @@
 ﻿Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+$Host.UI.RawUI.WindowTitle = '唱片档案 · 自动生产线'
 $Root = Split-Path -Parent $PSScriptRoot
 $Wrapper = Join-Path $PSScriptRoot '唱片生产线.ps1'
 
