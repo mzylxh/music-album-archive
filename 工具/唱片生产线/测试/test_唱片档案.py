@@ -177,6 +177,13 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(pipeline.slugify("ヨルシカ", "二人称", None, None), "ヨルシカ-二人称")
         self.assertTrue(pipeline.slugify("🎵", "🎶", None, None).startswith("album-"))
 
+    def test_parse_scores_accepts_common_separators_and_validates(self):
+        self.assertEqual(pipeline.parse_scores("3.3.3.2.3.3.2.2"), [3, 3, 3, 2, 3, 3, 2, 2])
+        self.assertEqual(pipeline.parse_scores("4，5、4；5 4。4／3;5"), [4, 5, 4, 5, 4, 4, 3, 5])
+        for bad in ("3,3,3", "6,5,4,3,2,1,4,5", "4,x,4,5,4,4,3,5"):
+            with self.assertRaises(pipeline.PipelineError):
+                pipeline.parse_scores(bad)
+
     def test_parse_track_labels(self):
         model = pipeline.parse_copy(self.album / "文字稿" / "文字稿.md")
         self.assertEqual([track["title"] for track in model["tracks"]], ["First Track", "Second Track"])

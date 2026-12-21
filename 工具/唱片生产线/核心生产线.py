@@ -1580,6 +1580,28 @@ def preview(args: argparse.Namespace) -> None:
     print(f"请从项目根目录启动静态服务器后访问 /专辑/{args.slug}/网页/")
 
 
+def parse_scores(value: str) -> list[int]:
+    normalized = unicodedata.normalize("NFKC", value or "").strip()
+    parts = [part for part in re.split(r"[\s,，、;；.。／/]+", normalized) if part]
+    if len(parts) != len(DIMENSIONS):
+        raise PipelineError(
+            f"评分需要 {len(DIMENSIONS)} 项，当前识别到 {len(parts)} 项。"
+            "请用逗号、空格或点号分隔，例如 4,5,4,5,4,4,3,5。"
+        )
+    scores: list[int] = []
+    for part in parts:
+        if not part.isdigit():
+            raise PipelineError(
+                f"每项评分必须是 1–5 的整数；“{part}”无法识别。"
+                "示例：4,5,4,5,4,4,3,5。"
+            )
+        score = int(part)
+        if not 1 <= score <= 5:
+            raise PipelineError("每项评分必须在 1–5 之间。示例：4,5,4,5,4,4,3,5。")
+        scores.append(score)
+    return scores
+
+
 def rate(args: argparse.Namespace) -> None:
     album_dir, _, _ = resolve(args.slug)
     copy_path = album_dir / "文字稿" / "文字稿.md"
@@ -1587,7 +1609,7 @@ def rate(args: argparse.Namespace) -> None:
     match = re.search(r"(?ms)^## 07 私人评价\s*(.*?)(?=^## 08\s|\Z)", text)
     if not match:
         raise PipelineError("没有 07 私人评价章节。")
-    raw_scores = [int(item.strip()) for item in args.scores.split(",")] if args.scores else []
+    raw_scores = parse_scores(args.scores) if args.scores else []
     if not raw_scores:
         for dim in DIMENSIONS:
             raw = input(f"{dim['label']}：").strip()
@@ -1707,7 +1729,7 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("rate")
     p.add_argument("-Slug", "--slug", required=True)
     p.add_argument("--scores")
-    p.add_argument("--summary")
+    p.add_argument("--summary", nargs="?", const="")
     p.set_defaults(func=rate)
     p = sub.add_parser("publish")
     p.add_argument("-Slug", "--slug", required=True)

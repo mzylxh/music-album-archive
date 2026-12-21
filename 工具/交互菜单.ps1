@@ -87,10 +87,10 @@ function Rate-Album {
     Write-Host '— 录入私人评分 —' -ForegroundColor Cyan
     $slug = Read-Required '专辑 slug：'
     Write-Host '八项顺序：重听意愿、情绪冲击、耐听度、专辑整体感、记忆点、新鲜与独特、场景陪伴、后劲。'
-    $scores = Read-Required '输入 1–5 分，逗号分隔（例如 4,5,4,5,4,4,3,5）：'
+    $scores = Read-Required '输入 1–5 分，逗号、空格或点号分隔（例如 4,5,4,5,4,4,3,5）：'
     $summary = Read-Optional '作者评分总述（可留空）：'
     $args = @('rate', '-Slug', $slug, '--scores', $scores)
-    if ($summary) { $args += @('--summary', $summary) }
+    if ($summary) { $args += @('--summary', $summary) } else { $args += @('--summary') }
     Invoke-AlbumCommand $args
 }
 
