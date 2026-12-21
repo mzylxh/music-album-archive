@@ -1,0 +1,25 @@
+{
+  "cover": {
+    "path": "素材/封面.jpg",
+    "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/3a/43/49/3a43495b-6434-f6b5-85a0-8e32d068c1b3/825646723447.jpg/3000x3000bb.jpg",
+    "pageUrl": "https://music.apple.com/hk/album/15/540055014",
+    "credit": "Apple Music album artwork for Khalil Fong《15》; label metadata: WM Hong Kong / ℗ 2011 Warner Music Hong Kong Ltd. Photographer and designer not stated in accessed metadata.",
+    "license": "No open license found; copyright and related rights remain with Warner Music Hong Kong Ltd and/or the original creators. Used for non-commercial archival display with source attribution.",
+    "alt": "方大同《15》黑白专辑封面：上方是巨大描边数字15与KHALIL FONG字样，下方方大同在旧工业风空间内弹电吉他，周围摆有音箱、鼓组与键盘。",
+    "retrievedAt": "2026-12-21",
+    "width": 1200,
+    "height": 1200
+  },
+  "artist": {
+    "path": "素材/艺人宣传照.jpg",
+    "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/d9/f7/61/d9f7618e-3772-4089-b24a-da79025a4186/0e242e96-3bec-4506-af0b-e6e138578346_ami-identity-588119312477b59f89e8b3cc47b71214-2024-08-23T08-05-52.560Z_cropped.png/2000x2000bb.jpg",
+    "pageUrl": "https://music.apple.com/hk/artist/201549024",
+    "credit": "Apple Music standard artist artwork from Khalil Fong's artist page. Photographer and rights holder not stated in accessed metadata; asset path carries a 2024-08-23 marker and is not a 2011 album-era portrait.",
+    "license": "No open license found; copyright and related rights remain with the original rights holder. Used for non-commercial archival display with source attribution.",
+    "width": 1123,
+    "height": 1123,
+    "alt": "方大同 Apple Music 标准艺人肖像：灰色影棚背景，戴深色圆框眼镜、穿亮黄色毛衣的半身棚拍照。",
+    "retrievedAt": "2026-12-21"
+  },
+  "discography": []
+}

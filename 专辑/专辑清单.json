@@ -1,8 +1,8 @@
 {
   "version": 1,
   "siteRelease": {
-    "version": "v2026.12.19.2",
-    "uploadedAt": "2026-12-19T13:35:21+08:00"
+    "version": "v2026.12.21",
+    "uploadedAt": "2026-12-21T13:08:11+08:00"
   },
   "albums": [
     {
@@ -158,6 +158,20 @@
       "coverAlt": "Prince《Purple Rain》专辑封面：紫色黄边手写标题下，Prince 穿紫色外套跨坐深色摩托车，身后有暖橙门光、蓝紫烟雾与两侧白底花卉。",
       "accent": "#9E95C4",
       "mainStyle": "Rock"
+    },
+    {
+      "slug": "方大同-15",
+      "artist": "方大同",
+      "album": "15",
+      "year": 2011,
+      "index": 12,
+      "status": "published",
+      "kind": "generated",
+      "path": "专辑/方大同-15/网页/index.html",
+      "cover": "专辑/方大同-15/素材/封面.jpg",
+      "coverAlt": "方大同《15》黑白专辑封面：上方是巨大的衬线数字“15”与“KHALIL FONG”字样，下方方大同在旧工业风空间内弹电吉他，周围摆有音箱、鼓组与键盘。",
+      "accent": "#545452",
+      "mainStyle": "Soul"
     }
   ]
 }
