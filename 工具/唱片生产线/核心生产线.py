@@ -255,9 +255,13 @@ def parse_copy(path: Path) -> dict[str, Any]:
             continue
         parts = re.split(r"\s*[｜|]\s*", heading, maxsplit=1)
         review_fields = fields(block)
+        quote = clean(review_fields.get("英文评语", ""))
+        translation = clean(review_fields.get("中文翻译", ""))
+        if not quote and not translation:
+            continue
         review_links = find_markdown_links(review_fields.get("链接", "")) or find_markdown_links(block)
         review_url = review_links[0][1] if review_links else ""
-        reviews.append({"source": parts[0].strip(), "score": parts[1].strip() if len(parts) > 1 else "", "tag": review_fields.get("标签", ""), "quote": review_fields.get("英文评语", ""), "translation": review_fields.get("中文翻译", ""), "summary": review_fields.get("评语", "") or " ".join(paragraphs(block)), "credit": review_fields.get("作者、年份", review_fields.get("作者", "")), "url": review_url})
+        reviews.append({"source": parts[0].strip(), "score": parts[1].strip() if len(parts) > 1 else "", "tag": review_fields.get("标签", ""), "quote": quote, "translation": translation, "summary": review_fields.get("评语", "") or " ".join(paragraphs(block)), "credit": review_fields.get("作者、年份", review_fields.get("作者", "")), "url": review_url})
     if not reviews:
         overall = overall or " ".join(paragraphs(sec.get("06", {}).get("body", "")))
     personal_body = sec.get("07", {}).get("body", "")
@@ -398,7 +402,7 @@ def validate_model(model: dict[str, Any], strict: bool = False) -> list[str]:
             issues.append(f'{track["number"]} {track["title"]} 的“元素”要按“职责：姓名”逐行填写。')
         literature = track["literature"].strip()
         if literature and "器乐曲" not in literature and "\n" not in literature and "／" not in literature:
-            issues.append(f'{track["number"]} {track["title"]} 的“文学”只保留一句歌词与中文翻译。')
+            issues.append(f'{track["number"]} {track["title"]} 的“文学”只保留一句原文歌词与中文翻译或简短释义。')
     raw_reviews = split_subheads(sections.get("06", {}).get("body", ""))
     for heading, block in raw_reviews:
         if heading == "综合判断":
@@ -411,7 +415,7 @@ def validate_model(model: dict[str, Any], strict: bool = False) -> list[str]:
         score = re.split(r"\s*[｜|]\s*", heading, maxsplit=1)
         if len(score) > 1 and score[1].strip() and not is_numeric_rating(score[1]):
             issues.append(f'06 乐评“{heading}”的分数不是数字评分，请省略分数。')
-        if not review_fields.get("英文评语") and not review_fields.get("中文翻译"):
+        if not clean(review_fields.get("英文评语", "")) and not clean(review_fields.get("中文翻译", "")):
             issues.append(f'06 乐评“{heading}”没有英文原文或中文翻译，应删除。')
     personal_text = sections.get("07", {}).get("body", "")
     for marker in ("现在还想不想再听一遍", "评分过程提示", "评分提示"):
@@ -913,7 +917,7 @@ def prune_incomplete_reviews(markdown: str) -> str:
             kept.append(body[subhead.start():end].strip())
             continue
         review_fields = fields(block)
-        if not review_fields.get("英文评语") and not review_fields.get("中文翻译"):
+        if not clean(review_fields.get("英文评语", "")) and not clean(review_fields.get("中文翻译", "")):
             removed = True
             continue
         kept.append(body[subhead.start():end].strip())
@@ -1284,7 +1288,7 @@ def style_categories() -> dict[str, list[dict[str, str]]]:
 def style_term_candidates(term: str) -> set[str]:
     cleaned = term.strip()
     candidates = {cleaned.lower()}
-    parts = re.split(r"\s*(?:→|›)\s*", cleaned)
+    parts = re.split(r"\s*(?:→|›|>|＞)\s*", cleaned)
     if len(parts) > 1 and parts[-1].strip():
         candidates.add(parts[-1].strip().lower())
     return candidates

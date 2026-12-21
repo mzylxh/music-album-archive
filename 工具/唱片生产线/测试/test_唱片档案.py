@@ -392,6 +392,11 @@ class PipelineTests(unittest.TestCase):
             "indie folk": "民谣.html#indie-folk",
             "lo-fi": "摇滚.html#lo-fi",
             "Rock → Art & Experimental Rock → art rock": "摇滚.html#art-rock",
+            "Rock > Blues & Roots Rock > blues rock": "摇滚.html#blues-rock",
+            "R&B / Soul > Rhythm & Blues > R&B": "节奏布鲁斯与灵魂乐.html#r-b",
+            "R&B / Soul > Soul & Blue-Eyed Soul > soul": "节奏布鲁斯与灵魂乐.html#soul",
+            "Disco & Funk > funk": "节奏布鲁斯与灵魂乐.html#funk",
+            "Pop > Pop & Soft Rock > pop rock": "摇滚.html#pop-rock",
             "prog-pop": "流行.html#prog-pop",
             "disco": "节奏布鲁斯与灵魂乐.html#disco",
             "funk": "节奏布鲁斯与灵魂乐.html#funk",
@@ -529,7 +534,7 @@ class PipelineTests(unittest.TestCase):
         model["sections"]["07"]["body"] += "\n\n现在还想不想再听一遍。"
         issues = pipeline.validate_model(model, strict=True)
         self.assertTrue(any("职责：姓名" in issue for issue in issues))
-        self.assertTrue(any("只保留一句歌词与中文翻译" in issue for issue in issues))
+        self.assertTrue(any("只保留一句原文歌词与中文翻译或简短释义" in issue for issue in issues))
         self.assertTrue(any("现在还想不想再听一遍" in issue for issue in issues))
 
     def test_main_style_is_normalized_and_required_for_new_entries(self):
@@ -562,7 +567,12 @@ class PipelineTests(unittest.TestCase):
         research_prompt = (pipeline.PROMPTS / "研究.md").read_text(encoding="utf-8")
         self.assertIn("素材/艺人宣传照.jpg", research_prompt)
         self.assertIn("不要使用演唱会", research_prompt)
+        self.assertIn("原文歌词", research_prompt)
+        self.assertIn("简短释义", research_prompt)
         editorial_prompt = (pipeline.PROMPTS / "编辑.md").read_text(encoding="utf-8")
+        self.assertIn("原文歌词", editorial_prompt)
+        self.assertIn("中文释义", editorial_prompt)
+        self.assertNotIn("只写一句英文歌词", editorial_prompt)
         self.assertIn("首页主风格", editorial_prompt)
         self.assertIn("不要为了加粗把词语生硬提前到句首", editorial_prompt)
         self.assertIn("而不是", editorial_prompt)
@@ -591,6 +601,7 @@ class PipelineTests(unittest.TestCase):
         raw = (
             "## 06 乐评\n\n"
             "### 豆瓣音乐｜7.7/10\n\n"
+            "### 豆瓣音乐｜8.0/10\n\n- 英文评语：（资料不足，暂不展示）\n- 中文翻译：（资料不足，暂不展示）\n\n"
             "### Real Sound\n\n- 英文评语：Ever bright.\n- 中文翻译：始终明朗。\n\n"
             "## 07 私人评价\n\n"
         )
@@ -598,10 +609,14 @@ class PipelineTests(unittest.TestCase):
         self.assertNotIn("豆瓣音乐", cleaned)
         self.assertIn("Real Sound", cleaned)
         self.assertIn("## 07 私人评价", cleaned)
+        model = pipeline.parse_copy(self.album / "文字稿" / "文字稿.md")
+        model["sections"]["06"]["body"] = "### 豆瓣音乐｜7.7/10\n\n- 英文评语：（资料不足，暂不展示）\n- 中文翻译：（资料不足，暂不展示）"
+        issues = pipeline.validate_model(model, strict=True)
+        self.assertTrue(any("没有英文原文或中文翻译" in issue for issue in issues))
 
     def test_pending_page_ignores_existing_genre_names(self):
         style_dir = self.tmp / "dictionary"
-        style_dir.mkdir()
+        style_dir.mkdir(exist_ok=True)
         (style_dir / "词条内容.md").write_text("# 词典\n\n## Pop\n\n### Test / 测试\n\n#### test-pop / 测试流行\n\n说明。\n\n已收集作品：\n未收集作品：\n", encoding="utf-8")
         (style_dir / "待审核词条.json").write_text('{"styles":[{"term":"Pop","slug":"pop"}]}', encoding="utf-8")
         (style_dir / "待审核.html").write_text("old", encoding="utf-8")
