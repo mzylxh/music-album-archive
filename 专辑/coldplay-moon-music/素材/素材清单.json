@@ -1,0 +1,23 @@
+{
+  "cover": {
+    "path": "素材/封面.jpg",
+    "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/af/3c/0f/af3c0fe2-1c4f-8499-67a8-14a8e41fdbf8/5021732410535.jpg/3000x3000bb.jpg",
+    "sourcePage": "https://music.apple.com/us/album/moon-music/1751728791",
+    "credit": "封面摄影：Matías Alonso Revelli（据公开报道）；唱片包装设计：Pilar Zeta；图片来源：Apple Music",
+    "license": "版权归原权利人所有；Apple Music 提供的专辑封面，仅作研究档案与站内引用，公开复制或商用需另行授权。",
+    "alt": "深蓝星空中的一弯新月与竖直月虹，左下带青蓝雾光",
+    "width": 1200,
+    "height": 1200
+  },
+  "artist": {
+    "path": "素材/艺人宣传照.jpg",
+    "sourceUrl": "https://www.atlanticrecords.com/sites/g/files/g2000015596/files/2024-07/Coldplay%20Approved%20Photo.jpg",
+    "sourcePage": "https://www.atlanticrecords.com/artists/coldplay",
+    "credit": "Atlantic Records 官方艺人页（文件名 Coldplay Approved Photo.jpg；页面未注明摄影师）",
+    "license": "版权归 Atlantic Records 及原权利人所有；厂牌艺人页公开宣传照，仅作研究档案与站内引用，未获开放或商用许可。",
+    "alt": "Coldplay 四位成员在蓝天与彩虹折射光前合影，Chris Martin 在右侧仰头微笑",
+    "width": 1800,
+    "height": 1156
+  },
+  "discography": []
+}

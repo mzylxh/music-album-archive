@@ -186,6 +186,20 @@
       "coverAlt": "Fleetwood Mac《Rumours》专辑封面：奶油白底、黑白人物摄影，Mick Fleetwood 与披着长纱的 Stevie Nicks 摆出舞台化造型，右上为装饰性字标 FLEETWOOD MAC 与 RUMOURS",
       "accent": "#515359",
       "mainStyle": "Rock"
+    },
+    {
+      "slug": "coldplay-moon-music",
+      "artist": "Coldplay",
+      "album": "Moon Music",
+      "year": 2024,
+      "index": 14,
+      "status": "published",
+      "kind": "generated",
+      "path": "专辑/coldplay-moon-music/网页/index.html",
+      "cover": "专辑/coldplay-moon-music/素材/封面.jpg",
+      "coverAlt": "深蓝星空中的一弯新月与竖直月虹，左下带青蓝雾光",
+      "accent": "#8F3F56",
+      "mainStyle": "Rock"
     }
   ]
 }
