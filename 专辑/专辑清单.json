@@ -172,6 +172,20 @@
       "coverAlt": "方大同《15》黑白专辑封面：上方是巨大的衬线数字“15”与“KHALIL FONG”字样，下方方大同在旧工业风空间内弹电吉他，周围摆有音箱、鼓组与键盘。",
       "accent": "#545452",
       "mainStyle": "Soul"
+    },
+    {
+      "slug": "fleetwood-mac-rumours",
+      "artist": "Fleetwood Mac",
+      "album": "Rumours",
+      "year": 1977,
+      "index": 13,
+      "status": "published",
+      "kind": "generated",
+      "path": "专辑/fleetwood-mac-rumours/网页/index.html",
+      "cover": "专辑/fleetwood-mac-rumours/素材/封面.jpg",
+      "coverAlt": "Fleetwood Mac《Rumours》专辑封面：奶油白底、黑白人物摄影，Mick Fleetwood 与披着长纱的 Stevie Nicks 摆出舞台化造型，右上为装饰性字标 FLEETWOOD MAC 与 RUMOURS",
+      "accent": "#515359",
+      "mainStyle": "Rock"
     }
   ]
 }

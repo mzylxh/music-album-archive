@@ -1,0 +1,21 @@
+{
+  "cover": {
+    "path": "素材/封面.jpg",
+    "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/4d/13/ba/4d13bac3-d3d5-7581-2c74-034219eadf2b/081227970949.jpg/3000x3000bb.jpg",
+    "credit": "摄影：Herbert W. Worthington（据 Rolling Stone 2017 与 DBpedia）；数字图源：Apple Music／Warner Records",
+    "license": "未声明开放许可；版权归原权利人，仅作研究档案的编辑引用，公开使用前须另行确认授权",
+    "alt": "Fleetwood Mac《Rumours》专辑封面：奶油白底、黑白人物摄影，Mick Fleetwood 与披着长纱的 Stevie Nicks 摆出舞台化造型，右上为装饰性字标 FLEETWOOD MAC 与 RUMOURS",
+    "width": 1200,
+    "height": 1200
+  },
+  "artist": {
+    "path": "素材/艺人宣传照.jpg",
+    "sourceUrl": "https://www.rhino.com/sites/g/files/g2000012691/files/styles/artist_landing/public/artists/fleetwood-mac_0.jpg?itok=nnVbNala",
+    "credit": "Rhino Entertainment 官方 Fleetwood Mac 艺人页；摄影师未署名",
+    "license": "未声明开放许可；版权归原权利人，仅作研究档案的编辑参考，公开使用前须另行确认授权",
+    "width": 1600,
+    "height": 600,
+    "alt": "Fleetwood Mac 五名经典阵容成员在白色背景前的黑白宣传合影，非现场演出照"
+  },
+  "discography": []
+}
