@@ -200,6 +200,20 @@
       "coverAlt": "深蓝星空中的一弯新月与竖直月虹，左下带青蓝雾光",
       "accent": "#8F3F56",
       "mainStyle": "Rock"
+    },
+    {
+      "slug": "the-weeknd-dawn-fm",
+      "artist": "The Weeknd",
+      "album": "Dawn FM",
+      "year": 2022,
+      "index": 15,
+      "status": "published",
+      "kind": "generated",
+      "path": "专辑/the-weeknd-dawn-fm/网页/index.html",
+      "cover": "专辑/the-weeknd-dawn-fm/素材/封面.jpg",
+      "coverAlt": "The Weeknd《Dawn FM》专辑封面：黑底冷青侧光下，特效化妆成老年模样的The Weeknd直视镜头。",
+      "accent": "#75A6B5",
+      "mainStyle": "Pop"
     }
   ]
 }

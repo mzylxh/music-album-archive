@@ -1,0 +1,330 @@
+[
+  {
+    "number": 1,
+    "title": "Dawn FM",
+    "duration": "1:36",
+    "elements": "词曲：The Weeknd、Daniel Lopatin（OPN）；制作：The Weeknd、OPN，Max Martin与Oscar Holter提供额外制作；编配突出合成器键盘、电台调谐质感、多声部合唱，以及Jim Carrey以电台DJ身份说出的开场白。",
+    "expression": "把听众放进103.5 Dawn FM的炼狱广播：DJ宣告黑暗已太久、该走进光里，在开场即设定死亡、过渡与集体聆听的仪式感。",
+    "original": "This part I do alone… I’ll take my lead on this road.",
+    "translation": "这一段我独自走……这条路我要自己领路。",
+    "literaryKind": "演唱",
+    "literarySource": "NME评论",
+    "literaryUrl": "https://www.nme.com/reviews/album/the-weeknd-dawn-fm-review-3132463",
+    "connection": "全碟序章，以口白和合唱完成台呼，随后切入第一首完整歌曲《Gasoline》；Jim Carrey的声音还会在第7、16首回收，建立广播框架。",
+    "sources": [
+      "S1",
+      "S3",
+      "S5",
+      "S9",
+      "S11",
+      "S14"
+    ]
+  },
+  {
+    "number": 2,
+    "title": "Gasoline",
+    "duration": "3:32",
+    "elements": "词曲：The Weeknd、Daniel Lopatin、Max Martin、Oscar Holter、Matt Cohn；制作：The Weeknd、OPN，Max Martin、Oscar Holter、Matt Cohn共同制作；键盘与编程密集，合成器流行／EDM脉冲托住带英国口音的冷感唱腔。",
+    "expression": "凌晨五点的虚无自白：以“我是虚无主义者”和对关系、药物过量的依赖，写享乐生活失去意义后的麻木，同时把毁灭冲动交给对方照看。",
+    "original": "I know you won't let me OD.",
+    "translation": "我知道你不会让我用药过量。",
+    "literaryKind": "演唱",
+    "literarySource": "Rolling Stone评论",
+    "literaryUrl": "https://www.rollingstone.com/music/music-album-reviews/weeknd-dawn-review-1278189/",
+    "connection": "承接开场电台口白，是第一首完整歌曲；冷色虚无与下曲《How Do I Make You Love Me?》的急迫求爱形成反差，也正式启动唱片前半的舞曲动能。",
+    "sources": [
+      "S1",
+      "S3",
+      "S7",
+      "S9",
+      "S10",
+      "S12",
+      "S14"
+    ]
+  },
+  {
+    "number": 3,
+    "title": "How Do I Make You Love Me?",
+    "duration": "3:34",
+    "elements": "词曲：The Weeknd、OPN、Max Martin、Axel Hedfors、Steve Angello、Sebastian Ingrosso、Oscar Holter、Matt Cohn；制作：The Weeknd、OPN，Swedish House Mafia、Max Martin、Oscar Holter、Matt Cohn共同制作；舞曲流行与合成器放克中穿插Pitchfork所称具有全景感的合成器鸣响。",
+    "expression": "用反复追问“怎样让你爱我、想要我”写欲望中的不安全感：律动越轻快，求爱越显得急切，像是把自我价值交给对方裁决。",
+    "original": "How do I make you love me?",
+    "translation": "我怎样才能让你爱我？",
+    "literaryKind": "演唱",
+    "literarySource": "Lyrics.ovh公开歌词库",
+    "literaryUrl": "https://api.lyrics.ovh/v1/The%20Weeknd/How%20Do%20I%20Make%20You%20Love%20Me",
+    "connection": "承接《Gasoline》的电子舞曲动能并加强推进；从“想被爱”的追问继续向前，下一首《Take My Breath》把亲密关系推向窒息与牺牲。",
+    "sources": [
+      "S1",
+      "S3",
+      "S9",
+      "S12",
+      "S14"
+    ]
+  },
+  {
+    "number": 4,
+    "title": "Take My Breath",
+    "duration": "5:39",
+    "elements": "核心词曲（MusicBrainz工作条目）：The Weeknd、Belly、Max Martin、Oscar Holter；制作：The Weeknd、Max Martin、Oscar Holter；合成器迪斯科／新浪潮式行进拍配合键盘、贝斯、鼓、小提琴、大提琴与The Weeknd的喘息声，Elvira Anderfjärd负责和声。",
+    "expression": "把吸引、控制与窒息感写成成瘾关系：“给我呼吸”既是性张力也是危险信号；接近六分钟的篇幅让喘息、弦乐与行进军鼓不断累积，像在甜蜜中逐渐缺氧。",
+    "original": "Tell me you love me if I bring you to the light.",
+    "translation": "若我把你带到光里，就告诉我你爱我。",
+    "literaryKind": "演唱",
+    "literarySource": "Rolling Stone专题",
+    "literaryUrl": "https://www.rollingstone.com/music/music-features/weeknd-dawn-fm-guests-producers-lyrics-1280670/",
+    "connection": "它把“sacrifice”唱进歌词后，下一首曲名正是《Sacrifice》；Rolling Stone将此列为唱片最明确的词义与曲名衔接之一。",
+    "sources": [
+      "S1",
+      "S3",
+      "S7",
+      "S9",
+      "S14"
+    ]
+  },
+  {
+    "number": 5,
+    "title": "Sacrifice",
+    "duration": "3:08",
+    "elements": "词曲：The Weeknd、Max Martin、Axel Hedfors、Steve Angello、Sebastian Ingrosso、Carl Nordström、Oscar Holter、Kevin McCord；制作：The Weeknd、Max Martin、Oscar Holter、Swedish House Mafia；插值Alicia Myers《I Want to Thank You》，以放克吉他、弹性贝斯和Michael Jackson式咬字推进。",
+    "expression": "关系里的交换与不妥协：对方想修补他，他承认自己不会成为所缺的那一块；“牺牲”既是情话，也是拒绝被重塑的宣言，舞池热度下藏着非常冷静的自我辩护。",
+    "original": "Every time you try to fix me, I know you’ll never find that missing piece.",
+    "translation": "每次你想修补我，我知道你都找不到那块缺失的碎片。",
+    "literaryKind": "演唱",
+    "literarySource": "Uproxx评论",
+    "literaryUrl": "https://uproxx.com/music/the-weeknd-dawn-fm-review/",
+    "connection": "紧接《Take My Breath》中以“sacrifice”作比喻的句子；Swedish House Mafia把舞池强度推高后，曲尾随即交给Quincy Jones的口白，形成“歌曲—证词”的转场。",
+    "sources": [
+      "S1",
+      "S3",
+      "S4",
+      "S9",
+      "S12",
+      "S13",
+      "S14"
+    ]
+  },
+  {
+    "number": 6,
+    "title": "A Tale by Quincy",
+    "duration": "1:36",
+    "elements": "词曲／口白：The Weeknd、Quincy Jones、Daniel Lopatin、Jeff Gitelman；制作：The Weeknd、OPN、Max Martin、Jeff Gitelman；1分36秒口白间奏，Quincy Jones在柔和电子底色上回忆年幼时母亲被穿束缚衣带离家中、继母的排斥及亲密关系创伤。",
+    "expression": "Quincy把童年缺失母亲、继母排斥与成年关系中的不信任连成一条线，像一位长辈在电台里交出病历，也解释唱片中的男性角色为何总在承诺前退缩。",
+    "original": "Looking back is a bitch, isn't it?",
+    "translation": "回头看真够残酷的，不是吗？",
+    "literaryKind": "口白",
+    "literarySource": "Rolling Stone评论",
+    "literaryUrl": "https://www.rollingstone.com/music/music-album-reviews/weeknd-dawn-review-1278189/",
+    "connection": "位于《Sacrifice》之后、《Out of Time》之前；Rolling Stone指出该口白与下一首歌的制作无缝相融，主题上也直接铺陈The Weeknd推开心爱之人的理由。",
+    "sources": [
+      "S1",
+      "S3",
+      "S7",
+      "S10",
+      "S14"
+    ]
+  },
+  {
+    "number": 7,
+    "title": "Out of Time",
+    "duration": "3:34",
+    "elements": "词曲：The Weeknd、Daniel Lopatin、Max Martin、Oscar Holter、亜蘭知子、原田哲郎；制作：The Weeknd、OPN，Max Martin与Oscar Holter额外制作；采样亜蘭知子1983年《Midnight Pretenders》，以闪烁键盘、放克吉他、复古R&B和Jim Carrey旁白构成city-pop式怀旧。",
+    "expression": "承认自己冷淡太迟，只能目送恋人走向别人；把歉意、怀念与自罚写成光泽明亮的复古R&B，越温柔越显得错失无法追回。",
+    "original": "Say I love you, girl, but I'm out of time.",
+    "translation": "想说我爱你，女孩，但我已经来不及了。",
+    "literaryKind": "演唱",
+    "literarySource": "Rolling Stone评论",
+    "literaryUrl": "https://www.rollingstone.com/music/music-album-reviews/weeknd-dawn-review-1278189/",
+    "connection": "与Quincy口白无缝相接，把上曲的童年创伤落成一次具体错过；叙事随即从旧爱转向《Here We Go… Again》的新恋情、财富与名声场景。",
+    "sources": [
+      "S1",
+      "S3",
+      "S9",
+      "S10",
+      "S11",
+      "S13",
+      "S14"
+    ]
+  },
+  {
+    "number": 8,
+    "title": "Here We Go… Again (feat. Tyler, the Creator)",
+    "duration": "3:29",
+    "elements": "词曲：The Weeknd、Tyler Okonma、Rex Kudo、Bruce Johnston、Christian Love、Brian Kennedy、Benny Bock、Charlie Coffeen；制作：The Weeknd、Rex Kudo、Bruce Johnston、Brian Kennedy、Benny Bock、Charlie Coffeen；慢燃软摇滚／R&B，键盘铺底，Beach Boys成员Bruce Johnston与Christian Love贡献和声，Tyler以说唱客串并抛出婚前协议句。",
+    "expression": "The Weeknd回顾从多伦多阁楼到游艇与电影明星伴侣的跃迁；用财富、名声和婚前协议玩笑写新恋情，同时承认美梦易碎，仍宁愿爱过而流泪。",
+    "original": "Life’s a dream ’cause it’s never what it seems.",
+    "translation": "人生如梦，因为它从来不像表面那样。",
+    "literaryKind": "演唱",
+    "literarySource": "NME评论",
+    "literaryUrl": "https://www.nme.com/reviews/album/the-weeknd-dawn-fm-review-3132463",
+    "connection": "在《Out of Time》的错过之后开启一段新恋情；下一首《Best Friends》让这份新乐观迅速回落，形成全碟中段最明显的情绪反转。",
+    "sources": [
+      "S1",
+      "S3",
+      "S9",
+      "S11",
+      "S12",
+      "S14"
+    ]
+  },
+  {
+    "number": 9,
+    "title": "Best Friends",
+    "duration": "2:43",
+    "elements": "词曲：The Weeknd、DaHeala（Jason Quenneville）；制作：The Weeknd、DaHeala，OPN、Max Martin、Oscar Holter、Matt Cohn参与；暗色R&B／电子流行，重而短促的贝斯断奏与克制鼓点托住冷静、近乎无表情的唱腔。",
+    "expression": "朋友变恋人后的边界危机：他承认爱对方，却因自知会伤害她而拒绝靠近，把“不负责”说成对双方诚实的保护。",
+    "original": "I love you so but we can't get close.",
+    "translation": "我如此爱你，但我们不能走得更近。",
+    "literaryKind": "演唱",
+    "literarySource": "NME评论",
+    "literaryUrl": "https://www.nme.com/reviews/album/the-weeknd-dawn-fm-review-3132463",
+    "connection": "紧接《Here We Go… Again》的甜蜜上升，把唱片从中段推入《Is There Someone Else?》的猜疑；两首歌共同构成关系焦虑的连续段。",
+    "sources": [
+      "S1",
+      "S3",
+      "S7",
+      "S11",
+      "S14"
+    ]
+  },
+  {
+    "number": 10,
+    "title": "Is There Someone Else?",
+    "duration": "3:19",
+    "elements": "核心词曲（MusicBrainz工作条目）：The Weeknd、Peter Lee Johnson、Daniel Lopatin、TBHits；制作：The Weeknd、Peter Lee Johnson、OPN、TBHits，Max Martin与Oscar Holter提供额外制作；冷色合成器R&B／慢燃新浪潮，键盘与层叠合成器搭起克制节拍，副歌集中放大追问。",
+    "expression": "从恋人的异常与隐藏开始，坠入偏执与嫉妒；问题“到底有没有别人”既是审问对方，也暴露The Weeknd自己的不可信与投射。",
+    "original": "Oh, is there someone else or not?",
+    "translation": "哦，到底有没有别人？",
+    "literaryKind": "演唱",
+    "literarySource": "Lyrics.ovh公开歌词库",
+    "literaryUrl": "https://api.lyrics.ovh/v1/The%20Weeknd/Is%20There%20Someone%20Else",
+    "connection": "承接《Best Friends》拒绝贴近后的疏离，把不安升级成偏执；随后在《Starry Eyes》中转为试图挽回的告白。",
+    "sources": [
+      "S1",
+      "S3",
+      "S9",
+      "S12",
+      "S14"
+    ]
+  },
+  {
+    "number": 11,
+    "title": "Starry Eyes",
+    "duration": "2:28",
+    "elements": "核心词曲（MusicBrainz工作条目）：The Weeknd、Peter Lee Johnson、Daniel Lopatin、TBHits；制作：The Weeknd、OPN、Peter Lee Johnson、TBHits，Max Martin与Oscar Holter提供额外制作；小提琴、大提琴、长号、合唱、键盘与抒情节拍逐层推高成1980年代软摇滚／R&B式渐强。",
+    "expression": "回望旧时“满眼星光”的纯真，渴望用爱让对方重新相信；Pitchfork认为它过于甜腻、结尾像突然给出的万能承诺，而这份不合时宜的真诚恰让唱片的救赎愿望露出缺口。",
+    "original": "Back then I was starry eyed.",
+    "translation": "那时的我还满眼星光、满怀憧憬。",
+    "literaryKind": "演唱",
+    "literarySource": "Lyrics.ovh公开歌词库",
+    "literaryUrl": "https://api.lyrics.ovh/v1/The%20Weeknd/Starry%20Eyes",
+    "connection": "在猜疑之后尝试找回初心，抒情高潮却在曲末被下一首伪广告《Every Angel Is Terrifying》打断，像电台插播一样把私人告白拉回炼狱节目。",
+    "sources": [
+      "S1",
+      "S3",
+      "S9",
+      "S14"
+    ]
+  },
+  {
+    "number": 12,
+    "title": "Every Angel Is Terrifying",
+    "duration": "2:47",
+    "elements": "词曲：The Weeknd、Daniel Lopatin、Matt Cohn；制作：The Weeknd、OPN，Matt Cohn参与制作；Josh Safdie担任口白，OPN式科幻合成器、噪雾、合唱与广告／电影预告式音效构成2分47秒伪广告。",
+    "expression": "电台中的来世广告：先用里尔克诗句和“超乎想象的世界”承诺升级，再露出“失控的未来”，把消费主义包装的希望写成温柔骗局；Pitchfork把里尔克“美是我们忍受的恐怖”视为全碟题眼。",
+    "original": "You will enter a world beyond your imagination.",
+    "translation": "你将进入一个超乎想象的世界。",
+    "literaryKind": "口白／广告词",
+    "literarySource": "Rolling Stone评论",
+    "literaryUrl": "https://www.rollingstone.com/music/music-album-reviews/weeknd-dawn-review-1278189/",
+    "connection": "功能上是全碟的广告插播：它截断《Starry Eyes》的真情，随后被《Don't Break My Heart》的高能舞池节拍撞开，强化电台连续播出的假象。",
+    "sources": [
+      "S1",
+      "S3",
+      "S9",
+      "S10",
+      "S14"
+    ]
+  },
+  {
+    "number": 13,
+    "title": "Don’t Break My Heart",
+    "duration": "3:25",
+    "elements": "词曲：The Weeknd、OPN、Max Martin、Oscar Holter、Matt Cohn；制作：The Weeknd、OPN，Max Martin、Oscar Holter、Matt Cohn共同制作；高能舞曲／电子流行，带电子扭曲音效的合成器、放克键盘与密集鼓点，OPN的怪诞音色被Martin与Holter抛光成舞曲钩子。",
+    "expression": "在迪斯科舞厅边缘写心碎恐惧：宁可对方先死也不愿再被甩，把“别伤我的心”与“我差点死在舞池”并置，呈现用狂欢压制创伤的防御姿态。",
+    "original": "I almost died in the discothèque.",
+    "translation": "我差点死在迪斯科舞厅里。",
+    "literaryKind": "演唱",
+    "literarySource": "Pitchfork评论",
+    "literaryUrl": "https://pitchfork.com/reviews/albums/the-weeknd-dawn-fm/",
+    "connection": "从上一首伪广告切入最直接的舞池节拍，是贯彻“可庆祝也可阴郁”的关键转弯；下一首《I Heard You're Married》把夜生活风险推进到婚姻三角。",
+    "sources": [
+      "S1",
+      "S3",
+      "S9",
+      "S14"
+    ]
+  },
+  {
+    "number": 14,
+    "title": "I Heard You’re Married (feat. Lil Wayne)",
+    "duration": "4:23",
+    "elements": "词曲：The Weeknd、Lil Wayne、Calvin Harris、OPN；制作：The Weeknd、Calvin Harris，OPN、Max Martin、Oscar Holter提供额外制作；电子boogie／放克R&B，金属感打击乐、弹跳合成器贝斯与Calvin Harris的键盘、编程，Lil Wayne客串说唱把危险关系再加一层挑衅。",
+    "expression": "已婚女性与The Weeknd的暧昧：他承认吸引，也在Lil Wayne的插话中拒绝长期做“侧室”；欲望、占便宜与道德成本被放进同一支轻快舞曲。",
+    "original": "Ooh, I heard you're married, girl.",
+    "translation": "噢，我听说你结婚了，女孩。",
+    "literaryKind": "演唱",
+    "literarySource": "Lyrics.ovh公开歌词库",
+    "literaryUrl": "https://api.lyrics.ovh/v1/The%20Weeknd/I%20Heard%20You%27re%20Married%20(feat.%20Lil%20Wayne)",
+    "connection": "接续《Don't Break My Heart》的夜店防御，把关系风险升级为婚外诱惑；之后的《Less Than Zero》则回收激情之后的自我贬值与失控感。",
+    "sources": [
+      "S1",
+      "S3",
+      "S7",
+      "S9",
+      "S11",
+      "S14"
+    ]
+  },
+  {
+    "number": 15,
+    "title": "Less Than Zero",
+    "duration": "3:31",
+    "elements": "词曲：The Weeknd、Max Martin、Oscar Holter；制作：The Weeknd、Max Martin、Oscar Holter，OPN提供额外制作；新浪潮／软摇滚式合成器流行，Max Martin与Holter的键盘、贝斯、吉他、琶音合成器和脉冲节拍托起半速抒情旋律，具有1980年代电影片尾曲质地。",
+    "expression": "明知某种感觉或关系会把自己拖垮，仍宁可自由地坠落；把自我毁灭写成浪漫冲动，也把前面所有喧嚣压成一句“我永远低于零”的自我判定。",
+    "original": "’Cause I can't shake this feeling that’s crawling in my bed.",
+    "translation": "因为我甩不掉这种在我床上爬行的感觉。",
+    "literaryKind": "演唱",
+    "literarySource": "Rolling Stone评论",
+    "literaryUrl": "https://www.rollingstone.com/music/music-album-reviews/weeknd-dawn-review-1278189/",
+    "connection": "位于全碟倒数第二，像临近天亮时最接近单曲的一次情绪释放；其高潮在《Phantom Regret by Jim》中退为口白，让结尾从个人挣扎转向告别与祝愿。",
+    "sources": [
+      "S1",
+      "S3",
+      "S7",
+      "S10",
+      "S13",
+      "S14"
+    ]
+  },
+  {
+    "number": 16,
+    "title": "Phantom Regret by Jim",
+    "duration": "2:59",
+    "elements": "词曲：The Weeknd、Jim Carrey、OPN、Max Martin、Oscar Holter、Matt Cohn；制作：The Weeknd、OPN，Max Martin、Oscar Holter、Matt Cohn共同制作；2分59秒口白终章，Jim Carrey在合成器键盘、合唱式和声与The Weeknd背景人声之上念出诗性结语。",
+    "expression": "Carrey把开场DJ的权威转为临终祝词：放下悔恨、训练灵魂、自己成为天堂；“紫雨”向Prince致意，也让整张炼狱唱片以近乎祷告的宽容结束。",
+    "original": "When the purple rain falls, we're all bathed in its grace.",
+    "translation": "当紫雨落下，我们都沐浴在它的恩典里。",
+    "literaryKind": "口白／诗性结语",
+    "literarySource": "Rolling Stone专题",
+    "literaryUrl": "https://www.rollingstone.com/music/music-features/weeknd-dawn-fm-guests-producers-lyrics-1280670/",
+    "connection": "回收开场《Dawn FM》的电台主持声与全碟广播框架；口白最后把“走向光”改写为内在的放下与平静，构成长片式终场。",
+    "sources": [
+      "S1",
+      "S3",
+      "S7",
+      "S10",
+      "S14"
+    ]
+  }
+]

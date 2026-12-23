@@ -1,0 +1,23 @@
+{
+  "cover": {
+    "path": "素材/封面.jpg",
+    "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/92/14/e3/9214e352-3322-3708-4903-cf5059c4985f/21UM1IM58861.rgb.jpg/3000x3000bb.jpg",
+    "sourcePage": "https://music.apple.com/us/album/dawn-fm/1603164027",
+    "credit": "The Weeknd《Dawn FM》标准版专辑封面；Apple Music / XO / Republic Records发行素材；摄影Matilda Finn（据Billboard与Variety署名）",
+    "license": "版权归权利人所有；仅用于专辑辨识、评论与研究存档，不构成开放许可。",
+    "alt": "The Weeknd《Dawn FM》专辑封面：黑底冷青侧光下，特效化妆成老年模样的The Weeknd直视镜头。",
+    "width": 1200,
+    "height": 1200
+  },
+  "artist": {
+    "path": "素材/艺人宣传照.jpg",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a0/The_Weeknd_Portrait_by_Brian_Ziff.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:The_Weeknd_Portrait_by_Brian_Ziff.jpg",
+    "credit": "Brian Ziff摄，2021-08-04；Wikimedia Commons VRTS许可确认",
+    "license": "CC BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0/）；公开使用须署名、注明许可并遵守相同方式共享条款。",
+    "alt": "Brian Ziff于2021年拍摄的The Weeknd专业肖像：亮黄色背景前，他戴深色墨镜、穿黑色皮衣。",
+    "width": 1201,
+    "height": 1800
+  },
+  "discography": []
+}
