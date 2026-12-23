@@ -56,6 +56,7 @@ try {
 
 const watchPatterns = [
   path.join(ROOT, "index.html"),
+  path.join(SHELL_DIR, "*.{html,css,js}"),
   path.join(ROOT, "专辑", "**", "*.{html,css,js}"),
   path.join(ROOT, "音乐风格词典", "**", "*.{html,css,js}")
 ].map(toPosix);

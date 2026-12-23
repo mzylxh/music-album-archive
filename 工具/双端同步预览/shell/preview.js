@@ -25,11 +25,55 @@
   ];
 
   const currentPath = document.getElementById("current-path");
+  const homeButton = document.getElementById("open-home");
+  const albumButton = document.getElementById("open-album");
 
   function safeStartPage() {
     const requested = new URLSearchParams(window.location.search).get("page");
     if (!requested || !requested.startsWith("/") || requested.startsWith("//")) return "/index.html";
     return requested;
+  }
+
+  function decodePath(pathname) {
+    try { return decodeURIComponent(pathname); } catch (_) { return pathname; }
+  }
+
+  function encodePath(decodedPath) {
+    return decodedPath.split("/").map((segment, index) => index === 0 ? "" : encodeURIComponent(segment)).join("/");
+  }
+
+  function syncAddressBar(decodedPath) {
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.get("page") !== decodedPath) {
+        url.searchParams.set("page", decodedPath);
+        window.history.replaceState(null, "", url);
+      }
+    } catch (_) {
+      // Address persistence is optional; the preview still works without it.
+    }
+  }
+
+  function updateContextActions(decodedPath) {
+    currentPath.textContent = decodedPath;
+    currentPath.title = decodedPath;
+    syncAddressBar(decodedPath);
+
+    const match = decodedPath.match(/^\/专辑\/([^/]+)\//);
+    const isFullAlbum = /^\/专辑\/[^/]+\/网页\/index\.html$/.test(decodedPath);
+    if (!match || isFullAlbum) {
+      albumButton.hidden = true;
+      delete albumButton.dataset.target;
+      return;
+    }
+
+    albumButton.hidden = false;
+    albumButton.dataset.target = encodePath(`/专辑/${match[1]}/网页/index.html`);
+  }
+
+  function navigateBoth(target) {
+    devices.forEach((device) => { device.frame.src = target; });
+    updateContextActions(decodePath(target));
   }
 
   const startPage = safeStartPage();
@@ -53,18 +97,30 @@
 
   function showCurrentPath(frame) {
     try {
-      const pathname = frame.contentWindow.location.pathname;
-      currentPath.textContent = decodeURIComponent(pathname);
-      currentPath.title = decodeURIComponent(pathname);
+      updateContextActions(decodePath(frame.contentWindow.location.pathname));
     } catch (_) {
       // The path readout is optional; same-origin navigation still works normally.
     }
   }
 
+  homeButton.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    navigateBoth("/index.html");
+  });
+
+  albumButton.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (albumButton.dataset.target) navigateBoth(albumButton.dataset.target);
+  });
+
   devices.forEach((device) => {
     device.frame.addEventListener("load", () => showCurrentPath(device.frame));
     device.frame.src = startPage;
   });
+
+  updateContextActions(decodePath(startPage));
 
   if ("ResizeObserver" in window) {
     const observer = new ResizeObserver(layoutAll);

@@ -16,7 +16,7 @@ import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -1398,6 +1398,32 @@ def build_site(album_dir: Path, entry: dict[str, Any], strict: bool = False) -> 
     return {"model": model, "theme": theme, "issues": issues, "site": site_dir}
 
 
+CHINA_STANDARD_TIME = timezone(timedelta(hours=8))
+
+
+def china_now(now: datetime | None = None) -> datetime:
+    if now is None:
+        return datetime.now(CHINA_STANDARD_TIME)
+    if now.tzinfo is None:
+        return now.replace(tzinfo=CHINA_STANDARD_TIME)
+    return now.astimezone(CHINA_STANDARD_TIME)
+
+
+def next_site_release(manifest: dict[str, Any], now: datetime | None = None) -> dict[str, str]:
+    current = china_now(now)
+    date_key = current.strftime("%Y.%m.%d")
+    existing = manifest.get("siteRelease") if isinstance(manifest.get("siteRelease"), dict) else {}
+    previous = str(existing.get("version", ""))
+    match = re.fullmatch(rf"v{re.escape(date_key)}\.(\d+)", previous)
+    sequence = int(match.group(1)) + 1 if match else 1
+    release = {
+        "version": f"v{date_key}.{sequence}",
+        "uploadedAt": current.isoformat(timespec="seconds"),
+    }
+    manifest["siteRelease"] = release
+    return release
+
+
 def format_release_time(value: str) -> str:
     value = (value or "").strip()
     if not value:
@@ -1655,6 +1681,7 @@ def publish(args: argparse.Namespace) -> None:
             print("已取消发布。")
             return
     entry.update({"status": "published", "path": f"专辑/{args.slug}/网页/index.html", "cover": entry.get("cover") or f"专辑/{args.slug}/素材/封面.jpg"})
+    next_site_release(manifest)
     save_manifest(manifest)
     build_root_index()
     write_state(album_dir, stage="published")
