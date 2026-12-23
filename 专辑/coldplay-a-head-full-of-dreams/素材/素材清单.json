@@ -1,0 +1,21 @@
+{
+  "cover": {
+    "path": "素材/封面.jpg",
+    "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/c8/0a/6d/c80a6df9-e55a-fb83-0311-f4776984ac67/mzm.lasidxkv.jpg/3685x3685bb.jpg",
+    "credit": "封面艺术：Pilar Zeta / Coldplay；数字图像取自 Apple Music 专辑元数据",
+    "license": "版权归 Coldplay、Parlophone Records 及相关权利人所有；未标注开放许可，仅作研究存档，公开部署前须确认授权",
+    "alt": "Coldplay《A Head Full of Dreams》专辑封面：黑色中心为彩虹色生命之花圆环，四周为镜像的超现实自然、行星与人物拼贴。",
+    "width": 1200,
+    "height": 1200
+  },
+  "artist": {
+    "path": "素材/艺人宣传照.jpg",
+    "sourceUrl": "https://www.atlanticrecords.com/sites/g/files/g2000015596/files/2024-07/Coldplay%20Approved%20Photo.jpg",
+    "credit": "摄影／版权：Anna Lee；来源：Atlantic Records 官方 Coldplay 艺人页现行的 Coldplay Approved Photo（2024）",
+    "license": "版权归 Anna Lee 及相关权利人所有；Atlantic Records 页面未标注开放许可，仅作研究存档，公开部署前须确认授权",
+    "alt": "Coldplay 四位成员在蓝天下由低角度拍摄的官方宣传照，画面右下有彩虹色镜头光晕。",
+    "width": 1800,
+    "height": 1156
+  },
+  "discography": []
+}

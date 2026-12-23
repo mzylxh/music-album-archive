@@ -214,6 +214,20 @@
       "coverAlt": "The Weeknd《Dawn FM》专辑封面：黑底冷青侧光下，特效化妆成老年模样的The Weeknd直视镜头。",
       "accent": "#75A6B5",
       "mainStyle": "Pop"
+    },
+    {
+      "slug": "coldplay-a-head-full-of-dreams",
+      "artist": "Coldplay",
+      "album": "A Head Full of Dreams",
+      "year": 2015,
+      "index": 16,
+      "status": "published",
+      "kind": "generated",
+      "path": "专辑/coldplay-a-head-full-of-dreams/网页/index.html",
+      "cover": "专辑/coldplay-a-head-full-of-dreams/素材/封面.jpg",
+      "coverAlt": "Coldplay《A Head Full of Dreams》专辑封面：黑色中心为彩虹色生命之花圆环，四周为镜像的超现实自然、行星与人物拼贴。",
+      "accent": "#20C0F0",
+      "mainStyle": "Pop"
     }
   ]
 }
