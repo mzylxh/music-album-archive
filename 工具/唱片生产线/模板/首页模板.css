@@ -276,7 +276,7 @@ h1 {
   .masthead__title-row { flex-direction: column; gap: 12px; }
   .masthead__count { margin: 0; text-align: left; }
   .masthead__count span { text-align: left; }
-  h1 { font-size: clamp(3rem, 15vw, 4.2rem); }
+  h1 { font-size: clamp(2.5rem, 13vw, 4.2rem); }
   .album-grid { --gap: 22px; }
   .album-card { flex-basis: 100%; }
   .site-footer { align-items: flex-start; flex-direction: column; gap: 10px; }

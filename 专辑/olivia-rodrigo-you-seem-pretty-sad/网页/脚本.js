@@ -153,7 +153,20 @@ const DIMENSIONS = [
   }
 ];
 
-const AUTHOR_EVALUATION = { configured: false, scores: {}, summary: "" };
+const AUTHOR_EVALUATION = {
+  "configured": true,
+  "scores": {
+    "replayDesire": 5,
+    "emotionalImpact": 4,
+    "durability": 4,
+    "albumCohesion": 3,
+    "memorability": 4,
+    "novelty": 3,
+    "situationalCompanionship": 4,
+    "afterglow": 5
+  },
+  "summary": ""
+};
 
 (() => {
   "use strict";

@@ -91,16 +91,16 @@ const TRACKS = [
   }
 ];
 const AUTHOR_EVALUATION = {
-  "configured": false,
+  "configured": true,
   "scores": {
-    "replayDesire": null,
-    "emotionalImpact": null,
-    "durability": null,
-    "albumCohesion": null,
-    "memorability": null,
-    "novelty": null,
-    "situationalCompanionship": null,
-    "afterglow": null
+    "replayDesire": 2,
+    "emotionalImpact": 2,
+    "durability": 3,
+    "albumCohesion": 4,
+    "memorability": 3,
+    "novelty": 3,
+    "situationalCompanionship": 2,
+    "afterglow": 2
   },
   "summary": ""
 };

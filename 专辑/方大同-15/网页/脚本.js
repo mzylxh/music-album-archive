@@ -112,11 +112,11 @@ const AUTHOR_EVALUATION = {
   "configured": true,
   "scores": {
     "replayDesire": 3,
-    "emotionalImpact": 3,
+    "emotionalImpact": 2,
     "durability": 3,
     "albumCohesion": 2,
-    "memorability": 3,
-    "novelty": 3,
+    "memorability": 4,
+    "novelty": 4,
     "situationalCompanionship": 2,
     "afterglow": 2
   },

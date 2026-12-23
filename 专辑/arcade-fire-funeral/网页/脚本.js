@@ -104,18 +104,18 @@ const DIMENSIONS = [
 
 // 用户提供作者评分后，将 configured 改为 true，并填写八项分值与可选总评。
 const INITIAL_EVALUATION = {
-  configured: false,
-  scores: {
-    replayDesire: null,
-    emotionalImpact: null,
-    durability: null,
-    albumCohesion: null,
-    memorability: null,
-    novelty: null,
-    situationalCompanionship: null,
-    afterglow: null
+  "configured": true,
+  "scores": {
+    "replayDesire": 5,
+    "emotionalImpact": 4,
+    "durability": 4,
+    "albumCohesion": 3,
+    "memorability": 5,
+    "novelty": 5,
+    "situationalCompanionship": 4,
+    "afterglow": 4
   },
-  summary: ""
+  "summary": ""
 };
 
 const userEvaluation = {
