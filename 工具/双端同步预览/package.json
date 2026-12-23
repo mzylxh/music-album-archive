@@ -1,0 +1,12 @@
+{
+  "name": "album-archive-dual-preview",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local synchronized desktop and mobile preview for the album archive.",
+  "scripts": {
+    "start": "node start-preview.js"
+  },
+  "dependencies": {
+    "browser-sync": "3.0.4"
+  }
+}

@@ -11,3 +11,6 @@ desktop.ini
 **/__pycache__/
 **/.pytest_cache/
 **/测试/.临时/
+/工具/双端同步预览/node_modules/
+/工具/双端同步预览/.npm-cache/
+/工具/双端同步预览/.test-*.log

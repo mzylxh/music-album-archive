@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>唱片档案 · 双端同步预览</title>
+  <link rel="stylesheet" href="./preview.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">档</span>
+      <div>
+        <p class="eyebrow">Album Archive · Local Preview</p>
+        <h1>唱片档案 <span>双端同步预览</span></h1>
+      </div>
+    </div>
+
+    <div class="current-page" aria-live="polite">
+      <span>当前页面</span>
+      <strong id="current-path">/index.html</strong>
+    </div>
+
+    <div class="status" title="仅在本机运行">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span>127.0.0.1:4173 · 本机</span>
+    </div>
+  </header>
+
+  <main class="workbench" id="workbench">
+    <section class="viewport-stage" aria-labelledby="desktop-label">
+      <header class="stage-header">
+        <div class="stage-title">
+          <span class="stage-code">Desktop</span>
+          <h2 id="desktop-label">网页端</h2>
+        </div>
+        <div class="stage-meta">
+          <span>1440 × 900</span>
+          <span id="desktop-scale">适配中</span>
+        </div>
+      </header>
+      <div class="stage-canvas" id="desktop-canvas">
+        <div class="device-slot" id="desktop-slot">
+          <div class="device-shell device-shell--desktop" id="desktop-shell">
+            <iframe id="desktop-frame" title="网页端同步预览" width="1440" height="900"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="viewport-stage" aria-labelledby="mobile-label">
+      <header class="stage-header">
+        <div class="stage-title">
+          <span class="stage-code">Mobile</span>
+          <h2 id="mobile-label">手机端</h2>
+        </div>
+        <div class="stage-meta">
+          <span>390 × 844</span>
+          <span id="mobile-scale">适配中</span>
+        </div>
+      </header>
+      <div class="stage-canvas" id="mobile-canvas">
+        <div class="device-slot" id="mobile-slot">
+          <div class="device-shell device-shell--mobile" id="mobile-shell">
+            <iframe id="mobile-frame" title="手机端同步预览" width="390" height="844"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./preview.js"></script>
+</body>
+</html>

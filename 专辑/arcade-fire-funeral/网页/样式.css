@@ -2617,3 +2617,7 @@ h1, h2, h3 { text-wrap: balance; }
   .profile-facts div { grid-template-columns: 78px minmax(0, 1fr); gap: 10px; }
   .chapter--sources .source-list { grid-template-columns: 1fr; }
 }
+
+/* 08 听众互动 */
+.chapter--interaction .listener-frame-shell { width: 100%; }
+.listener-interaction-frame { display: block; width: 100%; height: 1200px; border: 0; background: transparent; }
