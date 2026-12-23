@@ -290,8 +290,13 @@ h1 {
   .masthead__count { margin: 0; text-align: left; }
   .masthead__count span { text-align: left; }
   h1 { font-size: clamp(2.5rem, 13vw, 4.2rem); }
-  .album-grid { --gap: 22px; }
-  .album-card { flex-basis: 100%; }
+  .album-grid { --gap: 14px; }
+  .album-card { flex-basis: calc((100% - var(--gap)) / 2); padding: 8px; box-shadow: 0 10px 22px rgba(52, 45, 34, 0.12), 0 2px 5px rgba(52, 45, 34, 0.07); }
+  .album-card__copy { padding: 11px 2px 2px; }
+  .album-card__artist { margin-bottom: 6px; font-size: 0.64rem; letter-spacing: 0.055em; }
+  .album-card h2 { font-size: clamp(1rem, 4.9vw, 1.3rem); line-height: 1.08; }
+  .album-card__meta { gap: 5px; padding-top: 10px; font-size: 0.64rem; letter-spacing: 0.02em; }
+  .album-card__genre::before { margin-right: 4px; }
   .site-footer { align-items: flex-start; flex-direction: column; gap: 10px; }
   .site-footer__release { align-items: flex-start; flex-direction: column; gap: 4px; }
   .site-footer__release span + span { padding-left: 0; border-left: 0; }
@@ -366,8 +371,8 @@ h1 {
   <footer class="site-footer">
     <p>唱片档案 · 共 16 张专辑</p>
     <p class="site-footer__release">
-      <span>上传时间：<time datetime="2026-12-23T22:04:49+08:00">2026-12-23 22:04（北京时间）</time></span>
-      <span>上传版本：<strong class="site-footer__version">v2026.12.23.1</strong></span>
+      <span>上传时间：<time datetime="2026-12-23T22:35:08+08:00">2026-12-23 22:35（北京时间）</time></span>
+      <span>上传版本：<strong class="site-footer__version">v2026.12.23.2</strong></span>
     </p>
     <a href="#top">回到顶部 ↑</a>
   </footer>
