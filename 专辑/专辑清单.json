@@ -1,8 +1,8 @@
 {
   "version": 1,
   "siteRelease": {
-    "version": "v2026.12.24.1",
-    "uploadedAt": "2026-12-24T14:19:09+08:00"
+    "version": "v2026.12.24.2",
+    "uploadedAt": "2026-12-24T19:24:43+08:00"
   },
   "albums": [
     {
@@ -228,6 +228,34 @@
       "coverAlt": "Coldplay《A Head Full of Dreams》专辑封面：黑色中心为彩虹色生命之花圆环，四周为镜像的超现实自然、行星与人物拼贴。",
       "accent": "#20C0F0",
       "mainStyle": "Pop"
+    },
+    {
+      "slug": "jinbao-東京物语",
+      "artist": "JINBAO",
+      "album": "東京物语",
+      "year": 2019,
+      "index": 17,
+      "status": "published",
+      "kind": "generated",
+      "path": "专辑/jinbao-東京物语/网页/index.html",
+      "cover": "专辑/jinbao-東京物语/素材/封面.jpg",
+      "coverAlt": "JINBAO《東京物语》专辑封面：高饱和蓝天、白云、飞鸟剪影、左侧深色建筑斜边与左下 JINBAO 字样",
+      "accent": "#1C5795",
+      "mainStyle": "Instrumental"
+    },
+    {
+      "slug": "call-me-by-your-name-original-motion-picture-soundtrack",
+      "artist": "Various Artists",
+      "album": "Call Me by Your Name: Original Motion Picture Soundtrack",
+      "year": 2017,
+      "index": 18,
+      "status": "published",
+      "kind": "generated",
+      "path": "专辑/call-me-by-your-name-original-motion-picture-soundtrack/网页/index.html",
+      "cover": "专辑/call-me-by-your-name-original-motion-picture-soundtrack/素材/封面.jpg",
+      "coverAlt": "《Call Me by Your Name》原声带封面：钴蓝色天空下，两名年轻男子仰面并卧，顶部为白色 ORIGINAL MOTION PICTURE SOUNDTRACK，片名以明黄色手写笔触展开",
+      "accent": "#0B5FA8",
+      "mainStyle": "Soundtrack"
     }
   ]
 }

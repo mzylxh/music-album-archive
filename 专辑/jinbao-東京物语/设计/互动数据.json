@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "listenerTotal": 186,
+  "authorPick": "06",
+  "ratingCounts": {
+    "replayDesire": [
+      2,
+      5,
+      18,
+      70,
+      91
+    ],
+    "emotionalImpact": [
+      1,
+      4,
+      14,
+      61,
+      106
+    ],
+    "durability": [
+      2,
+      7,
+      22,
+      73,
+      82
+    ],
+    "albumCohesion": [
+      1,
+      6,
+      22,
+      69,
+      88
+    ],
+    "memorability": [
+      0,
+      3,
+      12,
+      53,
+      118
+    ],
+    "novelty": [
+      1,
+      5,
+      20,
+      66,
+      94
+    ],
+    "situationalCompanionship": [
+      0,
+      2,
+      9,
+      48,
+      127
+    ],
+    "afterglow": [
+      1,
+      3,
+      11,
+      50,
+      121
+    ]
+  },
+  "trackVotes": {
+    "01": 31,
+    "02": 24,
+    "03": 26,
+    "04": 19,
+    "05": 42,
+    "06": 48,
+    "07": 17,
+    "08": 35
+  },
+  "tags": [
+    {
+      "key": "study",
+      "label": "写作业",
+      "count": 82
+    },
+    {
+      "key": "commute",
+      "label": "通勤",
+      "count": 58
+    },
+    {
+      "key": "night",
+      "label": "夜听",
+      "count": 64
+    },
+    {
+      "key": "sleep",
+      "label": "安睡",
+      "count": 49
+    },
+    {
+      "key": "memory",
+      "label": "怀念",
+      "count": 43
+    },
+    {
+      "key": "alone",
+      "label": "独处",
+      "count": 55
+    },
+    {
+      "key": "rain",
+      "label": "雨天",
+      "count": 37
+    },
+    {
+      "key": "walk",
+      "label": "城市漫游",
+      "count": 46
+    }
+  ],
+  "notes": [
+    {
+      "id": "d-note-1",
+      "author": "示例听众 A",
+      "text": "写作业的时候循环到《日暮里》，钢琴停下来时像暮色也慢了一步。",
+      "date": "演示样本",
+      "hasReply": true
+    },
+    {
+      "id": "d-note-2",
+      "author": "示例听众 B",
+      "text": "《自由が丘》几乎没有停顿，像放学后沿着熟悉的路一直往前走。",
+      "date": "演示样本",
+      "hasReply": false
+    },
+    {
+      "id": "d-note-3",
+      "author": "示例听众 C",
+      "text": "《青木ヶ原樹海》的停顿让人不敢快进，安静里有一点失去方向的感觉。",
+      "date": "演示样本",
+      "hasReply": true
+    },
+    {
+      "id": "d-note-4",
+      "author": "示例听众 D",
+      "text": "《おやすみ,東京》适合关灯以后听，最后几秒安静像替城市合上灯。",
+      "date": "演示样本",
+      "hasReply": false
+    }
+  ],
+  "replies": [
+    {
+      "id": "r1",
+      "listener": "示例听众 A",
+      "note": "写作业的时候循环到《日暮里》，钢琴停下来时像暮色也慢了一步。",
+      "date": "演示样本",
+      "reply": "谢谢你把这首曲子放进具体的傍晚。钢琴的停顿如果像暮色，那也是因为它留出了让人回神的空间。",
+      "replyDate": "2026.12.24"
+    },
+    {
+      "id": "r2",
+      "listener": "示例听众 C",
+      "note": "《青木ヶ原樹海》的停顿让人不敢快进，安静里有一点失去方向的感觉。",
+      "date": "演示样本",
+      "reply": "把这份不安留在树海而不急着解释，正适合这张专辑让情绪自己站住的方式。谢谢你听见了其中的阴影。",
+      "replyDate": "2026.12.24"
+    }
+  ],
+  "memories": [
+    {
+      "id": "d-memory-1",
+      "year": 2019,
+      "city": "东京",
+      "scene": "深夜耳机里的山手线",
+      "date": "2026.12.18"
+    },
+    {
+      "id": "d-memory-2",
+      "year": 2020,
+      "city": "上海",
+      "scene": "居家网课桌边的循环",
+      "date": "2026.12.19"
+    },
+    {
+      "id": "d-memory-3",
+      "year": 2021,
+      "city": "北京",
+      "scene": "通勤地铁里的单曲循环",
+      "date": "2026.12.20"
+    },
+    {
+      "id": "d-memory-4",
+      "year": 2022,
+      "city": "成都",
+      "scene": "雨天窗边看书",
+      "date": "2026.12.21"
+    },
+    {
+      "id": "d-memory-5",
+      "year": 2023,
+      "city": "首尔",
+      "scene": "凌晨便利店外",
+      "date": "2026.12.22"
+    },
+    {
+      "id": "d-memory-6",
+      "year": 2024,
+      "city": "台北",
+      "scene": "失眠夜晚的循环",
+      "date": "2026.12.24"
+    }
+  ]
+}
