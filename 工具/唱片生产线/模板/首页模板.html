@@ -36,6 +36,21 @@ __STYLES__
       document.documentElement.style.setProperty("--bg-b", end);
       const themeColor = document.getElementById("theme-color");
       if (themeColor) themeColor.setAttribute("content", start);
+      const shuffleAlbums = () => {
+        const grid = document.getElementById("album-grid");
+        if (!grid || grid.children.length < 2) return;
+        const cards = Array.from(grid.children);
+        for (let index = cards.length - 1; index > 0; index -= 1) {
+          const swapIndex = Math.floor(Math.random() * (index + 1));
+          [cards[index], cards[swapIndex]] = [cards[swapIndex], cards[index]];
+        }
+        grid.replaceChildren(...cards);
+      };
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", shuffleAlbums, { once: true });
+      } else {
+        shuffleAlbums();
+      }
     })();
   </script>
 </head>

@@ -22,6 +22,13 @@ class ReleaseVersionTests(unittest.TestCase):
         self.assertEqual(release["version"], "v2026.12.23.2")
         self.assertEqual(release["uploadedAt"], "2026-12-23T23:00:00+08:00")
 
+    def test_homepage_randomizes_album_order_each_load(self):
+        template = (pipeline.TEMPLATES / "首页模板.html").read_text(encoding="utf-8")
+        self.assertIn("const shuffleAlbums", template)
+        self.assertIn("Math.random()", template)
+        self.assertIn('addEventListener("DOMContentLoaded", shuffleAlbums', template)
+        self.assertIn("grid.replaceChildren(...cards)", template)
+
     def test_next_day_resets_sequence(self):
         manifest = {"siteRelease": {"version": "v2026.12.23.9"}}
         release = pipeline.next_site_release(manifest, datetime(2026, 12, 24, 0, 30, 0, tzinfo=timezone.utc))
