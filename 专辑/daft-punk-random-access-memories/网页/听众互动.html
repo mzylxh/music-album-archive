@@ -521,14 +521,11 @@
     .local-hint { margin: 13px 0 0; color: var(--ink-faint); font-size: 0.7rem; line-height: 1.7; }
     .note-wall { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 19px 16px; align-items: start; }
     .notes-side { min-width: 0; }
-    .replies-block { margin-top: 24px; padding-top: 20px; border-top: 1px dashed rgba(33, 30, 24, 0.3); }
     .note-card { position: relative; margin: 0; padding: 20px 16px 13px; background: var(--paper-pale); border: 1px solid rgba(33, 30, 24, 0.16); box-shadow: 0 8px 17px rgba(61, 42, 21, 0.1); transform: rotate(var(--tilt, -0.4deg)); }
     .note-card::before { content: ""; position: absolute; top: -8px; left: 28%; width: 58px; height: 16px; background: rgba(185, 129, 79, 0.28); transform: rotate(-2deg); }
     .note-card p { margin-bottom: 17px; color: var(--ink); font-family: var(--hand); font-size: 1.12rem; line-height: 1.65; }
     .note-card footer { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-top: 9px; border-top: 1px solid var(--rule-soft); color: var(--ink-faint); font-family: var(--mono); font-size: 0.64rem; }
     .note-card footer span:first-child { color: var(--red-dark); font-family: var(--serif-cn); font-size: 0.78rem; }
-    .note-reply-link { display: inline-block; margin-top: 8px; color: var(--ochre-ink); font-size: 0.68rem; text-decoration: none; }
-    .note-reply-link:hover { text-decoration: underline; text-underline-offset: 3px; }
     .moderation-tray { margin-top: 23px; padding: 15px 13px 12px; background: rgba(185, 129, 79, 0.1); border: 1px dashed rgba(122, 78, 40, 0.48); }
     .moderation-tray h4 { margin-bottom: 9px; color: var(--ochre-ink); font-family: var(--serif-cn); font-size: 0.89rem; font-weight: 600; }
     .moderation-tray h4 span { margin-left: 5px; color: var(--ink-faint); font-family: var(--mono); font-size: 0.58rem; font-weight: 400; }
@@ -541,22 +538,6 @@
     .disagreement-form .field { margin-bottom: 15px; }
     .disagreement-form .form-bar { justify-content: flex-end; margin-top: 16px; }
 
-    .reply-heading { flex-wrap: wrap; align-items: center; margin-bottom: 0; }
-    .reply-toggle { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; padding: 7px 11px; color: var(--green); background: rgba(255, 249, 234, 0.48); border: 1px solid var(--rule); font-family: var(--serif-cn); font-size: 0.78rem; cursor: pointer; transition: border-color 140ms ease, color 140ms ease; }
-    .reply-toggle::after { content: ""; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translate(-1px, -1px); transition: transform 140ms ease; }
-    .reply-toggle[aria-expanded="true"]::after { transform: rotate(225deg) translate(-2px, -2px); }
-    .reply-toggle:hover { color: var(--red-dark); border-color: var(--red); }
-    .reply-toggle:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
-    .reply-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 20px; }
-    .reply-list[hidden] { display: none; }
-    .letter-pair { position: relative; padding: 19px 18px 17px; background: rgba(255, 249, 234, 0.58); border: 1px solid var(--rule-soft); }
-    .letter-pair:nth-child(2) { transform: rotate(0.4deg); }
-    .letter-pair__listener { margin-bottom: 13px; padding-bottom: 12px; border-bottom: 1px dashed var(--rule); }
-    .letter-role { display: block; margin-bottom: 5px; color: var(--ink-faint); font-family: var(--mono); font-size: 0.59rem; letter-spacing: 0.06em; }
-    .letter-pair p { margin-bottom: 7px; color: var(--ink); font-family: var(--serif-cn); font-size: 0.88rem; line-height: 1.82; }
-    .letter-pair__reply p { color: var(--green); font-family: var(--hand); font-size: 1.08rem; line-height: 1.72; }
-    .letter-pair small { display: block; color: var(--ink-faint); font-size: 0.66rem; text-align: right; }
-    .letter-signature { color: var(--red-dark); font-family: var(--hand); font-size: 0.92em; }
 
     .memory-heading-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
     .memory-count { flex: 0 0 auto; padding: 5px 9px; color: var(--green); border: 1px solid rgba(38, 61, 40, 0.42); font-family: var(--mono); font-size: 0.65rem; white-space: nowrap; }
@@ -660,8 +641,6 @@
       .note-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 11px; }
       .note-card { padding: 17px 11px 11px; }
       .note-card p { font-size: 1.02rem; }
-      .reply-list { grid-template-columns: 1fr; }
-      .letter-pair:nth-child(2) { transform: none; }
       .memory-heading-row { align-items: flex-start; flex-direction: column; gap: 10px; }
       .memory-form { display: block; }
       .memory-form > .field { margin-bottom: 12px; }
@@ -841,16 +820,6 @@
             </div>
             <div class="notes-side">
               <div class="note-wall" id="note-wall" aria-live="polite"></div>
-              <section class="replies-block" id="replies" aria-labelledby="replies-title">
-                <header class="insert-heading reply-heading">
-                  <div>
-                    <span class="insert-label">Author's replies</span>
-                    <h3 id="replies-title">作者回信</h3>
-                  </div>
-                  <button class="reply-toggle" id="reply-toggle" type="button" aria-expanded="false" aria-controls="reply-list">展开</button>
-                </header>
-                <div class="reply-list" id="reply-list" hidden></div>
-              </section>
             </div>
           </div>
         </section>
@@ -1152,47 +1121,25 @@
             "id": "d-note-1",
             "author": "豆瓣 @houzi",
             "text": "路上最受副驾欢迎的唱片。",
-            "date": "2013.10.10",
-            "hasReply": true
+            "date": "2013.10.10"
           },
           {
             "id": "d-note-2",
             "author": "豆瓣 @RD",
             "text": "连续听了一周，越听越能体会到用心之良苦，可谓业界良心，值得咀嚼再三，期待live版",
-            "date": "2013.05.31",
-            "hasReply": false
+            "date": "2013.05.31"
           },
           {
             "id": "d-note-3",
             "author": "豆瓣 @jiyun",
             "text": "到目前为止，最喜欢第三首Giorgio by Moroder。2021年后：太经典了！哭了，音乐！万岁！",
-            "date": "2013.05.15",
-            "hasReply": true
+            "date": "2013.05.15"
           },
           {
             "id": "d-note-4",
             "author": "豆瓣 @tlmgt",
             "text": "每年都听一遍看看能不能改观到三星以上，结果依然没变。只喜欢前三首+Get Lucky 雷打不动",
-            "date": "2016.10.22",
-            "hasReply": false
-          }
-        ],
-        "replies": [
-          {
-            "id": "r1",
-            "listener": "豆瓣 @houzi",
-            "note": "路上最受副驾欢迎的唱片。",
-            "date": "2013.10.10",
-            "reply": "谢谢你把这段听感留在这里。这样具体的聆听，让《Random Access Memories》又多了一层可以被听见的细节。",
-            "replyDate": "2026.12.23"
-          },
-          {
-            "id": "r2",
-            "listener": "豆瓣 @jiyun",
-            "note": "到目前为止，最喜欢第三首Giorgio by Moroder。2021年后：太经典了！哭了，音乐！万岁！",
-            "date": "2013.05.15",
-            "reply": "读到这条短笺，像是隔着时间遇见另一位听众的耳朵。谢谢你把《Random Access Memories》的这一面夹进这一页。",
-            "replyDate": "2026.12.23"
+            "date": "2016.10.22"
           }
         ],
         "memories": [
@@ -1585,7 +1532,6 @@
           <article class="note-card" style="--tilt:${noteTilts[index % noteTilts.length]}deg">
             <p>“${escapeHtml(note.text)}”</p>
             <footer><span>${escapeHtml(note.author)}</span><span>${escapeHtml(note.date)}</span></footer>
-            ${note.hasReply ? '<a class="note-reply-link" href="#replies">有一封作者回信</a>' : ""}
           </article>`).join("");
       }
       function renderPendingNotes() {
@@ -1617,7 +1563,7 @@
         const note = state.pendingNotes[index];
         if (button.dataset.action === "approve-note") {
           state.pendingNotes.splice(index, 1);
-          state.approvedNotes.unshift({ ...note, date: "本机 · 刚刚", hasReply: false });
+          state.approvedNotes.unshift({ ...note, date: "本机 · 刚刚" });
           saveState();
           renderPendingNotes();
           renderNoteWall();
@@ -1634,7 +1580,7 @@
         const text = noteText.value.trim();
         if (!text) return;
         const author = noteAuthor.value.trim() || "匿名听众";
-        state.pendingNotes.unshift({ id: uid("note"), author, text, date: "本机 · 刚刚", hasReply: false });
+        state.pendingNotes.unshift({ id: uid("note"), author, text, date: "本机 · 刚刚" });
         saveState();
         noteForm.reset();
         updateNoteControls();
@@ -1668,36 +1614,6 @@
         announce("你的留言已经放进意见席。");
       });
 
-      /* ── 六、作者回信 ── */
-      const replyToggle = document.getElementById("reply-toggle");
-      const replyList = document.getElementById("reply-list");
-      function setRepliesExpanded(expanded) {
-        replyToggle.setAttribute("aria-expanded", String(expanded));
-        replyToggle.textContent = expanded ? "收起" : "展开";
-        replyList.hidden = !expanded;
-      }
-      replyToggle.addEventListener("click", () => {
-        setRepliesExpanded(replyToggle.getAttribute("aria-expanded") !== "true");
-      });
-      noteWall.addEventListener("click", (event) => {
-        const link = event.target.closest(".note-reply-link");
-        if (link) setRepliesExpanded(true);
-      });
-      function renderReplies() {
-        replyList.innerHTML = DEMO.replies.map((reply) => `
-          <article class="letter-pair">
-            <div class="letter-pair__listener">
-              <span class="letter-role">听众短笺 · ${escapeHtml(reply.listener)}</span>
-              <p>“${escapeHtml(reply.note)}”</p>
-              <small>${escapeHtml(reply.date)}</small>
-            </div>
-            <div class="letter-pair__reply">
-              <span class="letter-role">作者回信</span>
-              <p>${escapeHtml(reply.reply)}</p>
-              <small><span class="letter-signature">唱片档案</span> · ${escapeHtml(reply.replyDate)}</small>
-            </div>
-          </article>`).join("");
-      }
       /* ── 七、共同记忆地图 ── */
       const memoryForm = document.getElementById("memory-form");
       const memoryYear = document.getElementById("memory-year");
@@ -1894,7 +1810,6 @@
       renderPendingNotes();
       updateNoteControls();
       updateDisagreementControls();
-      renderReplies();
       renderMemoryMap();
       updateMemoryControls();
     })();
@@ -1924,26 +1839,6 @@
       }
       window.addEventListener("load", notifyHeight);
       window.addEventListener("resize", notifyHeight);
-      const noteWall = document.getElementById("note-wall");
-      if (noteWall) {
-        noteWall.addEventListener("click", (event) => {
-          const link = event.target.closest(".note-reply-link");
-          if (!link) return;
-          event.preventDefault();
-          window.requestAnimationFrame(() => {
-            window.requestAnimationFrame(() => {
-              notifyHeight();
-              const replies = document.getElementById("replies");
-              if (replies) {
-                window.parent.postMessage({
-                  type: "listener-interaction-scroll",
-                  top: Math.round(replies.getBoundingClientRect().top + window.scrollY)
-                }, "*");
-              }
-            });
-          });
-        });
-      }
       notifyHeight();
     })();
   </script>

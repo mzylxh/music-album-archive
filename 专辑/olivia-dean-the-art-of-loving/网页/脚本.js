@@ -385,18 +385,6 @@ const DIMENSIONS = [
       setHeight(event.data.height);
       return;
     }
-    if (event.data.type === "listener-interaction-scroll") {
-      const offset = Number(event.data.top);
-      if (!Number.isFinite(offset)) return;
-      const header = document.querySelector(".site-header");
-      const headerHeight = header ? header.getBoundingClientRect().height : 0;
-      const frameTop = frame.getBoundingClientRect().top + window.scrollY;
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      window.scrollTo({
-        top: Math.max(0, frameTop + offset - headerHeight - 18),
-        behavior: reduceMotion ? "auto" : "smooth"
-      });
-    }
   });
 
   frame.addEventListener("load", requestHeight);
