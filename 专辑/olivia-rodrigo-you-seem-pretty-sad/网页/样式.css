@@ -1700,7 +1700,10 @@ h1, h2, h3 { text-wrap: balance; }
 .making-timeline li { color: var(--ink); font-family: var(--body); font-size: 0.92rem; line-height: 1.75; }
 .style-terms { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0 0 clamp(28px, 4vw, 44px); color: var(--cream); font-family: var(--mono); font-size: 0.72rem; }
 .style-terms strong { color: var(--pink-bright); font-weight: 500; }
-.style-terms span { padding: 5px 9px; border: 1px solid rgba(234, 227, 217, 0.38); border-radius: 999px; }
+.style-terms span,
+.style-terms a { padding: 5px 9px; border: 1px solid rgba(234, 227, 217, 0.38); border-radius: 999px; color: inherit; text-decoration: none; }
+.style-terms a:hover,
+.style-terms a:focus-visible { border-color: var(--pink-bright); color: var(--pink-bright); }
 .style-blocks { display: grid; gap: clamp(28px, 4vw, 44px); }
 .style-block + .style-block { padding-top: clamp(26px, 3.5vw, 38px); border-top: 1px solid var(--line-light); }
 .style-block h3 { margin: 0 0 14px; color: var(--cream); font-family: var(--serif-cn); font-size: clamp(1.45rem, 2.2vw, 2rem); font-weight: 600; line-height: 1.3; }

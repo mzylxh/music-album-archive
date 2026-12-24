@@ -393,6 +393,9 @@ def validate_model(model: dict[str, Any], strict: bool = False) -> list[str]:
     missing_style_heads = [label for label in ("音乐风格", "表现内容", "情感", "价值观") if label not in style_heads]
     if missing_style_heads:
         issues.append("04 必须完整写出四个小标题：" + "、".join(missing_style_heads) + "。")
+    for term in model["style"]["terms"]:
+        if find_style_entry(term) is None:
+            issues.append(f"风格词条“{term}”未收录到音乐风格词典。")
     for track in model["tracks"]:
         for key, label in (("music", "元素"), ("meaning", "表达"), ("literature", "文学")):
             if not track[key].strip():
@@ -1127,7 +1130,7 @@ def render_style(model: dict[str, Any]) -> str:
         return ""
     terms = ""
     if data["terms"]:
-        chips = "".join(f'<a href="{html.escape(style_link(term))}">{html.escape(term)}</a>' for term in data["terms"])
+        chips = "".join(f'<a href="{html.escape(style_link(term))}">{html.escape(style_display_name(term))}</a>' for term in data["terms"])
         terms = f'<nav class="style-terms" aria-label="音乐风格词条"><strong>风格词条</strong>{chips}</nav>'
     specs = (
         ("music-style", "音乐风格", data["sound"]),
@@ -1285,34 +1288,54 @@ def style_categories() -> dict[str, list[dict[str, str]]]:
     return categories
 
 
+def style_leaf(term: str) -> str:
+    leaf = re.split(r"\s*(?:→|›|>|＞)\s*", term.strip())[-1].strip()
+    return re.sub(r"\s*[（(][^（）()]*[）)]\s*$", "", leaf).strip()
+
+
 def style_term_candidates(term: str) -> set[str]:
     cleaned = term.strip()
     candidates = {cleaned.lower()}
-    parts = re.split(r"\s*(?:→|›|>|＞)\s*", cleaned)
-    if len(parts) > 1 and parts[-1].strip():
-        candidates.add(parts[-1].strip().lower())
+    leaf = style_leaf(cleaned)
+    if leaf:
+        candidates.add(leaf.lower())
     return candidates
 
 
-def style_link(term: str) -> str:
-    lower = term.lower().strip()
+def find_style_entry(term: str) -> tuple[str, dict[str, Any]] | None:
     candidates = style_term_candidates(term)
     for category, entries in style_categories().items():
         for item in entries:
             if candidates & {item["en"].lower(), item["zh"].lower()}:
-                category_file = {
-                    "Rock": "摇滚",
-                    "Pop": "流行",
-                    "R&B / Soul": "节奏布鲁斯与灵魂乐",
-                    "Electronic": "电子",
-                    "Jazz": "爵士",
-                    "Folk": "民谣",
-                    "Classical": "古典",
-                }.get(category)
-                if not category_file:
-                    category_file = style_slug(category) or "摇滚"
-                slug = style_slug(item["en"]) or "pending"
-                return f"../../../音乐风格词典/{category_file}.html#{slug}"
+                return category, item
+    return None
+
+
+def style_display_name(term: str) -> str:
+    found = find_style_entry(term)
+    if found:
+        return found[1]["en"]
+    return style_leaf(term) or term.strip()
+
+
+def style_link(term: str) -> str:
+    lower = term.lower().strip()
+    found = find_style_entry(term)
+    if found:
+        category, item = found
+        category_file = {
+            "Rock": "摇滚",
+            "Pop": "流行",
+            "R&B / Soul": "节奏布鲁斯与灵魂乐",
+            "Electronic": "电子",
+            "Jazz": "爵士",
+            "Folk": "民谣",
+            "Classical": "古典",
+        }.get(category)
+        if not category_file:
+            category_file = style_slug(category) or "摇滚"
+        slug = style_slug(item["en"]) or "pending"
+        return f"../../../音乐风格词典/{category_file}.html#{slug}"
     slug = style_slug(term) or "pending"
     pending_path = STYLE_DIR / "待审核词条.json"
     pending = load_json(pending_path, {"styles": []})

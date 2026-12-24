@@ -382,9 +382,9 @@ class PipelineTests(unittest.TestCase):
     def test_style_links_follow_standard_taxonomy(self):
         categories = pipeline.style_categories()
         self.assertEqual(list(categories), ["Rock", "Pop", "R&B / Soul", "Electronic", "Jazz", "Folk", "Classical"])
-        self.assertEqual([len(items) for items in categories.values()], [8, 10, 5, 1, 2, 1, 1])
+        self.assertEqual([len(items) for items in categories.values()], [8, 10, 5, 2, 2, 1, 4])
         groups = pipeline.style_groups()
-        self.assertEqual([len(items) for items in groups.values()], [4, 5, 3, 1, 1, 1, 1])
+        self.assertEqual([len(items) for items in groups.values()], [4, 5, 3, 2, 1, 1, 2])
         self.assertEqual(
             [[style["en"] for style in group["styles"]] for group in groups["Rock"]],
             [["art rock"], ["alternative rock", "indie rock", "post-punk", "lo-fi"], ["blues rock"], ["pop rock", "soft rock"]],
@@ -410,9 +410,16 @@ class PipelineTests(unittest.TestCase):
             "house": "电子.html#house",
             "jazz fusion": "爵士.html#jazz-fusion",
             "electro-jazz-funk": "爵士.html#electro-jazz-funk",
+            "solo piano": "古典.html#solo-piano",
+            "contemporary instrumental": "古典.html#contemporary-instrumental",
+            "minimalism": "古典.html#minimalism",
+            "ambient": "电子.html#ambient",
         }
         for term, target in expected.items():
             self.assertTrue(pipeline.style_link(term).endswith(target))
+        self.assertEqual(pipeline.style_display_name("Folk > Contemporary & Indie Folk > indie folk"), "indie folk")
+        self.assertEqual(pipeline.style_display_name("Chamber Pop（室内流行）"), "chamber pop")
+        self.assertEqual(pipeline.style_display_name("Rock → Art & Experimental Rock → art rock"), "art rock")
 
     def test_codex_timeout_settings_and_command(self):
         with patch.dict(os.environ, {}, clear=True):
@@ -587,13 +594,13 @@ class PipelineTests(unittest.TestCase):
     def test_dictionary_styles_have_collected_and_uncollected_works(self):
         groups = pipeline.style_groups()
         styles = [style for entries in groups.values() for group in entries for style in group["styles"]]
-        self.assertEqual(len(styles), 28)
+        self.assertEqual(len(styles), 32)
         for style in styles:
             self.assertNotIn("已收集作品：", style["body"])
             self.assertNotIn("未收集作品：", style["body"])
         raw = (pipeline.ROOT / "音乐风格词典" / "词条内容.md").read_text(encoding="utf-8")
-        self.assertEqual(raw.count("已收集作品："), 28)
-        self.assertEqual(raw.count("未收集作品："), 28)
+        self.assertEqual(raw.count("已收集作品："), 32)
+        self.assertEqual(raw.count("未收集作品："), 32)
 
     def test_track_placeholder_line_does_not_clear_other_credits(self):
         track = pipeline.track_from_block(
