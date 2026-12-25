@@ -60,84 +60,41 @@
       121
     ]
   },
-  "trackVotes": {
-    "01": 31,
-    "02": 24,
-    "03": 26,
-    "04": 19,
-    "05": 42,
-    "06": 48,
-    "07": 17,
-    "08": 35
-  },
   "tags": [
     {
       "key": "study",
-      "label": "写作业",
-      "count": 82
+      "label": "写作业"
     },
     {
       "key": "commute",
-      "label": "通勤",
-      "count": 58
+      "label": "通勤"
     },
     {
       "key": "night",
-      "label": "夜听",
-      "count": 64
+      "label": "夜听"
     },
     {
       "key": "sleep",
-      "label": "安睡",
-      "count": 49
+      "label": "安睡"
     },
     {
       "key": "memory",
-      "label": "怀念",
-      "count": 43
+      "label": "怀念"
     },
     {
       "key": "alone",
-      "label": "独处",
-      "count": 55
+      "label": "独处"
     },
     {
       "key": "rain",
-      "label": "雨天",
-      "count": 37
+      "label": "雨天"
     },
     {
       "key": "walk",
-      "label": "城市漫游",
-      "count": 46
+      "label": "城市漫游"
     }
   ],
-  "notes": [
-    {
-      "id": "d-note-1",
-      "author": "示例听众 A",
-      "text": "写作业的时候循环到《日暮里》，钢琴停下来时像暮色也慢了一步。",
-      "date": "演示样本"
-    },
-    {
-      "id": "d-note-2",
-      "author": "示例听众 B",
-      "text": "《自由が丘》几乎没有停顿，像放学后沿着熟悉的路一直往前走。",
-      "date": "演示样本"
-    },
-    {
-      "id": "d-note-3",
-      "author": "示例听众 C",
-      "text": "《青木ヶ原樹海》的停顿让人不敢快进，安静里有一点失去方向的感觉。",
-      "date": "演示样本"
-    },
-    {
-      "id": "d-note-4",
-      "author": "示例听众 D",
-      "text": "《おやすみ,東京》适合关灯以后听，最后几秒安静像替城市合上灯。",
-      "date": "演示样本"
-    }
-  ],
+  "notes": [],
   "memories": [
     {
       "id": "d-memory-1",

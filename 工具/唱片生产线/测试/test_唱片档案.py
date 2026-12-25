@@ -270,6 +270,17 @@ class PipelineTests(unittest.TestCase):
         for forbidden in ("Best New Music", "奇怪的补充语言", "Test Critic", "评论原文", "review-summary", "review-credit", "综合判断"):
             self.assertNotIn(forbidden, rendered)
 
+    def test_sources_dedupe_by_source_family(self):
+        sources = [
+            {"label": "Apple Music", "url": "https://music.apple.com/album/1"},
+            {"label": "Apple iTunes", "url": "https://itunes.apple.com/lookup?id=1"},
+            {"label": "Apple Artist", "url": "https://music.apple.com/artist/1"},
+            {"label": "Example One", "url": "https://www.example.com/one"},
+            {"label": "Example Two", "url": "https://example.com/two"},
+        ]
+        result = pipeline.dedupe_sources(sources)
+        self.assertEqual([item["label"] for item in result], ["Apple Music", "Example One"])
+
     def test_sources_render_as_flat_wide_grid(self):
         model = pipeline.parse_copy(self.album / "文字稿" / "文字稿.md")
         rendered = pipeline.render_sources(model)
@@ -437,7 +448,13 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("album-listener-", page)
         self.assertIn('"authorScores": {', page)
         self.assertIn('"replayDesire": 4', page)
-        self.assertEqual(len(data["trackVotes"]), 2)
+        self.assertNotIn('id="personal-evaluation"', html)
+        self.assertNotIn("私人评价", html)
+        self.assertNotIn("trackVotes", data)
+        self.assertTrue(all("count" not in tag for tag in data["tags"]))
+        self.assertNotIn("本机演示", page)
+        self.assertNotIn("短笺经作者审核通过后", page)
+        self.assertNotIn("trackVotes", page)
         self.assertTrue(all(sum(counts) == data["listenerTotal"] for counts in data["ratingCounts"].values()))
 
     def test_build_site_preserves_legacy_listener_page_without_data(self):

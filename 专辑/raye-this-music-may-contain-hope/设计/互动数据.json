@@ -60,93 +60,41 @@
       45
     ]
   },
-  "trackVotes": {
-    "01": 20,
-    "02": 10,
-    "03": 22,
-    "04": 10,
-    "05": 11,
-    "06": 18,
-    "07": 17,
-    "08": 24,
-    "09": 28,
-    "10": 18,
-    "11": 28,
-    "12": 14,
-    "13": 20,
-    "14": 16,
-    "15": 37,
-    "16": 11,
-    "17": 8
-  },
   "tags": [
     {
       "key": "hope",
-      "label": "希望",
-      "count": 62
+      "label": "希望"
     },
     {
       "key": "strings",
-      "label": "弦乐",
-      "count": 55
+      "label": "弦乐"
     },
     {
       "key": "southlondon",
-      "label": "南伦敦",
-      "count": 41
+      "label": "南伦敦"
     },
     {
       "key": "night",
-      "label": "夜听",
-      "count": 38
+      "label": "夜听"
     },
     {
       "key": "replay",
-      "label": "重听",
-      "count": 57
+      "label": "重听"
     },
     {
       "key": "dance",
-      "label": "舞池",
-      "count": 33
+      "label": "舞池"
     },
     {
       "key": "healing",
-      "label": "治愈",
-      "count": 60
+      "label": "治愈"
     },
     {
       "key": "cinema",
-      "label": "电影感",
-      "count": 47
+      "label": "电影感"
     }
   ],
-  "notes": [
-    {
-      "id": "d-note-1",
-      "author": "示例听众 A",
-      "text": "《Joy》把前面一路累积的疲惫推向亮处，整张专辑像一场从雨夜走到清晨的长镜头。",
-      "date": "2026.12.19"
-    },
-    {
-      "id": "d-note-2",
-      "author": "示例听众 B",
-      "text": "《WHERE IS MY HUSBAND!》的戏剧感很抓耳，弦乐和节奏把幽默与焦虑同时放大。",
-      "date": "2026.12.20"
-    },
-    {
-      "id": "d-note-3",
-      "author": "示例听众 C",
-      "text": "《I Know You’re Hurting》没有急着给答案，弦乐只是安静地陪着，克制得很难得。",
-      "date": "2026.12.21"
-    },
-    {
-      "id": "d-note-4",
-      "author": "示例听众 D",
-      "text": "17 首曲目排得像舞台剧，从开场口白到《Fin.》有一条完整的天光变化。",
-      "date": "2026.12.22"
-    }
-  ],
+  "notes": [],
   "memories": [
     {
       "id": "d-memory-1",

@@ -108,6 +108,7 @@
       margin: 0 auto;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 16px;
     }
     .prototype-mark {
@@ -125,11 +126,6 @@
       font-style: italic;
       letter-spacing: 0.04em;
       text-transform: none;
-    }
-    .prototype-note {
-      flex: 1;
-      color: rgba(244, 234, 214, 0.75);
-      font-size: 0.74rem;
     }
     .prototype-reset {
       flex: 0 0 auto;
@@ -230,14 +226,6 @@
       font-size: 0.67em;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-    }
-    .album-lead {
-      max-width: 560px;
-      margin-bottom: 0;
-      color: var(--ink-soft);
-      font-family: var(--serif-cn);
-      font-size: clamp(1rem, 1.5vw, 1.12rem);
-      line-height: 1.95;
     }
     .hero-vine { position: absolute; right: 0; bottom: -66px; width: 88px; height: 170px; color: var(--green-mid); opacity: 0.7; pointer-events: none; }
 
@@ -450,7 +438,6 @@
     .track-option input:focus-visible + .track-option__inner { outline: 3px solid var(--red); outline-offset: 2px; }
     .pick-form .form-bar { align-items: flex-end; margin-top: 16px; }
     .inline-results { min-width: 0; padding-left: 25px; border-left: 1px solid var(--rule-soft); }
-    .empty-result { display: grid; place-items: center; min-height: 270px; padding: 22px; color: var(--ink-faint); background: rgba(255, 249, 234, 0.36); border: 1px dashed var(--rule); font-family: var(--serif-cn); font-size: 0.92rem; line-height: 1.9; text-align: center; }
     .poll-summary { margin-bottom: 16px; padding-left: 13px; border-left: 3px solid var(--ochre); }
     .poll-summary strong { display: block; color: var(--green); font-family: var(--serif-cn); font-size: 1.02rem; line-height: 1.6; }
     .poll-summary span { display: block; margin-top: 3px; color: var(--ink-faint); font-size: 0.73rem; }
@@ -472,10 +459,8 @@
     .tag-option { position: relative; display: inline-block; cursor: pointer; }
     .tag-option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
     .tag-option__inner { display: inline-flex; align-items: center; gap: 7px; min-height: 35px; padding: 5px 12px; color: var(--ink); background: rgba(255, 249, 234, 0.55); border: 1px solid var(--rule); border-radius: 999px; font-family: var(--serif-cn); font-size: 0.87rem; transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease; }
-    .tag-count { color: var(--ink-faint); font-family: var(--mono); font-size: 0.61rem; font-weight: 400; }
     .tag-option:hover .tag-option__inner { border-color: var(--green-mid); }
     .tag-option input:checked + .tag-option__inner { color: var(--paper-pale); background: var(--red-dark); border-color: var(--red-dark); }
-    .tag-option input:checked + .tag-option__inner .tag-count { color: rgba(255, 249, 234, 0.72); }
     .tag-option input:focus-visible + .tag-option__inner { outline: 3px solid var(--red); outline-offset: 2px; }
     .tag-option.is-full .tag-option__inner { border-style: dashed; opacity: 0.6; }
     .mood-panel .form-bar { align-items: center; margin-top: 22px; }
@@ -518,7 +503,6 @@
     .field input:focus-visible, .field textarea:focus-visible, .inline-field:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
     .form-counter { color: var(--ink-faint); font-family: var(--mono); font-size: 0.67rem; }
     .mini-form .form-bar { margin-top: 12px; }
-    .local-hint { margin: 13px 0 0; color: var(--ink-faint); font-size: 0.7rem; line-height: 1.7; }
     .note-wall { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 19px 16px; align-items: start; }
     .notes-side { min-width: 0; }
     .note-card { position: relative; margin: 0; padding: 20px 16px 13px; background: var(--paper-pale); border: 1px solid rgba(33, 30, 24, 0.16); box-shadow: 0 8px 17px rgba(61, 42, 21, 0.1); transform: rotate(var(--tilt, -0.4deg)); }
@@ -528,7 +512,6 @@
     .note-card footer span:first-child { color: var(--red-dark); font-family: var(--serif-cn); font-size: 0.78rem; }
     .moderation-tray { margin-top: 23px; padding: 15px 13px 12px; background: rgba(185, 129, 79, 0.1); border: 1px dashed rgba(122, 78, 40, 0.48); }
     .moderation-tray h4 { margin-bottom: 9px; color: var(--ochre-ink); font-family: var(--serif-cn); font-size: 0.89rem; font-weight: 600; }
-    .moderation-tray h4 span { margin-left: 5px; color: var(--ink-faint); font-family: var(--mono); font-size: 0.58rem; font-weight: 400; }
     .pending-note { padding: 12px 0 1px; border-top: 1px solid var(--rule-soft); }
     .pending-note:first-of-type { border-top: 0; padding-top: 0; }
     .pending-note p { margin-bottom: 7px; font-family: var(--serif-cn); font-size: 0.85rem; }
@@ -599,7 +582,6 @@
       .prototype-bar__inner { width: calc(100% - 28px); flex-wrap: wrap; gap: 2px 12px; padding: 8px 0; }
       .prototype-mark { font-size: 0.63rem; }
       .prototype-mark i { margin-left: 4px; font-size: 0.9rem; }
-      .prototype-note { order: 3; flex-basis: 100%; font-size: 0.68rem; }
       .prototype-reset { margin-left: auto; font-size: 0.68rem; }
       .page { width: calc(100% - 28px); padding-top: 23px; }
       .album-masthead { grid-template-columns: 1fr; gap: 27px; padding: 3px 4px 32px; }
@@ -627,7 +609,6 @@
       .compare-values { font-size: 0.59rem; }
       .pick-layout { grid-template-columns: 1fr; gap: 20px; }
       .inline-results { padding: 20px 0 0; border-top: 1px solid var(--rule-soft); border-left: 0; }
-      .empty-result { min-height: 130px; }
       .mood-panel .panel-inner { padding: 24px 19px 25px; }
       .form-bar { align-items: flex-end; }
       .form-bar .button { flex: 0 0 auto; padding-inline: 14px; }
@@ -680,8 +661,7 @@
   <header class="prototype-bar">
     <div class="prototype-bar__inner">
       <span class="prototype-mark">听众互动 <i>Moon Music</i></span>
-      <span class="prototype-note">所有操作只保存在当前浏览器</span>
-      <button class="prototype-reset" id="reset-demo" type="button">清空本机记录</button>
+      <button class="prototype-reset" id="reset-demo" type="button">清空记录</button>
     </div>
   </header>
 
@@ -695,7 +675,6 @@
         <p class="eyebrow">Listening room · listener notes</p>
         <h1 id="album-title">Moon Music</h1>
         <p class="album-byline"><span class="album-byline__artist">Coldplay</span><span class="album-byline__place">2024</span></p>
-        <p class="album-lead">《Moon Music》的听众互动：留下评分、最爱的一首、几句短笺，或一段与这张唱片有关的记忆。</p>
       </div>
       <svg class="hero-vine" viewBox="0 0 90 190" fill="none" aria-hidden="true">
         <path d="M17 184C12 144 41 127 31 94C22 65 59 46 57 16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
@@ -751,8 +730,7 @@
                   <button class="button button--primary" id="pick-submit" type="submit" disabled>投下这一票</button>
                 </div>
               </form>
-              <section class="inline-results" id="pick-results" aria-label="最爱一首的投票结果" aria-live="polite">
-                <div class="empty-result">选完以后，这里会出现十首歌的票数，还有作者留下的那一首。</div>
+              <section class="inline-results" id="pick-results" aria-label="最爱一首的投票结果" aria-live="polite" hidden>
               </section>
             </div>
           </div>
@@ -812,9 +790,8 @@
                   <button class="button button--primary" id="note-submit" type="submit" disabled>提交</button>
                 </div>
               </form>
-              <p class="local-hint">短笺经作者审核通过后，会出现在右侧的留言墙上。当前阶段，这里的待审与通过只在本机演示。</p>
               <div class="moderation-tray" id="pending-tray" hidden>
-                <h4>待审短笺 <span>仅本机演示</span></h4>
+                <h4>待审短笺</h4>
                 <div id="pending-notes"></div>
               </div>
             </div>
@@ -895,7 +872,7 @@
                   <input id="memory-scene" type="text" maxlength="32" placeholder="梅雨季的末班车、冬夜散步……" required>
                 </label>
                 <div class="form-bar">
-                  <p class="form-status" id="memory-progress">留个位置，以后回来看看。</p>
+                  <p class="form-status" id="memory-progress"></p>
                   <button class="button button--primary" id="memory-submit" type="submit" disabled>留下记忆</button>
                 </div>
               </form>
@@ -971,11 +948,6 @@
         }
       ];
 
-      /* ─────────────────────────────
-         演示数据：改这里的数字和文字即可
-         · 评分人数、投票数、标签数均为演示样本
-         · author 的分数与选曲也是演示值
-         ───────────────────────────── */
       const DEMO = {
         "listenerTotal": 186,
         "authorScores": {
@@ -1047,58 +1019,38 @@
             64
           ]
         },
-        "trackVotes": {
-          "01": 27,
-          "02": 28,
-          "03": 18,
-          "04": 21,
-          "05": 23,
-          "06": 33,
-          "07": 23,
-          "08": 31,
-          "09": 28,
-          "10": 35
-        },
         "tags": [
           {
             "key": "night",
-            "label": "夜听",
-            "count": 30
+            "label": "夜听"
           },
           {
             "key": "alone",
-            "label": "独行",
-            "count": 85
+            "label": "独行"
           },
           {
             "key": "commute",
-            "label": "通勤",
-            "count": 45
+            "label": "通勤"
           },
           {
             "key": "sing",
-            "label": "跟唱",
-            "count": 56
+            "label": "跟唱"
           },
           {
             "key": "replay",
-            "label": "重听",
-            "count": 48
+            "label": "重听"
           },
           {
             "key": "space",
-            "label": "放空",
-            "count": 53
+            "label": "放空"
           },
           {
             "key": "rain",
-            "label": "雨天",
-            "count": 79
+            "label": "雨天"
           },
           {
             "key": "move",
-            "label": "出发",
-            "count": 31
+            "label": "出发"
           }
         ],
         "notes": [
@@ -1323,7 +1275,7 @@
           <div class="metric-strip">
             <div class="metric"><span>你的均分</span><strong>${fmt(userAvg)}</strong><small>/ 5</small></div>
             <div class="metric"><span>听众均分</span><strong>${fmt(listenerAvg)}</strong><small>/ 5</small></div>
-            <div class="metric metric--author"><span>作者均分 · 演示</span><strong>${fmt(authorAvg)}</strong><small>/ 5</small></div>
+            <div class="metric metric--author"><span>作者均分</span><strong>${fmt(authorAvg)}</strong><small>/ 5</small></div>
           </div>
           <div class="rating-charts">
             <div class="chart-block">
@@ -1331,7 +1283,7 @@
               <div class="chart-legend">
                 <span class="legend-item"><i class="legend-avg"></i>听众均分</span>
                 <span class="legend-item"><i class="legend-user"></i>你的评分</span>
-                <span class="legend-item"><i class="legend-author"></i>作者评分（演示）</span>
+                <span class="legend-item"><i class="legend-author"></i>作者评分</span>
               </div>
               <div class="compare-list">
                 ${DIMENSIONS.map((dimension, index) => {
@@ -1408,12 +1360,14 @@
       }
       function renderPickResults() {
         if (!state.trackPick) {
-          pickResults.innerHTML = '<div class="empty-result">选完以后，这里会出现十首歌的票数，还有作者留下的那一首。</div>';
+          pickResults.hidden = true;
+          pickResults.innerHTML = "";
           return;
         }
+        pickResults.hidden = false;
         const rows = TRACKS.map((track) => ({
           ...track,
-          count: (DEMO.trackVotes[track.id] || 0) + (state.trackPick === track.id ? 1 : 0)
+          count: state.trackPick === track.id ? 1 : 0
         }));
         const total = rows.reduce((sum, row) => sum + row.count, 0);
         const sorted = [...rows].sort((a, b) => b.count - a.count || Number(a.id) - Number(b.id));
@@ -1422,13 +1376,11 @@
         const user = TRACKS.find((track) => track.id === state.trackPick) || TRACKS[0];
         const connection = user.id === author.id
           ? `你这一票和作者一样，也留给了《${user.title}》。`
-          : user.id === top.id
-            ? `你把票投给了《${user.title}》，它正好在听众榜首。`
-            : `你把票投给了《${user.title}》。`;
+          : `你把票投给了《${user.title}》。`;
         pickResults.innerHTML = `
           <div class="poll-summary">
             <strong>${connection}</strong>
-            <span>目前听众留下最多的是《${top.title}》；作者留下的是《${author.title}》（演示）。</span>
+            <span>作者留下的是《${author.title}》。</span>
           </div>
           <ol class="poll-list">
             ${sorted.map((row, index) => {
@@ -1460,10 +1412,9 @@
         tagOptions.innerHTML = DEMO.tags.map((tag) => `
           <label class="tag-option" data-tag-option="${tag.key}">
             <input type="checkbox" name="mood-tag" value="${tag.key}" ${state.tags.includes(tag.key) ? "checked" : ""}>
-            <span class="tag-option__inner">${escapeHtml(tag.label)} <span class="tag-count" data-count-for="${tag.key}">${tag.count}</span></span>
+            <span class="tag-option__inner">${escapeHtml(tag.label)}</span>
           </label>`).join("");
         updateTagControls();
-        renderTagCounts();
         renderTagRecap();
       }
       function updateTagControls() {
@@ -1477,27 +1428,14 @@
         tagSubmit.disabled = selected.length === 0;
         tagSubmit.textContent = state.tags.length ? "更新标签" : "留下标签";
       }
-      function tagTotals() {
-        const counts = {};
-        DEMO.tags.forEach((tag) => { counts[tag.key] = tag.count + (state.tags.includes(tag.key) ? 1 : 0); });
-        return counts;
-      }
-      function renderTagCounts() {
-        const counts = tagTotals();
-        tagOptions.querySelectorAll("[data-count-for]").forEach((node) => {
-          node.textContent = String(counts[node.dataset.countFor] ?? 0);
-        });
-      }
       function renderTagRecap() {
         if (!state.tags.length) {
           tagRecap.hidden = true;
           tagRecap.textContent = "";
           return;
         }
-        const counts = tagTotals();
         const selectedLabels = state.tags.map((key) => DEMO.tags.find((tag) => tag.key === key)).filter(Boolean).map((tag) => tag.label);
-        const most = DEMO.tags.map((tag) => ({ ...tag, count: counts[tag.key] })).sort((a, b) => b.count - a.count)[0];
-        tagRecap.textContent = `你把「${selectedLabels.join("」「")}」留在了这里。选「${most.label}」的人最多，有 ${most.count} 位。`;
+        tagRecap.textContent = `你把「${selectedLabels.join("」「")}」留在了这里。`;
         tagRecap.hidden = false;
       }
       /* ── 四、留声短笺 ── */
@@ -1526,7 +1464,7 @@
           <div class="pending-note">
             <p>“${escapeHtml(note.text)}”</p>
             <div class="pending-meta">
-              <span>${escapeHtml(note.author)} · 等待审核</span>
+              <span>${escapeHtml(note.author)}</span>
               <span class="pending-actions">
                 <button class="button button--small button--primary" type="button" data-action="approve-note" data-id="${escapeHtml(note.id)}">通过</button>
                 <button class="button button--small" type="button" data-action="remove-note" data-id="${escapeHtml(note.id)}">撤下</button>
@@ -1548,16 +1486,16 @@
         const note = state.pendingNotes[index];
         if (button.dataset.action === "approve-note") {
           state.pendingNotes.splice(index, 1);
-          state.approvedNotes.unshift({ ...note, date: "本机 · 刚刚" });
+          state.approvedNotes.unshift({ ...note, date: "刚刚" });
           saveState();
           renderPendingNotes();
           renderNoteWall();
-          announce("短笺已通过演示审核，出现在墙上。");
+          announce("短笺已出现在墙上。");
         } else {
           state.pendingNotes.splice(index, 1);
           saveState();
           renderPendingNotes();
-          announce("这条待审短笺已撤下。");
+          announce("短笺已撤下。");
         }
       });
       noteForm.addEventListener("submit", (event) => {
@@ -1565,12 +1503,12 @@
         const text = noteText.value.trim();
         if (!text) return;
         const author = noteAuthor.value.trim() || "匿名听众";
-        state.pendingNotes.unshift({ id: uid("note"), author, text, date: "本机 · 刚刚" });
+        state.pendingNotes.unshift({ id: uid("note"), author, text, date: "刚刚" });
         saveState();
         noteForm.reset();
         updateNoteControls();
         renderPendingNotes();
-        announce("短笺已经放进待审夹层。");
+        announce("短笺已提交。");
       });
       noteText.addEventListener("input", updateNoteControls);
 
@@ -1591,7 +1529,7 @@
           id: uid("opinion"),
           text,
           author: disagreeAuthor.value.trim() || "匿名听众",
-          date: "本机 · 刚刚"
+          date: "刚刚"
         });
         saveState();
         disagreementForm.reset();
@@ -1660,7 +1598,7 @@
           memoryReader.innerHTML = `
             <div class="memory-reader__year">${escapeHtml(current.year)}</div>
             <p class="memory-reader__line">${escapeHtml(current.city)} · ${escapeHtml(current.scene)}</p>
-            <p class="memory-reader__note">${current.local ? "本机留下的记忆" : "演示记忆 · " + escapeHtml(current.date)}</p>`;
+            <p class="memory-reader__note">${current.local ? "刚刚留下的记忆" : escapeHtml(current.date)}</p>`;
         } else {
           memoryReader.innerHTML = '<p class="memory-reader__line">地图还没有亮点。</p>';
         }
@@ -1685,8 +1623,8 @@
         const ready = yearValid && Boolean(memoryCity.value.trim()) && Boolean(memoryScene.value.trim());
         memorySubmit.disabled = !ready;
         memoryProgress.textContent = !memoryYear.value && !memoryCity.value && !memoryScene.value
-          ? "留个位置，以后回来看看。"
-          : ready ? "可以把这段记忆留下了。" : `年份写在 2024 到 ${maxMemoryYear} 之间，城市和场景也别忘了。`;
+          ? ""
+          : ready ? "" : `年份写在 2024 到 ${maxMemoryYear} 之间，城市和场景也别忘了。`;
       }
       function selectMemory(id) {
         activeMemoryId = id;
@@ -1709,7 +1647,7 @@
           updateMemoryControls();
           return;
         }
-        const memory = { id: uid("memory"), year, city, scene, date: "本机 · 刚刚", local: true };
+        const memory = { id: uid("memory"), year, city, scene, date: "刚刚", local: true };
         state.memories.push(memory);
         saveState();
         activeMemoryId = memory.id;
@@ -1760,7 +1698,6 @@
         if (!keys.length) return;
         state.tags = keys;
         saveState();
-        renderTagCounts();
         renderTagRecap();
         updateTagControls();
         announce("这一组情绪标签已经记下。");
@@ -1776,7 +1713,7 @@
           clearTimeout(resetTimer);
           resetTimer = window.setTimeout(() => {
             resetArmed = false;
-            button.textContent = "清空本机记录";
+            button.textContent = "清空记录";
           }, 3500);
           return;
         }

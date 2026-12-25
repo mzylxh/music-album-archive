@@ -75,29 +75,6 @@ def _author_scores(model: dict[str, Any]) -> dict[str, int]:
     return {key: int(scores[key]) if isinstance(scores.get(key), int) else 4 for key in DIMENSION_KEYS}
 
 
-def _default_track_votes(track_ids: list[str], author_pick: str, slug: str) -> dict[str, int]:
-    rng = random.Random(_seed(slug, "track-votes"))
-    votes = {track_id: rng.randint(8, 29) for track_id in track_ids}
-    if author_pick in votes:
-        votes[author_pick] += rng.randint(14, 32)
-    return votes
-
-
-def _default_notes(tracks: list[dict[str, Any]], now: datetime) -> list[dict[str, str]]:
-    titles = [str(track.get("title", "")).strip() for track in tracks if str(track.get("title", "")).strip()]
-    if not titles:
-        titles = ["开场曲"]
-    first = titles[0]
-    middle = titles[min(2, len(titles) - 1)]
-    last = titles[-1]
-    return [
-        {"id": "d-note-1", "author": "示例听众 A", "text": f"循环到《{first}》时，先注意到的是它留下的呼吸和空间。", "date": now.strftime("%Y.%m.%d")},
-        {"id": "d-note-2", "author": "示例听众 B", "text": f"《{middle}》适合把音量放低，细节会慢慢浮出来。", "date": now.strftime("%Y.%m.%d")},
-        {"id": "d-note-3", "author": "示例听众 C", "text": "完整听完以后，曲序像一段有起伏的现场记录。", "date": now.strftime("%Y.%m.%d")},
-        {"id": "d-note-4", "author": "示例听众 D", "text": f"听到《{last}》时又从头播放了一遍，结尾余味很足。", "date": now.strftime("%Y.%m.%d")},
-    ]
-
-
 def _default_memories(slug: str, release_year: int, now: datetime) -> list[dict[str, Any]]:
     rng = random.Random(_seed(slug, "memories"))
     span = max(0, now.year - release_year)
@@ -117,17 +94,15 @@ def default_data(album_dir: Path, model: dict[str, Any], now: datetime | None = 
     author_scores = _author_scores(model)
     author_pick = track_ids[0] if track_ids else "01"
     total = 96 + _seed(slug, "listeners") % 141
-    tag_rng = random.Random(_seed(slug, "tags"))
-    tags = [{"key": key, "label": label, "count": 20 + tag_rng.randint(0, 46)} for key, label in DEFAULT_TAGS]
+    tags = [{"key": key, "label": label} for key, label in DEFAULT_TAGS]
     release_year = _release_year(model, now)
     return {
         "schemaVersion": 1,
         "listenerTotal": total,
         "authorPick": author_pick,
         "ratingCounts": {key: _rating_distribution(total, author_scores[key], _seed(slug, key)) for key in DIMENSION_KEYS},
-        "trackVotes": _default_track_votes(track_ids, author_pick, slug),
         "tags": tags,
-        "notes": _default_notes(model.get("tracks", []), now),
+        "notes": [],
         "memories": _default_memories(slug, release_year, now),
     }
 
@@ -153,18 +128,25 @@ def ensure_data(album_dir: Path, model: dict[str, Any], now: datetime | None = N
     for key in DIMENSION_KEYS:
         counts = raw_ratings.get(key)
         rating_counts[key] = counts if _valid_counts(counts, total) else _rating_distribution(total, scores[key], _seed(slug, key))
-    raw_votes = raw.get("trackVotes") if isinstance(raw.get("trackVotes"), dict) else {}
-    fallback_votes = _default_track_votes(track_ids, author_pick, slug)
-    track_votes = {track_id: int(raw_votes[track_id]) if isinstance(raw_votes.get(track_id), int) and raw_votes[track_id] >= 0 else fallback_votes[track_id] for track_id in track_ids}
-    tags = raw.get("tags") if isinstance(raw.get("tags"), list) and raw.get("tags") else defaults["tags"]
-    notes = raw.get("notes") if isinstance(raw.get("notes"), list) and raw.get("notes") else defaults["notes"]
+    raw_tags = raw.get("tags") if isinstance(raw.get("tags"), list) else []
+    tags = [
+        {"key": str(item.get("key", "")).strip(), "label": str(item.get("label", "")).strip()}
+        for item in raw_tags
+        if isinstance(item, dict) and str(item.get("key", "")).strip() and str(item.get("label", "")).strip()
+    ] or defaults["tags"]
+    raw_notes = raw.get("notes") if isinstance(raw.get("notes"), list) else []
+    notes = [
+        item for item in raw_notes
+        if isinstance(item, dict)
+        and not str(item.get("author", "")).startswith("示例听众")
+        and str(item.get("date", "")).strip() != "演示样本"
+    ]
     memories = raw.get("memories") if isinstance(raw.get("memories"), list) and raw.get("memories") else defaults["memories"]
     data = {
         "schemaVersion": 1,
         "listenerTotal": total,
         "authorPick": author_pick,
         "ratingCounts": rating_counts,
-        "trackVotes": track_votes,
         "tags": tags,
         "notes": notes,
         "memories": memories,
@@ -184,7 +166,6 @@ def render_page(album_dir: Path, model: dict[str, Any], theme: dict[str, Any], a
         "authorScores": _author_scores(model),
         "authorPick": data["authorPick"],
         "ratingCounts": data["ratingCounts"],
-        "trackVotes": data["trackVotes"],
         "tags": data["tags"],
         "notes": data["notes"],
         "memories": data["memories"],

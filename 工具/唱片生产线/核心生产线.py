@@ -140,6 +140,31 @@ def find_markdown_links(text: str) -> list[tuple[str, str, int, int]]:
     return links
 
 
+def source_group_key(url: str) -> str:
+    host = (urllib.parse.urlsplit(url).hostname or "").lower().removeprefix("www.")
+    if host in {"music.apple.com", "itunes.apple.com"}:
+        return "apple"
+    if host == "music.163.com" or host.endswith(".music.126.net"):
+        return "netease"
+    return host or url.strip()
+
+
+def dedupe_sources(sources: Iterable[dict[str, str]]) -> list[dict[str, str]]:
+    unique: list[dict[str, str]] = []
+    seen: set[str] = set()
+    for item in sources:
+        url = str(item.get("url", "")).strip()
+        label = str(item.get("label", "")).strip()
+        if not url or not label:
+            continue
+        key = source_group_key(url)
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append({"label": label, "url": url})
+    return unique
+
+
 def markdown_links_to_text(value: str) -> str:
     value = value or ""
     for label, _url, start, end in reversed(find_markdown_links(value)):
@@ -286,7 +311,7 @@ def parse_copy(path: Path) -> dict[str, Any]:
         raw = rating_fields.get(label, "").strip()
         if raw.isdigit() and 1 <= int(raw) <= 5:
             scores[key] = int(raw)
-    sources = [{"label": label, "url": url} for label, url, _, _ in find_markdown_links(sec.get("08", {}).get("body", "")) if url.startswith(("http://", "https://"))]
+    sources = dedupe_sources({"label": label, "url": url} for label, url, _, _ in find_markdown_links(sec.get("08", {}).get("body", "")) if url.startswith(("http://", "https://")))
     return {"path": str(path), "meta": meta, "artwork": {"title": sec.get("01", {}).get("title", "视觉设计"), "paletteTitle": art_fields.get("色彩模块标题", "色彩元素"), "paragraphs": paragraphs(art_body)}, "artist": {"title": sec.get("02", {}).get("title", "艺人背景"), "paragraphs": paragraphs(artist_sub.get("艺人背景正文", artist_body)), "profile": artist_fields}, "making": {"title": sec.get("03", {}).get("title", "创作故事"), "paragraphs": paragraphs(make_sub.get("创作故事正文", make_body)), "metrics": make_fields, "timeline": [x for x in timeline if clean(x)]}, "style": {"title": sec.get("04", {}).get("title", "音乐风格、表现内容、情感与价值观"), "terms": terms, "sound": paragraphs(style_sound), "content": paragraphs(style_content), "emotion": paragraphs(style_sub.get("情感", "")), "values": paragraphs(style_sub.get("价值观", ""))}, "tracks": tracks, "reviews": reviews, "reviewOverall": overall, "personal": {"scores": scores, "summary": rating_fields.get("作者评分总述", ""), "body": " ".join(paragraphs(personal_sub.get("第一人称评价正文", "")))}, "sources": sources, "sections": sec, "raw": text}
 
 
@@ -1134,7 +1159,6 @@ def nav_links(model: dict[str, Any]) -> str:
         items.append(("tracks", "曲目"))
     if model["reviews"]:
         items.append(("reviews", "乐评"))
-    items.append(("personal-evaluation", "私人评价"))
     items.append(("listener-interaction", "听众互动"))
     return "".join(f'<a href="#{key}">{label}</a>' for key, label in items)
 
@@ -1235,8 +1259,7 @@ def render_reviews(model: dict[str, Any]) -> str:
 
 
 def render_personal() -> str:
-    inner = '<div class="evaluation-layout"><form id="rating-form" class="rating-form" novalidate><div id="rating-fields"></div><div class="rating-status-row"><div><p id="rating-status" class="rating-status" aria-live="polite">已填写 0 / 8 项</p><p id="rating-config-note" class="rating-status" aria-live="polite">还需完成 8 项。</p></div><div class="rating-actions"><button class="button" id="reveal-button" type="submit" disabled>揭示作者评分</button><button class="button button--ghost" id="reset-button" type="button">重新打分</button></div></div></form><aside id="sealed-card" class="sealed-card" aria-labelledby="sealed-title"><h3 id="sealed-title">作者评分</h3><p id="sealed-copy">作者评分待录入。</p><div class="sealed-card__arc" aria-hidden="true"></div></aside></div><section id="comparison" class="comparison" aria-labelledby="comparison-title" hidden><h3 id="comparison-title">评分对比</h3><div id="comparison-summary"></div><div id="comparison-table"></div><p id="comparison-note" class="comparison-note"></p></section>'
-    return section("07", "私人评价", inner, "personal-evaluation", "chapter--personal")
+    return ""
 
 
 def render_listener_interaction_section(album_dir: Path, model: dict[str, Any], entry: dict[str, Any], listener_version: str) -> str:
@@ -1251,7 +1274,7 @@ def render_listener_interaction_section(album_dir: Path, model: dict[str, Any], 
 def render_sources(model: dict[str, Any]) -> str:
     if not model["sources"]:
         return ""
-    items = "".join(f'<li><a href="{html.escape(item["url"])}" target="_blank" rel="noreferrer">{html.escape(item["label"])}</a></li>' for item in model["sources"])
+    items = "".join(f'<li><a href="{html.escape(item["url"])}" target="_blank" rel="noreferrer">{html.escape(item["label"])}</a></li>' for item in dedupe_sources(model["sources"]))
     return section("09", "资料来源", f'<ul class="source-list source-list--wide">{items}</ul>', "sources")
 
 

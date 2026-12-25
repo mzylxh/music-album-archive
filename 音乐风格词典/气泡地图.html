@@ -95,6 +95,31 @@ button:focus-visible, a:focus-visible { outline: 2px solid rgba(88, 102, 77, 0.8
 }
 .atlas-nav a { text-decoration: none; border-bottom: 1px solid transparent; transition: color 180ms ease, border-color 180ms ease; }
 .atlas-nav a:hover { color: #000; border-color: rgba(55, 43, 31, 0.38); }
+.atlas-nav .atlas-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 7px 14px 8px;
+  color: #000;
+  background: rgba(255, 255, 255, 0.48);
+  border: 1px solid rgba(75, 62, 49, 0.24);
+  border-radius: 999px;
+  box-shadow: 0 6px 14px rgba(61, 52, 38, 0.08);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+.atlas-nav .atlas-back-link span { font-family: var(--font-en); font-size: 18px; line-height: 1; }
+.atlas-nav .atlas-back-link:hover {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(75, 62, 49, 0.46);
+  box-shadow: 0 8px 18px rgba(61, 52, 38, 0.12);
+  transform: translateY(-1px);
+}
 .atlas-nav__sep { opacity: 1; }
 .atlas-title {
   margin: 0;
@@ -154,33 +179,23 @@ button:focus-visible, a:focus-visible { outline: 2px solid rgba(88, 102, 77, 0.8
 }
 .atlas-map {
   display: flex;
-  flex-flow: row nowrap;
-  align-items: flex-start;
-  gap: 24px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 40px;
   width: 100%;
   padding: 24px 24px 64px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-snap-type: x proximity;
-  scroll-padding-inline: 24px;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(75, 62, 49, 0.34) transparent;
-  overscroll-behavior-inline: contain;
-  -webkit-overflow-scrolling: touch;
+  overflow: visible;
 }
-.atlas-map::-webkit-scrollbar { height: 9px; }
-.atlas-map::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.22); border-radius: 999px; }
-.atlas-map::-webkit-scrollbar-thumb { background: rgba(75, 62, 49, 0.3); border-radius: 999px; }
 
 .genre-group {
   position: relative;
   z-index: 1;
   isolation: isolate;
-  flex: 0 0 clamp(360px, 31vw, 430px);
-  width: clamp(360px, 31vw, 430px);
+  width: 100%;
+  max-width: 1280px;
   min-width: 0;
+  margin-inline: auto;
   padding: 20px 18px 26px;
-  scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -533,13 +548,11 @@ button:focus-visible, a:focus-visible { outline: 2px solid rgba(88, 102, 77, 0.8
   .top-original-link { position: absolute; top: 15px; right: 16px; }
   .atlas-workspace { padding: 6px 14px 112px; }
   .atlas-map {
-    gap: 18px;
-    padding: 20px 16px 56px;
-    scroll-padding-inline: 16px;
+    gap: 28px;
+    padding: 20px 8px 48px;
   }
   .genre-group {
-    flex-basis: min(430px, calc(100vw - 34px));
-    width: min(430px, calc(100vw - 34px));
+    width: 100%;
     padding: 18px 14px 24px;
   }
   .genre-group::before { inset: -8%; border-radius: 38px; }
@@ -564,15 +577,12 @@ button:focus-visible, a:focus-visible { outline: 2px solid rgba(88, 102, 77, 0.8
   .atlas-title small { display: block; width: 100%; margin-left: 1px; font-size: 15px; }
   .atlas-counts { font-size: 18px; }
   .atlas-workspace { padding-inline: 10px; }
+  .atlas-nav .atlas-back-link { min-height: 44px; }
   .atlas-map {
-    gap: 16px;
-    padding: 18px 16px 54px;
-    scroll-padding-inline: 16px;
+    gap: 22px;
+    padding: 16px 6px 48px;
   }
-  .genre-group {
-    flex-basis: calc(100% - 10px);
-    width: calc(100% - 10px);
-  }
+  .genre-group { width: 100%; }
   .genre-head { padding-inline: 2px; }
   .genre-name { font-size: 31px; }
   .subgenre-list { gap: 22px 16px; }
@@ -598,7 +608,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid rgba(88, 102, 77, 0.8
   <header class="atlas-header">
     <div class="atlas-header__main">
       <nav class="atlas-nav" aria-label="网站导航">
-        <a href="../index.html">唱片档案</a><span class="atlas-nav__sep">/</span>
+        <a class="atlas-back-link" href="../index.html"><span aria-hidden="true">←</span>返回主页</a><span class="atlas-nav__sep">/</span>
         <span aria-current="page">气泡地图</span>
       </nav>
       <h1 class="atlas-title">音乐风格词典 <small>Genre Atlas</small></h1>

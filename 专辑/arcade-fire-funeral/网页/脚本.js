@@ -436,16 +436,18 @@ function resetRating(announce) {
   }
 }
 
-ratingForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  revealEvaluation();
-});
+if (ratingForm) {
+  ratingForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    revealEvaluation();
+  });
 
-resetButton.addEventListener("click", () => resetRating(true));
+  resetButton?.addEventListener("click", () => resetRating(true));
 
-window.addEventListener("pageshow", () => {
-  resetRating(false);
-});
+  window.addEventListener("pageshow", () => {
+    resetRating(false);
+  });
+}
 
 function initializeNavigationHighlight() {
   if (!("IntersectionObserver" in window)) return;
@@ -491,8 +493,10 @@ function initializeListenerInteractionFrame() {
   });
 }
 
-buildRatingFields();
+if (ratingForm) {
+  buildRatingFields();
+  resetRating(false);
+}
 renderTracks();
-resetRating(false);
 initializeNavigationHighlight();
 initializeListenerInteractionFrame();
