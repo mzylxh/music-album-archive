@@ -1,0 +1,41 @@
+.dictionary-intro__side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 11px;
+}
+.dictionary-intro__side .dictionary-count { margin: 0; }
+.dictionary-bubble-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px 7px 13px;
+  color: var(--accent);
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(66, 85, 60, 0.28);
+  border-radius: 999px;
+  font-family: var(--serif-cn);
+  font-size: 0.82rem;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition: background-color 200ms ease, border-color 200ms ease, transform 240ms ease;
+}
+.dictionary-bubble-entry:hover {
+  color: var(--accent);
+  background: rgba(216, 223, 210, 0.56);
+  border-color: rgba(66, 85, 60, 0.46);
+  transform: translateY(-1px);
+}
+.dictionary-bubble-entry span {
+  font-family: var(--mono);
+  font-size: 0.86em;
+  line-height: 1;
+}
+@media (max-width: 760px) {
+  .dictionary-intro__side { align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dictionary-bubble-entry { transition: none; }
+  .dictionary-bubble-entry:hover { transform: none; }
+}

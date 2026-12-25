@@ -1,8 +1,8 @@
 {
   "version": 1,
   "siteRelease": {
-    "version": "v2026.12.24.4",
-    "uploadedAt": "2026-12-24T20:19:31+08:00"
+    "version": "v2026.12.25.1",
+    "uploadedAt": "2026-12-25T17:50:06+08:00"
   },
   "albums": [
     {
@@ -256,6 +256,34 @@
       "coverAlt": "《Call Me by Your Name》原声带封面：钴蓝色天空下，两名年轻男子仰面并卧，顶部为白色 ORIGINAL MOTION PICTURE SOUNDTRACK，片名以明黄色手写笔触展开",
       "accent": "#0B5FA8",
       "mainStyle": "Soundtrack"
+    },
+    {
+      "slug": "raye-this-music-may-contain-hope",
+      "artist": "RAYE",
+      "album": "THIS MUSIC MAY CONTAIN HOPE.",
+      "year": 2026,
+      "index": 19,
+      "status": "published",
+      "kind": "generated",
+      "path": "专辑/raye-this-music-may-contain-hope/网页/index.html",
+      "cover": "专辑/raye-this-music-may-contain-hope/素材/封面.jpg",
+      "coverAlt": "乌云下的草甸上，一名红裙女子拉扯通向高处蓝色专辑标题牌的绳索，右侧有一枝红玫瑰",
+      "accent": "#933B48",
+      "mainStyle": "Pop"
+    },
+    {
+      "slug": "chilichill乐团-每到夜里我就很饿",
+      "artist": "ChiliChill乐团",
+      "album": "每到夜里我就很饿",
+      "year": 2022,
+      "index": 20,
+      "status": "published",
+      "kind": "generated",
+      "path": "专辑/chilichill乐团-每到夜里我就很饿/网页/index.html",
+      "cover": "专辑/chilichill乐团-每到夜里我就很饿/素材/封面.jpg",
+      "coverAlt": "ChiliChill乐团《每到夜里我就很饿》专辑封面：浅青色底上，红色皱褶塑料袋罩住一把红色塑料叉，右下角为白色手写ChiliChill字标",
+      "accent": "#BB2129",
+      "mainStyle": "Pop"
     }
   ]
 }

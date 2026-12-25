@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "listenerTotal": 214,
+  "authorPick": "15",
+  "ratingCounts": {
+    "replayDesire": [
+      8,
+      26,
+      45,
+      63,
+      72
+    ],
+    "emotionalImpact": [
+      19,
+      29,
+      51,
+      69,
+      46
+    ],
+    "durability": [
+      19,
+      36,
+      52,
+      62,
+      45
+    ],
+    "albumCohesion": [
+      28,
+      51,
+      50,
+      49,
+      36
+    ],
+    "memorability": [
+      24,
+      34,
+      50,
+      57,
+      49
+    ],
+    "novelty": [
+      10,
+      28,
+      45,
+      62,
+      69
+    ],
+    "situationalCompanionship": [
+      51,
+      67,
+      40,
+      36,
+      20
+    ],
+    "afterglow": [
+      18,
+      33,
+      51,
+      67,
+      45
+    ]
+  },
+  "trackVotes": {
+    "01": 20,
+    "02": 10,
+    "03": 22,
+    "04": 10,
+    "05": 11,
+    "06": 18,
+    "07": 17,
+    "08": 24,
+    "09": 28,
+    "10": 18,
+    "11": 28,
+    "12": 14,
+    "13": 20,
+    "14": 16,
+    "15": 37,
+    "16": 11,
+    "17": 8
+  },
+  "tags": [
+    {
+      "key": "hope",
+      "label": "希望",
+      "count": 62
+    },
+    {
+      "key": "strings",
+      "label": "弦乐",
+      "count": 55
+    },
+    {
+      "key": "southlondon",
+      "label": "南伦敦",
+      "count": 41
+    },
+    {
+      "key": "night",
+      "label": "夜听",
+      "count": 38
+    },
+    {
+      "key": "replay",
+      "label": "重听",
+      "count": 57
+    },
+    {
+      "key": "dance",
+      "label": "舞池",
+      "count": 33
+    },
+    {
+      "key": "healing",
+      "label": "治愈",
+      "count": 60
+    },
+    {
+      "key": "cinema",
+      "label": "电影感",
+      "count": 47
+    }
+  ],
+  "notes": [
+    {
+      "id": "d-note-1",
+      "author": "示例听众 A",
+      "text": "《Joy》把前面一路累积的疲惫推向亮处，整张专辑像一场从雨夜走到清晨的长镜头。",
+      "date": "2026.12.19"
+    },
+    {
+      "id": "d-note-2",
+      "author": "示例听众 B",
+      "text": "《WHERE IS MY HUSBAND!》的戏剧感很抓耳，弦乐和节奏把幽默与焦虑同时放大。",
+      "date": "2026.12.20"
+    },
+    {
+      "id": "d-note-3",
+      "author": "示例听众 C",
+      "text": "《I Know You’re Hurting》没有急着给答案，弦乐只是安静地陪着，克制得很难得。",
+      "date": "2026.12.21"
+    },
+    {
+      "id": "d-note-4",
+      "author": "示例听众 D",
+      "text": "17 首曲目排得像舞台剧，从开场口白到《Fin.》有一条完整的天光变化。",
+      "date": "2026.12.22"
+    }
+  ],
+  "memories": [
+    {
+      "id": "d-memory-1",
+      "year": 2026,
+      "city": "伦敦",
+      "scene": "雨夜从南伦敦走回住处",
+      "date": "2026.12.18"
+    },
+    {
+      "id": "d-memory-2",
+      "year": 2026,
+      "city": "上海",
+      "scene": "末班地铁里听《Life Boat》",
+      "date": "2026.12.19"
+    },
+    {
+      "id": "d-memory-3",
+      "year": 2026,
+      "city": "北京",
+      "scene": "清晨拉开窗帘时播放《Joy》",
+      "date": "2026.12.20"
+    },
+    {
+      "id": "d-memory-4",
+      "year": 2026,
+      "city": "成都",
+      "scene": "朋友聚会时一起听《Click Clack Symphony》",
+      "date": "2026.12.21"
+    },
+    {
+      "id": "d-memory-5",
+      "year": 2026,
+      "city": "东京",
+      "scene": "深夜厨房里循环《Winter Woman》",
+      "date": "2026.12.22"
+    },
+    {
+      "id": "d-memory-6",
+      "year": 2026,
+      "city": "巴黎",
+      "scene": "走路回家时把《Fields》听完",
+      "date": "2026.12.24"
+    }
+  ]
+}

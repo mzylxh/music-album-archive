@@ -1,0 +1,49 @@
+{
+  "active": "editorial",
+  "palette": {
+    "paper": "#F2EEEE",
+    "ink": "#343436",
+    "inkSoft": "#625A5A",
+    "accent": "#933B48",
+    "accentSoft": "#C37A84",
+    "highlight": "#8EAFF6",
+    "mist": "#BFC9A4",
+    "wash": "#E8E9DF",
+    "core": [
+      {
+        "name": "墨云灰",
+        "hex": "#343436",
+        "source": "暴风云暗部；封面抽样主色"
+      },
+      {
+        "name": "云幕灰",
+        "hex": "#7A7171",
+        "source": "中层雨云与天空；封面抽样主色"
+      },
+      {
+        "name": "幕绒红",
+        "hex": "#933B48",
+        "source": "红裙与红玫瑰亮部；封面抽样主色"
+      },
+      {
+        "name": "草甸橄榄",
+        "hex": "#495024",
+        "source": "下方草甸；封面抽样主色"
+      },
+      {
+        "name": "题签蓝",
+        "hex": "#8EAFF6",
+        "source": "右上方专辑字标题牌；封面抽样主色"
+      }
+    ]
+  },
+  "fonts": {
+    "display": "Bodoni Moda",
+    "editorial": "Instrument Serif",
+    "serifCn": "Noto Serif SC",
+    "body": "Noto Sans SC",
+    "mono": "IBM Plex Mono"
+  },
+  "cover": "素材/封面.jpg",
+  "artist": "素材/艺人宣传照.jpg"
+}

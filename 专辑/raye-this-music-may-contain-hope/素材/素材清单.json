@@ -1,0 +1,23 @@
+{
+  "cover": {
+    "path": "素材/封面.jpg",
+    "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/50/05/10/5005106d-bb8a-32db-1172-f18405cf4a46/820200038890.jpg/3000x3000bb.jpg",
+    "sourcePageUrl": "https://music.apple.com/cn/album/this-music-may-contain-hope/1871085677",
+    "credit": "Apple Music 标准数字封面；版权归 RAYE／Human Re Sources 及原权利人，具体摄影与设计署名未核实",
+    "license": "版权保留（All rights reserved）；Apple Music 未标注开放许可，仅用于专辑资料展示与评论引用",
+    "alt": "乌云下的草甸上，一名红裙女子拉扯通向高处蓝色专辑字标题牌的绳索，右侧有一枝红玫瑰",
+    "width": 1200,
+    "height": 1200
+  },
+  "artist": {
+    "path": "素材/艺人宣传照.jpg",
+    "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/b6/d7/2c/b6d72ce3-5cce-54a0-baca-2c0ddb5a6f7c/ami-identity-0d69bafcacd7d6abbe5a41982453768b-2026-03-26T22-59-18.942Z_cropped.png/3000x3000bb.png",
+    "sourcePageUrl": "https://music.apple.com/cn/artist/raye/261686",
+    "credit": "Apple Music RAYE 艺人页标准艺人头像；资源路径标记更新于 2026-03-26，摄影署名未标注",
+    "license": "版权保留（All rights reserved）；Apple Music 未标注开放许可，仅用于专辑资料展示与评论引用",
+    "alt": "RAYE 身着红色礼服，双手托腮，在红底与铜管乐手之间凝视镜头",
+    "width": 1800,
+    "height": 1800
+  },
+  "discography": []
+}

@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "listenerTotal": 168,
+  "authorPick": "10",
+  "ratingCounts": {
+    "replayDesire": [
+      16,
+      25,
+      35,
+      48,
+      44
+    ],
+    "emotionalImpact": [
+      28,
+      36,
+      49,
+      30,
+      25
+    ],
+    "durability": [
+      27,
+      35,
+      43,
+      36,
+      27
+    ],
+    "albumCohesion": [
+      38,
+      52,
+      37,
+      24,
+      17
+    ],
+    "memorability": [
+      25,
+      38,
+      44,
+      37,
+      24
+    ],
+    "novelty": [
+      27,
+      41,
+      45,
+      33,
+      22
+    ],
+    "situationalCompanionship": [
+      29,
+      39,
+      40,
+      31,
+      29
+    ],
+    "afterglow": [
+      36,
+      45,
+      35,
+      32,
+      20
+    ]
+  },
+  "trackVotes": {
+    "01": 21,
+    "02": 11,
+    "03": 14,
+    "04": 27,
+    "05": 13,
+    "06": 26,
+    "07": 18,
+    "08": 23,
+    "09": 21,
+    "10": 50
+  },
+  "tags": [
+    {
+      "key": "night",
+      "label": "夜听",
+      "count": 58
+    },
+    {
+      "key": "latent",
+      "label": "深夜食欲",
+      "count": 44
+    },
+    {
+      "key": "commute",
+      "label": "通勤",
+      "count": 39
+    },
+    {
+      "key": "youth",
+      "label": "青春",
+      "count": 47
+    },
+    {
+      "key": "replay",
+      "label": "循环",
+      "count": 51
+    },
+    {
+      "key": "healing",
+      "label": "自嘲治愈",
+      "count": 36
+    },
+    {
+      "key": "strings",
+      "label": "弦乐",
+      "count": 32
+    },
+    {
+      "key": "secretlove",
+      "label": "暗恋",
+      "count": 41
+    }
+  ],
+  "notes": [
+    {
+      "id": "d-note-1",
+      "author": "示例听众 A",
+      "text": "《社畜少女》把早高峰和加班写得又好笑又准确，听完像替自己叹了一口气。",
+      "date": "2026.12.19"
+    },
+    {
+      "id": "d-note-2",
+      "author": "示例听众 B",
+      "text": "《我的悲伤是水做的》用雨、眼泪和水逆把日常小麻烦串起来，轻巧里有一点酸。",
+      "date": "2026.12.20"
+    },
+    {
+      "id": "d-note-3",
+      "author": "示例听众 C",
+      "text": "《恋爱困难少男》的错位感太真实了，越怕说错就越把话讲到反方向。",
+      "date": "2026.12.21"
+    },
+    {
+      "id": "d-note-4",
+      "author": "示例听众 D",
+      "text": "《双人船》留给专辑一个很安静的结尾，像空着的那一侧座位一直在等。",
+      "date": "2026.12.22"
+    }
+  ],
+  "memories": [
+    {
+      "id": "d-memory-1",
+      "year": 2022,
+      "city": "上海",
+      "scene": "加完班在夜宵摊听《社畜少女》",
+      "date": "2026.12.18"
+    },
+    {
+      "id": "d-memory-2",
+      "year": 2023,
+      "city": "北京",
+      "scene": "入秋第一场雨里循环同名曲",
+      "date": "2026.12.19"
+    },
+    {
+      "id": "d-memory-3",
+      "year": 2024,
+      "city": "成都",
+      "scene": "和朋友分一瓶橙子汽水",
+      "date": "2026.12.20"
+    },
+    {
+      "id": "d-memory-4",
+      "year": 2025,
+      "city": "东京",
+      "scene": "末班电车里听《难过233秒》",
+      "date": "2026.12.21"
+    },
+    {
+      "id": "d-memory-5",
+      "year": 2026,
+      "city": "广州",
+      "scene": "夜里路过小吃摊想起《饿魔少女》",
+      "date": "2026.12.22"
+    },
+    {
+      "id": "d-memory-6",
+      "year": 2026,
+      "city": "杭州",
+      "scene": "湖边散步时想到《双人船》",
+      "date": "2026.12.24"
+    }
+  ]
+}

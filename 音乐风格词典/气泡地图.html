@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="以三级气泡地图浏览音乐风格词典。">
+  <meta name="theme-color" content="#f6f1e5">
+  <link rel="icon" type="image/svg+xml" href="../网站图标.svg">
+  <title>音乐风格词典 · 气泡地图</title>
+  <style>
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("字体/CormorantGaramond-Medium.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("字体/CormorantGaramond-Italic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ZCOOL XiaoWei";
+  src: url("字体/ZCOOLXiaoWei-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f6f1e5;
+  --ink: #2d2721;
+  --ink-soft: #74695d;
+  --font-en: "Cormorant Garamond", "Palatino Linotype", "Book Antiqua", serif;
+  --font-display: "ZCOOL XiaoWei", "Noto Serif SC", "Songti SC", "STSong", serif;
+  --font-body: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { min-width: 320px; background: var(--paper); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #000;
+  background:
+    radial-gradient(ellipse at 13% 8%, rgba(231, 201, 111, 0.22), transparent 34rem),
+    radial-gradient(ellipse at 90% 86%, rgba(158, 183, 143, 0.19), transparent 38rem),
+    radial-gradient(ellipse at 91% 9%, rgba(213, 154, 144, 0.13), transparent 29rem),
+    linear-gradient(150deg, #faf6ed 0%, var(--paper) 58%, #f1ecdf 100%);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.32;
+  background-image: radial-gradient(rgba(65, 52, 39, 0.17) 0.55px, transparent 0.75px);
+  background-size: 8px 8px;
+  mix-blend-mode: soft-light;
+}
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: #000; }
+a { color: #000; text-underline-offset: 0.18em; }
+button:focus-visible, a:focus-visible { outline: 2px solid rgba(88, 102, 77, 0.86); outline-offset: 4px; }
+
+.atlas-header {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 1600px);
+  margin: 0 auto;
+  padding: 13px clamp(18px, 2vw, 28px) 7px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+.atlas-header__main { min-width: 0; }
+.atlas-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 10px;
+  margin-bottom: 4px;
+  color: #000;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+}
+.atlas-nav a { text-decoration: none; border-bottom: 1px solid transparent; transition: color 180ms ease, border-color 180ms ease; }
+.atlas-nav a:hover { color: #000; border-color: rgba(55, 43, 31, 0.38); }
+.atlas-nav__sep { opacity: 1; }
+.atlas-title {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  color: #000;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.35vw, 45px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.075em;
+}
+.atlas-title small {
+  color: #000;
+  font-family: var(--font-en);
+  font-size: 0.36em;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.015em;
+}
+.atlas-header__side {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+}
+.top-original-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px 7px;
+  color: #000;
+  background: rgba(255, 255, 255, 0.34);
+  border: 1px solid rgba(75, 62, 49, 0.2);
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  line-height: 1;
+  letter-spacing: 0.07em;
+  text-decoration: none;
+  transition: background 180ms ease, border-color 180ms ease, transform 220ms ease;
+}
+.top-original-link:hover { color: #000; background: rgba(255, 255, 255, 0.58); border-color: rgba(75, 62, 49, 0.34); transform: translateY(-1px); }
+.top-original-link span { font-family: var(--font-en); font-size: 14px; line-height: 1; }
+.atlas-counts { color: #000; font-family: var(--font-en); font-size: clamp(16px, 1.42vw, 20px); font-weight: 500; letter-spacing: 0.015em; white-space: nowrap; }
+.atlas-counts .dot { margin: 0 0.34em; opacity: 1; }
+
+.atlas-workspace {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1600px);
+  margin: 0 auto;
+  padding: 2px 18px 42px;
+}
+.atlas-map {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 56px;
+  row-gap: 46px;
+  align-items: start;
+  padding: 10px 6px 36px;
+}
+.genre-group[data-genre="rock"] { grid-column: 1 / span 5; grid-row: 1; }
+.genre-group[data-genre="pop"] { grid-column: 6 / span 7; grid-row: 1; }
+.genre-group[data-genre="r-b-soul"] { grid-column: 1 / span 5; grid-row: 2; }
+.genre-group[data-genre="classical"] { grid-column: 6 / span 4; grid-row: 2; }
+.genre-group[data-genre="electronic"] { grid-column: 10 / span 3; grid-row: 2; }
+.genre-group[data-genre="jazz"] { grid-column: 3 / span 4; grid-row: 3; }
+.genre-group[data-genre="folk"] { grid-column: 7 / span 4; grid-row: 3; }
+
+.genre-group {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  min-width: 0;
+  padding: 20px 18px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  border-radius: 30px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.24) 42%, rgb(var(--tone) / 0.11) 100%);
+  box-shadow:
+    0 24px 54px rgba(78, 61, 44, 0.11),
+    0 8px 18px rgba(100, 80, 58, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(18px) saturate(1.12);
+  -webkit-backdrop-filter: blur(18px) saturate(1.12);
+  overflow: hidden;
+  transition: border-color 360ms ease, box-shadow 360ms ease;
+}
+.genre-group::before {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  z-index: -1;
+  border-radius: 38px;
+  background:
+    radial-gradient(circle at 32% 24%, rgb(var(--tone) / 0.24), rgb(var(--tone) / 0.08) 48%, transparent 72%);
+  filter: blur(18px);
+  opacity: 0.9;
+  animation: drift-halo var(--dur, 7s) ease-in-out var(--delay, 0s) infinite alternate;
+  will-change: translate, scale;
+  pointer-events: none;
+}
+.genre-group::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: linear-gradient(122deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.08) 27%, transparent 46%, rgba(255, 255, 255, 0.1) 78%, transparent 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+  pointer-events: none;
+}
+.genre-group.is-active-genre {
+  border-color: rgba(255, 255, 255, 0.94);
+  box-shadow:
+    0 28px 58px rgb(var(--tone) / 0.15),
+    0 10px 20px rgba(100, 80, 58, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.97),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.4);
+}
+.genre-group.is-active-genre::before { background: radial-gradient(circle at 32% 24%, rgb(var(--tone) / 0.3), rgb(var(--tone) / 0.1) 48%, transparent 72%); }
+.genre-head {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 13px;
+  padding: 0 5px;
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+.genre-name {
+  margin: 0;
+  color: #000;
+  font-family: var(--font-en);
+  font-size: calc(var(--title-size, 32) * 1px);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: 0.005em;
+}
+.genre-count {
+  color: #000;
+  font-family: var(--font-en);
+  font-size: 15px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+.subgenre-list {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 22px 16px;
+  position: relative;
+  z-index: 1;
+}
+
+
+.subgenre-unit {
+  width: calc(var(--unit-w) * 1px);
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+}
+.subgenre-label {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #000;
+  font-family: var(--font-en);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: 0.015em;
+  text-align: center;
+  white-space: nowrap;
+}
+.subgenre-label span { display: block; }
+.subgenre-bubble {
+  position: relative;
+  width: calc(var(--d) * 1px);
+  height: calc(var(--d) * 1px);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 24% 20%, rgba(255, 255, 255, 0.48), transparent 43%),
+    rgb(var(--tone) / 0.17);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.66),
+    0 16px 31px rgb(var(--tone) / 0.15);
+  animation: drift-subgenre var(--dur, 5.3s) ease-in-out var(--delay, 0s) infinite alternate;
+  transition: background 320ms ease, box-shadow 320ms ease;
+  will-change: translate, scale;
+}
+.subgenre-unit:hover .subgenre-bubble {
+  background:
+    radial-gradient(circle at 24% 20%, rgba(255, 255, 255, 0.6), transparent 45%),
+    rgb(var(--tone) / 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    0 20px 36px rgb(var(--tone) / 0.2);
+}
+.subgenre-unit.is-active-subgenre .subgenre-label { color: #000; }
+.subgenre-unit.is-active-subgenre .subgenre-bubble {
+  background:
+    radial-gradient(circle at 24% 20%, rgba(255, 255, 255, 0.64), transparent 46%),
+    rgb(var(--tone) / 0.23);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 21px 39px rgb(var(--tone) / 0.23),
+    0 0 0 2px rgba(255, 255, 255, 0.42);
+}
+
+.style-bubble {
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--x) * 1px);
+  top: calc(var(--y) * 1px);
+  width: calc(var(--size) * 1px);
+  height: calc(var(--size) * 1px);
+  padding: 2px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 29% 23%, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.12) 42%, transparent 64%),
+    rgb(var(--tone) / 0.31);
+  box-shadow:
+    0 11px 22px rgb(var(--tone) / 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    inset 0 -8px 14px rgb(var(--tone) / 0.08);
+  color: #000;
+  font-family: var(--font-en);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: 0.004em;
+  text-align: center;
+  cursor: pointer;
+  animation: drift-style var(--dur, 4.6s) ease-in-out var(--delay, 0s) infinite alternate;
+  transition: transform 430ms cubic-bezier(0.2, 0.75, 0.2, 1), box-shadow 320ms ease, background 320ms ease;
+  will-change: translate, scale;
+}
+.style-bubble > span { display: block; white-space: nowrap; }
+.style-bubble[data-compact="true"] { font-size: 12.2px; line-height: 0.96; }
+.style-bubble[data-tight="true"] { font-size: 11.2px; line-height: 1; }
+.style-bubble::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  z-index: -1;
+  border: 1px solid rgb(var(--tone) / 0.7);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+.style-bubble:hover {
+  z-index: 12;
+  transform: translateY(-4px) scale(1.09);
+  background:
+    radial-gradient(circle at 29% 23%, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.15) 43%, transparent 66%),
+    rgb(var(--tone) / 0.38);
+  box-shadow:
+    0 17px 31px rgb(var(--tone) / 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 0 0 3px rgba(255, 255, 255, 0.46);
+}
+.style-bubble.is-related {
+  box-shadow:
+    0 12px 24px rgb(var(--tone) / 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 0 0 2px rgba(255, 255, 255, 0.62);
+}
+.style-bubble.is-selected {
+  z-index: 14;
+  transform: translateY(-2px) scale(1.1);
+  background:
+    radial-gradient(circle at 29% 23%, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.18) 44%, transparent 67%),
+    rgb(var(--tone) / 0.41);
+  box-shadow:
+    0 19px 35px rgb(var(--tone) / 0.33),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 0 0 3px rgba(255, 255, 255, 0.8);
+}
+.style-bubble.is-selected::after { animation: halo 3.4s ease-in-out infinite; }
+.style-bubble.is-selected:hover { transform: translateY(-4px) scale(1.14); }
+
+
+
+.detail-panel {
+  --panel-tone: 231 201 111;
+  position: fixed;
+  top: 82px;
+  right: 18px;
+  z-index: 60;
+  width: 322px;
+  max-height: calc(100vh - 100px);
+  padding: 27px 25px 24px;
+  overflow: auto;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 32px;
+  background:
+    radial-gradient(circle at 90% 7%, rgb(var(--panel-tone) / 0.18), transparent 44%),
+    rgba(255, 252, 246, 0.87);
+  box-shadow:
+    0 28px 62px rgba(92, 73, 54, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(15px) saturate(1.05);
+  visibility: hidden;
+  opacity: 1;
+  pointer-events: none;
+  transform: translateX(calc(100% + 36px));
+  transition: transform 500ms cubic-bezier(0.2, 0.72, 0.2, 1), visibility 0s linear 500ms;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(94, 78, 62, 0.2) transparent;
+}
+.detail-panel.is-open { visibility: visible; opacity: 1; pointer-events: auto; transform: translateX(0); transition: transform 500ms cubic-bezier(0.2, 0.72, 0.2, 1), visibility 0s linear 0s; }
+.detail-close {
+  display: inline-flex;
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  color: #000;
+  font-family: var(--font-en);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+.detail-body.is-entering { animation: detail-in 420ms cubic-bezier(0.2, 0.72, 0.2, 1); }
+.detail-topline {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-right: 42px;
+}
+.detail-kicker { color: #000; font-family: var(--font-display); font-size: 13px; letter-spacing: 0.14em; }
+.detail-meta { color: #000; font-family: var(--font-en); font-size: 14px; font-style: italic; white-space: nowrap; }
+.detail-en { margin: 0; color: #000; font-family: var(--font-en); font-size: 39px; font-weight: 500; line-height: 0.95; letter-spacing: -0.012em; overflow-wrap: anywhere; }
+.detail-zh { margin: 7px 0 0; color: #000; font-family: var(--font-display); font-size: 20px; font-weight: 400; line-height: 1.35; letter-spacing: 0.08em; }
+.detail-path { margin: 10px 0 0; color: #000; font-family: var(--font-body); font-size: 12px; line-height: 1.65; }
+.detail-rule { height: 1px; margin: 18px 0; border: 0; background: linear-gradient(90deg, rgba(114, 96, 76, 0.18), rgba(114, 96, 76, 0.05)); }
+.detail-section-title { margin: 0 0 8px; color: #000; font-family: var(--font-display); font-size: 13px; font-weight: 400; letter-spacing: 0.12em; }
+.detail-desc { margin: 0; color: #000; font-family: var(--font-body); font-size: 15px; line-height: 1.82; }
+.related-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 3px; }
+.related-pill {
+  padding: 6px 12px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+  background: rgb(var(--panel-tone) / 0.16);
+  color: #000;
+  font-family: var(--font-en);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 240ms ease, background 240ms ease, box-shadow 240ms ease;
+}
+.related-pill:hover, .related-pill:focus-visible { transform: translateY(-2px); background: rgb(var(--panel-tone) / 0.24); box-shadow: 0 7px 14px rgb(var(--panel-tone) / 0.17); }
+.work-list { display: grid; gap: 10px; margin: 2px 0 0; padding: 0; list-style: none; }
+.work-item { display: grid; grid-template-columns: 8px minmax(0, 1fr); gap: 9px; align-items: start; }
+.work-dot { width: 6px; height: 6px; margin-top: 8px; border-radius: 50%; background: rgb(var(--panel-tone) / 0.8); box-shadow: 0 2px 5px rgb(var(--panel-tone) / 0.24); }
+.work-title { color: #000; font-family: var(--font-en), var(--font-body); font-size: 18px; font-weight: 500; line-height: 1.15; overflow-wrap: anywhere; }
+.work-artist { display: block; margin-top: 2px; color: #000; font-family: var(--font-body); font-size: 11px; line-height: 1.45; }
+.work-item--uncollected .work-dot { background: rgb(var(--panel-tone) / 0.4); box-shadow: none; }
+.work-item--uncollected .work-title { color: #000; }
+
+@keyframes drift-halo {
+  0%, 100% { translate: 0 0; scale: 1 1; }
+  50% { translate: var(--dx, 10px) var(--dy, 6px); scale: 1.025 0.987; }
+}
+@keyframes drift-subgenre {
+  0%, 100% { translate: 0 0; scale: 1 1; }
+  50% { translate: var(--dx, 5px) var(--dy, 3.5px); scale: 1.022 0.982; }
+}
+@keyframes drift-style {
+  0%, 100% { translate: 0 0; scale: 1 1; }
+  50% { translate: var(--dx, 3px) var(--dy, 2px); scale: 1.032 0.975; }
+}
+@keyframes halo {
+  0%, 100% { opacity: 0.2; transform: scale(0.96); }
+  50% { opacity: 0.68; transform: scale(1.08); }
+}
+@keyframes detail-in {
+  from { transform: translateY(8px); }
+  to { transform: translateY(0); }
+}
+
+
+@media (max-width: 1120px) {
+  .atlas-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 16px;
+  }
+  .atlas-header__side { align-items: flex-start; }
+  .top-original-link { position: absolute; top: 15px; right: 16px; }
+  .atlas-workspace { padding: 6px 14px 112px; }
+  .atlas-map {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 34px;
+    padding: 8px 0 28px;
+  }
+  .genre-group {
+    width: 100%;
+    padding: 18px 14px 24px;
+  }
+  .genre-group::before { inset: -8%; border-radius: 38px; }
+  .subgenre-list { gap: 24px 18px; }
+  .detail-panel {
+    top: auto;
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+    width: auto;
+    max-height: min(60vh, 620px);
+    padding: 26px 22px 22px;
+    border-radius: 28px;
+    transform: translateY(calc(100% + 28px));
+  }
+  .detail-panel.is-open { transform: translateY(0); }
+}
+
+@media (max-width: 560px) {
+  .atlas-header { padding-inline: 16px; }
+  .atlas-title { font-size: 33px; }
+  .atlas-title small { display: block; width: 100%; margin-left: 1px; font-size: 15px; }
+  .atlas-counts { font-size: 18px; }
+  .atlas-workspace { padding-inline: 10px; }
+  .genre-head { padding-inline: 2px; }
+  .genre-name { font-size: 31px; }
+  .subgenre-list { gap: 22px 16px; }
+  .subgenre-label { font-size: 13.5px; }
+  .detail-panel { right: 7px; bottom: 7px; left: 7px; max-height: 64vh; }
+  .detail-en { font-size: 35px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+  .style-bubble:hover,
+  .style-bubble.is-selected,
+  .style-bubble.is-selected:hover { transform: none; }
+}
+  </style>
+</head>
+<body>
+  <header class="atlas-header">
+    <div class="atlas-header__main">
+      <nav class="atlas-nav" aria-label="网站导航">
+        <a href="../index.html">唱片档案</a><span class="atlas-nav__sep">/</span>
+        <span aria-current="page">气泡地图</span>
+      </nav>
+      <h1 class="atlas-title">音乐风格词典 <small>Genre Atlas</small></h1>
+    </div>
+    <div class="atlas-header__side">
+      <a class="top-original-link" id="original-dictionary-link" href="index.html">在原版词典中查看 <span aria-hidden="true">↗</span></a>
+      <div class="atlas-counts" aria-label="词典统计">7 Genres<span class="dot">·</span>18 Subgenres<span class="dot">·</span>32 Styles</div>
+    </div>
+  </header>
+  <main class="atlas-workspace">
+<div class="atlas-map" id="atlas-world" role="group" aria-label="音乐风格三级气泡图">
+<section class="genre-group" data-genre="rock" data-genre-en="Rock" style="--tone:213 154 144;--title-size:34;--dur:6.50s;--delay:-0.00s;--dx:9.00px;--dy:5.30px;">
+<header class="genre-head"><h2 class="genre-name">Rock</h2><span class="genre-count">8 Styles</span></header><div class="subgenre-list">
+<article class="subgenre-unit" data-subgenre="art-experimental-rock" data-subgenre-en="Art &amp; Experimental Rock" aria-label="Art &amp; Experimental Rock" style="--unit-w:147.4;--dur:4.90s;--delay:-0.00s;--dx:4.80px;--dy:3.10px;">
+<div class="subgenre-label" aria-hidden="true"><span>Art &amp; Experimental</span><span>Rock</span></div>
+<div class="subgenre-bubble" style="--d:82">
+<button type="button" class="style-bubble" data-style="art-rock" data-subgenre="art-experimental-rock" data-genre="rock" aria-pressed="false" aria-label="art rock，艺术摇滚" style="--x:12;--y:12;--size:58;--dur:4.10s;--delay:-0.00s;--dx:2.80px;--dy:2.00px;"><span>art rock</span></button>
+</div></article>
+<article class="subgenre-unit" data-subgenre="alternative-indie-rock" data-subgenre-en="Alternative &amp; Indie Rock" aria-label="Alternative &amp; Indie Rock" style="--unit-w:183.18;--dur:5.32s;--delay:-0.63s;--dx:5.45px;--dy:3.65px;">
+<div class="subgenre-label" aria-hidden="true"><span>Alternative &amp; Indie</span><span>Rock</span></div>
+<div class="subgenre-bubble" style="--d:183.18">
+<button type="button" class="style-bubble" data-style="alternative-rock" data-subgenre="alternative-indie-rock" data-genre="rock" aria-pressed="false" aria-label="alternative rock，另类摇滚" data-compact="true" style="--x:107.02;--y:56.46;--size:64;--dur:4.44s;--delay:-0.37s;--dx:3.15px;--dy:2.25px;"><span>alternative</span><span>rock</span></button>
+<button type="button" class="style-bubble" data-style="indie-rock" data-subgenre="alternative-indie-rock" data-genre="rock" aria-pressed="false" aria-label="indie rock，独立摇滚" style="--x:59.88;--y:110.85;--size:60;--dur:4.78s;--delay:-0.74s;--dx:3.50px;--dy:2.50px;"><span>indie rock</span></button>
+<button type="button" class="style-bubble" data-style="post-punk" data-subgenre="alternative-indie-rock" data-genre="rock" aria-pressed="false" aria-label="post-punk，后朋克" style="--x:12.16;--y:56.62;--size:62;--dur:5.12s;--delay:-1.11s;--dx:2.80px;--dy:2.75px;"><span>post-punk</span></button>
+<button type="button" class="style-bubble" data-style="lo-fi" data-subgenre="alternative-indie-rock" data-genre="rock" aria-pressed="false" aria-label="lo-fi，低保真" style="--x:63.8;--y:12.33;--size:54;--dur:5.46s;--delay:-1.48s;--dx:3.15px;--dy:2.00px;"><span>lo-fi</span></button>
+</div></article>
+<article class="subgenre-unit" data-subgenre="blues-roots-rock" data-subgenre-en="Blues &amp; Roots Rock" aria-label="Blues &amp; Roots Rock" style="--unit-w:110.9;--dur:5.74s;--delay:-1.26s;--dx:6.10px;--dy:3.10px;">
+<div class="subgenre-label" aria-hidden="true"><span>Blues &amp; Roots</span><span>Rock</span></div>
+<div class="subgenre-bubble" style="--d:86">
+<button type="button" class="style-bubble" data-style="blues-rock" data-subgenre="blues-roots-rock" data-genre="rock" aria-pressed="false" aria-label="blues rock，蓝调摇滚" style="--x:12;--y:12;--size:62;--dur:5.80s;--delay:-1.85s;--dx:3.50px;--dy:2.25px;"><span>blues rock</span></button>
+</div></article>
+<article class="subgenre-unit" data-subgenre="pop-soft-rock" data-subgenre-en="Pop &amp; Soft Rock" aria-label="Pop &amp; Soft Rock" style="--unit-w:150;--dur:6.16s;--delay:-1.89s;--dx:4.80px;--dy:3.65px;">
+<div class="subgenre-label" aria-hidden="true"><span>Pop &amp; Soft</span><span>Rock</span></div>
+<div class="subgenre-bubble" style="--d:150">
+<button type="button" class="style-bubble" data-style="pop-rock" data-subgenre="pop-soft-rock" data-genre="rock" aria-pressed="false" aria-label="pop rock，流行摇滚" style="--x:12.74;--y:53.07;--size:58;--dur:4.10s;--delay:-2.22s;--dx:2.80px;--dy:2.50px;"><span>pop rock</span></button>
+<button type="button" class="style-bubble" data-style="soft-rock" data-subgenre="pop-soft-rock" data-genre="rock" aria-pressed="false" aria-label="soft rock，软摇滚" style="--x:79.26;--y:38.93;--size:58;--dur:4.44s;--delay:-2.59s;--dx:3.15px;--dy:2.75px;"><span>soft rock</span></button>
+</div></article>
+</div></section>
+<section class="genre-group" data-genre="pop" data-genre-en="Pop" style="--tone:231 201 111;--title-size:35;--dur:7.02s;--delay:-0.83s;--dx:10.35px;--dy:6.45px;">
+<header class="genre-head"><h2 class="genre-name">Pop</h2><span class="genre-count">10 Styles</span></header><div class="subgenre-list">
+<article class="subgenre-unit" data-subgenre="synth-electronic-pop" data-subgenre-en="Synth &amp; Electronic Pop" aria-label="Synth &amp; Electronic Pop" style="--unit-w:176.43;--dur:6.58s;--delay:-2.52s;--dx:5.45px;--dy:3.10px;">
+<div class="subgenre-label" aria-hidden="true"><span>Synth &amp; Electronic</span><span>Pop</span></div>
+<div class="subgenre-bubble" style="--d:176.43">
+<button type="button" class="style-bubble" data-style="synth-pop" data-subgenre="synth-electronic-pop" data-genre="pop" aria-pressed="false" aria-label="synth-pop，合成器流行" style="--x:88.49;--y:58.13;--size:60;--dur:4.78s;--delay:-2.96s;--dx:3.50px;--dy:2.00px;"><span>synth-pop</span></button>
+<button type="button" class="style-bubble" data-style="electro-pop" data-subgenre="synth-electronic-pop" data-genre="pop" aria-pressed="false" aria-label="electro-pop，电子流行" style="--x:28;--y:93.13;--size:60;--dur:5.12s;--delay:-3.33s;--dx:2.80px;--dy:2.25px;"><span>electro-</span><span>pop</span></button>
+<button type="button" class="style-bubble" data-style="new-wave" data-subgenre="synth-electronic-pop" data-genre="pop" aria-pressed="false" aria-label="new wave，新浪潮" style="--x:27.94;--y:23.3;--size:60;--dur:5.46s;--delay:-3.70s;--dx:3.15px;--dy:2.50px;"><span>new wave</span></button>
+</div></article>
+<article class="subgenre-unit" data-subgenre="dream-jangle-pop" data-subgenre-en="Dream &amp; Jangle Pop" aria-label="Dream &amp; Jangle Pop" style="--unit-w:160;--dur:4.90s;--delay:-3.15s;--dx:6.10px;--dy:3.65px;">
+<div class="subgenre-label" aria-hidden="true"><span>Dream &amp; Jangle</span><span>Pop</span></div>
+<div class="subgenre-bubble" style="--d:160">
+<button type="button" class="style-bubble" data-style="dream-pop" data-subgenre="dream-jangle-pop" data-genre="pop" aria-pressed="false" aria-label="dream pop，梦幻流行" style="--x:12;--y:49;--size:62;--dur:5.80s;--delay:-0.17s;--dx:3.50px;--dy:2.75px;"><span>dream pop</span></button>
+<button type="button" class="style-bubble" data-style="jangle-pop" data-subgenre="dream-jangle-pop" data-genre="pop" aria-pressed="false" aria-label="jangle pop，清脆吉他流行" style="--x:84;--y:48;--size:64;--dur:4.10s;--delay:-0.54s;--dx:2.80px;--dy:2.00px;"><span>jangle pop</span></button>
+</div></article>
+<article class="subgenre-unit" data-subgenre="art-chamber-pop" data-subgenre-en="Art &amp; Chamber Pop" aria-label="Art &amp; Chamber Pop" style="--unit-w:180.26;--dur:5.32s;--delay:-3.78s;--dx:4.80px;--dy:3.10px;">
+<div class="subgenre-label" aria-hidden="true"><span>Art &amp; Chamber</span><span>Pop</span></div>
+<div class="subgenre-bubble" style="--d:180.26">
+<button type="button" class="style-bubble" data-style="art-pop" data-subgenre="art-chamber-pop" data-genre="pop" aria-pressed="false" aria-label="art pop，艺术流行" style="--x:93.8;--y:62.1;--size:56;--dur:4.44s;--delay:-0.91s;--dx:3.15px;--dy:2.25px;"><span>art pop</span></button>
+<button type="button" class="style-bubble" data-style="chamber-pop" data-subgenre="art-chamber-pop" data-genre="pop" aria-pressed="false" aria-label="chamber pop，室内流行" style="--x:30.47;--y:95.04;--size:64;--dur:4.78s;--delay:-1.28s;--dx:3.50px;--dy:2.50px;"><span>chamber</span><span>pop</span></button>
+<button type="button" class="style-bubble" data-style="baroque-pop" data-subgenre="art-chamber-pop" data-genre="pop" aria-pressed="false" aria-label="baroque pop，巴洛克流行" style="--x:30.46;--y:21.22;--size:64;--dur:5.12s;--delay:-1.65s;--dx:2.80px;--dy:2.75px;"><span>baroque</span><span>pop</span></button>
+</div></article>
+<article class="subgenre-unit" data-subgenre="progressive-pop" data-subgenre-en="Progressive Pop" aria-label="Progressive Pop" style="--unit-w:96.3;--dur:5.74s;--delay:-0.21s;--dx:5.45px;--dy:3.65px;">
+<div class="subgenre-label" aria-hidden="true"><span>Progressive</span><span>Pop</span></div>
+<div class="subgenre-bubble" style="--d:84">
+<button type="button" class="style-bubble" data-style="prog-pop" data-subgenre="progressive-pop" data-genre="pop" aria-pressed="false" aria-label="prog-pop，前卫流行" style="--x:12;--y:12;--size:60;--dur:5.46s;--delay:-2.02s;--dx:3.15px;--dy:2.00px;"><span>prog-pop</span></button>
+</div></article>
+<article class="subgenre-unit" data-subgenre="chanson-song-tradition" data-subgenre-en="Chanson &amp; Song Tradition" aria-label="Chanson &amp; Song Tradition" style="--unit-w:118.2;--dur:6.16s;--delay:-0.84s;--dx:6.10px;--dy:3.10px;">
+<div class="subgenre-label" aria-hidden="true"><span>Chanson &amp; Song</span><span>Tradition</span></div>
+<div class="subgenre-bubble" style="--d:88">
+<button type="button" class="style-bubble" data-style="quebec-chanson" data-subgenre="chanson-song-tradition" data-genre="pop" aria-pressed="false" aria-label="Québec chanson，魁北克香颂" style="--x:12;--y:12;--size:64;--dur:5.80s;--delay:-2.39s;--dx:3.50px;--dy:2.25px;"><span>Québec</span><span>chanson</span></button>
+</div></article>
+</div></section>
+<section class="genre-group" data-genre="r-b-soul" data-genre-en="R&amp;B / Soul" style="--tone:216 156 118;--title-size:28;--dur:7.54s;--delay:-1.66s;--dx:11.70px;--dy:5.30px;">
+<header class="genre-head"><h2 class="genre-name">R&amp;B / Soul</h2><span class="genre-count">5 Styles</span></header><div class="subgenre-list">
+<article class="subgenre-unit" data-subgenre="soul-blue-eyed-soul" data-subgenre-en="Soul &amp; Blue-Eyed Soul" aria-label="Soul &amp; Blue-Eyed Soul" style="--unit-w:152;--dur:6.58s;--delay:-1.47s;--dx:4.80px;--dy:3.65px;">
+<div class="subgenre-label" aria-hidden="true"><span>Soul &amp; Blue-Eyed</span><span>Soul</span></div>
+<div class="subgenre-bubble" style="--d:152">
+<button type="button" class="style-bubble" data-style="blue-eyed-soul" data-subgenre="soul-blue-eyed-soul" data-genre="r-b-soul" aria-pressed="false" aria-label="blue-eyed soul，蓝眼灵魂乐" data-compact="true" style="--x:12;--y:43;--size:66;--dur:4.10s;--delay:-2.76s;--dx:2.80px;--dy:2.50px;"><span>blue-eyed</span><span>soul</span></button>
+<button type="button" class="style-bubble" data-style="soul" data-subgenre="soul-blue-eyed-soul" data-genre="r-b-soul" aria-pressed="false" aria-label="soul，灵魂乐" style="--x:88;--y:50;--size:52;--dur:4.44s;--delay:-3.13s;--dx:3.15px;--dy:2.75px;"><span>soul</span></button>
+</div></article>
+<article class="subgenre-unit" data-subgenre="rhythm-blues" data-subgenre-en="Rhythm &amp; Blues" aria-label="Rhythm &amp; Blues" style="--unit-w:76;--dur:4.90s;--delay:-2.10s;--dx:5.45px;--dy:3.10px;">
+<div class="subgenre-label" aria-hidden="true"><span>Rhythm &amp;</span><span>Blues</span></div>
+<div class="subgenre-bubble" style="--d:76">
+<button type="button" class="style-bubble" data-style="r-b" data-subgenre="rhythm-blues" data-genre="r-b-soul" aria-pressed="false" aria-label="R&amp;B，节奏布鲁斯" style="--x:12;--y:12;--size:52;--dur:4.78s;--delay:-3.50s;--dx:3.50px;--dy:2.00px;"><span>R&amp;B</span></button>
+</div></article>
+<article class="subgenre-unit" data-subgenre="disco-funk" data-subgenre-en="Disco &amp; Funk" aria-label="Disco &amp; Funk" style="--unit-w:142;--dur:5.32s;--delay:-2.73s;--dx:6.10px;--dy:3.65px;">
+<div class="subgenre-label" aria-hidden="true"><span>Disco &amp;</span><span>Funk</span></div>
+<div class="subgenre-bubble" style="--d:142">
+<button type="button" class="style-bubble" data-style="disco" data-subgenre="disco-funk" data-genre="r-b-soul" aria-pressed="false" aria-label="disco，迪斯科" style="--x:12.7;--y:50.65;--size:54;--dur:5.12s;--delay:-3.87s;--dx:2.80px;--dy:2.25px;"><span>disco</span></button>
+<button type="button" class="style-bubble" data-style="funk" data-subgenre="disco-funk" data-genre="r-b-soul" aria-pressed="false" aria-label="funk，放克" style="--x:75.3;--y:37.35;--size:54;--dur:5.46s;--delay:-0.34s;--dx:3.15px;--dy:2.50px;"><span>funk</span></button>
+</div></article>
+</div></section>
+<section class="genre-group" data-genre="electronic" data-genre-en="Electronic" style="--tone:168 182 223;--title-size:28;--dur:8.06s;--delay:-2.49s;--dx:9.00px;--dy:6.45px;">
+<header class="genre-head"><h2 class="genre-name">Electronic</h2><span class="genre-count">2 Styles</span></header><div class="subgenre-list">
+<article class="subgenre-unit" data-subgenre="house-club" data-subgenre-en="House &amp; Club" aria-label="House &amp; Club" style="--unit-w:80;--dur:5.74s;--delay:-3.36s;--dx:4.80px;--dy:3.10px;">
+<div class="subgenre-label" aria-hidden="true"><span>House &amp;</span><span>Club</span></div>
+<div class="subgenre-bubble" style="--d:80">
+<button type="button" class="style-bubble" data-style="house" data-subgenre="house-club" data-genre="electronic" aria-pressed="false" aria-label="house，浩室" style="--x:12;--y:12;--size:56;--dur:5.80s;--delay:-0.71s;--dx:3.50px;--dy:2.75px;"><span>house</span></button>
+</div></article>
+<article class="subgenre-unit" data-subgenre="ambient-experimental" data-subgenre-en="Ambient &amp; Experimental" aria-label="Ambient &amp; Experimental" style="--unit-w:103.6;--dur:6.16s;--delay:-3.99s;--dx:5.45px;--dy:3.65px;">
+<div class="subgenre-label" aria-hidden="true"><span>Ambient &amp;</span><span>Experimental</span></div>
+<div class="subgenre-bubble" style="--d:82">
+<button type="button" class="style-bubble" data-style="ambient" data-subgenre="ambient-experimental" data-genre="electronic" aria-pressed="false" aria-label="ambient，氛围音乐" style="--x:12;--y:12;--size:58;--dur:4.10s;--delay:-1.08s;--dx:2.80px;--dy:2.00px;"><span>ambient</span></button>
+</div></article>
+</div></section>
+<section class="genre-group" data-genre="jazz" data-genre-en="Jazz" style="--tone:174 136 173;--title-size:30;--dur:6.50s;--delay:-3.32s;--dx:10.35px;--dy:5.30px;">
+<header class="genre-head"><h2 class="genre-name">Jazz</h2><span class="genre-count">2 Styles</span></header><div class="subgenre-list">
+<article class="subgenre-unit" data-subgenre="fusion-electronic-jazz" data-subgenre-en="Fusion &amp; Electronic Jazz" aria-label="Fusion &amp; Electronic Jazz" style="--unit-w:160;--dur:6.58s;--delay:-0.42s;--dx:6.10px;--dy:3.10px;">
+<div class="subgenre-label" aria-hidden="true"><span>Fusion &amp; Electronic</span><span>Jazz</span></div>
+<div class="subgenre-bubble" style="--d:160">
+<button type="button" class="style-bubble" data-style="jazz-fusion" data-subgenre="fusion-electronic-jazz" data-genre="jazz" aria-pressed="false" aria-label="jazz fusion，融合爵士" style="--x:12;--y:49;--size:62;--dur:4.44s;--delay:-1.45s;--dx:3.15px;--dy:2.25px;"><span>jazz</span><span>fusion</span></button>
+<button type="button" class="style-bubble" data-style="electro-jazz-funk" data-subgenre="fusion-electronic-jazz" data-genre="jazz" aria-pressed="false" aria-label="electro-jazz-funk，电子爵士放克" data-compact="true" style="--x:84;--y:48;--size:64;--dur:4.78s;--delay:-1.82s;--dx:3.50px;--dy:2.50px;"><span>electro-</span><span>jazz-funk</span></button>
+</div></article>
+</div></section>
+<section class="genre-group" data-genre="folk" data-genre-en="Folk" style="--tone:158 183 143;--title-size:30;--dur:7.02s;--delay:-0.05s;--dx:11.70px;--dy:6.45px;">
+<header class="genre-head"><h2 class="genre-name">Folk</h2><span class="genre-count">1 Styles</span></header><div class="subgenre-list">
+<article class="subgenre-unit" data-subgenre="contemporary-indie-folk" data-subgenre-en="Contemporary &amp; Indie Folk" aria-label="Contemporary &amp; Indie Folk" style="--unit-w:118.2;--dur:4.90s;--delay:-1.05s;--dx:4.80px;--dy:3.65px;">
+<div class="subgenre-label" aria-hidden="true"><span>Contemporary &amp;</span><span>Indie Folk</span></div>
+<div class="subgenre-bubble" style="--d:86">
+<button type="button" class="style-bubble" data-style="indie-folk" data-subgenre="contemporary-indie-folk" data-genre="folk" aria-pressed="false" aria-label="indie folk，独立民谣" style="--x:12;--y:12;--size:62;--dur:5.12s;--delay:-2.19s;--dx:2.80px;--dy:2.75px;"><span>indie folk</span></button>
+</div></article>
+</div></section>
+<section class="genre-group" data-genre="classical" data-genre-en="Classical" style="--tone:152 179 198;--title-size:29;--dur:7.54s;--delay:-0.88s;--dx:9.00px;--dy:5.30px;">
+<header class="genre-head"><h2 class="genre-name">Classical</h2><span class="genre-count">4 Styles</span></header><div class="subgenre-list">
+<article class="subgenre-unit" data-subgenre="vocal-choral" data-subgenre-en="Vocal &amp; Choral" aria-label="Vocal &amp; Choral" style="--unit-w:86;--dur:5.32s;--delay:-1.68s;--dx:5.45px;--dy:3.10px;">
+<div class="subgenre-label" aria-hidden="true"><span>Vocal &amp;</span><span>Choral</span></div>
+<div class="subgenre-bubble" style="--d:86">
+<button type="button" class="style-bubble" data-style="choral-music" data-subgenre="vocal-choral" data-genre="classical" aria-pressed="false" aria-label="choral music，合唱音乐" style="--x:12;--y:12;--size:62;--dur:5.46s;--delay:-2.56s;--dx:3.15px;--dy:2.00px;"><span>choral</span><span>music</span></button>
+</div></article>
+<article class="subgenre-unit" data-subgenre="solo-chamber" data-subgenre-en="Solo &amp; Chamber" aria-label="Solo &amp; Chamber" style="--unit-w:197.42;--dur:5.74s;--delay:-2.31s;--dx:6.10px;--dy:3.65px;">
+<div class="subgenre-label" aria-hidden="true"><span>Solo &amp;</span><span>Chamber</span></div>
+<div class="subgenre-bubble" style="--d:197.42">
+<button type="button" class="style-bubble" data-style="solo-piano" data-subgenre="solo-chamber" data-genre="classical" aria-pressed="false" aria-label="solo piano，钢琴独奏" style="--x:104.66;--y:64.09;--size:60;--dur:5.80s;--delay:-2.93s;--dx:3.50px;--dy:2.25px;"><span>solo</span><span>piano</span></button>
+<button type="button" class="style-bubble" data-style="contemporary-instrumental" data-subgenre="solo-chamber" data-genre="classical" aria-pressed="false" aria-label="contemporary instrumental，当代器乐" data-tight="true" style="--x:32.77;--y:100.61;--size:76;--dur:4.10s;--delay:-3.30s;--dx:2.80px;--dy:2.50px;"><span>contemporary</span><span>instrumental</span></button>
+<button type="button" class="style-bubble" data-style="minimalism" data-subgenre="solo-chamber" data-genre="classical" aria-pressed="false" aria-label="minimalism，极简主义" data-compact="true" style="--x:35.33;--y:20.81;--size:70;--dur:4.44s;--delay:-3.67s;--dx:3.15px;--dy:2.75px;"><span>minimalism</span></button>
+</div></article>
+</div></section>
+</div>
+    <aside class="detail-panel" id="detail-panel" aria-label="风格词条详情" aria-hidden="true">
+      <button class="detail-close" id="detail-close" type="button" aria-label="关闭详情">×</button>
+      <div class="detail-body" id="detail-body" aria-live="polite"></div>
+    </aside>
+  </main>
+  <script type="application/json" id="dictionary-data">[{"id":"rock","en":"Rock","zh":"摇滚","hex":"#D59A90","rgb":"213 154 144","x":522,"y":10,"w":498,"h":350,"file":"摇滚.html","shape":"46% 54% 49% 51% / 49% 45% 55% 51%","subgenres":[{"id":"art-experimental-rock","en":"Art & Experimental Rock","zh":"艺术与实验摇滚","styles":[{"id":"art-rock","en":"art rock","zh":"艺术摇滚","description":"以摇滚乐队编制为基础，吸收实验结构、概念化写作与其他艺术语汇。歌曲可以保留明显的副歌，也会用段落转折、音色拼贴和叙事框架扩大作品规模。","worksTotal":20,"lines":["art rock"],"size":58,"compact":false,"tight":false,"href":"摇滚.html#art-rock","collected":[{"title":"Neighborhood #3 (Power Out)","artist":"Arcade Fire"},{"title":"maggots for brains","artist":"Olivia Rodrigo"},{"title":"Time","artist":"Pink Floyd"},{"title":"Money","artist":"Pink Floyd"},{"title":"Neighborhood #2 (Laika)","artist":"Arcade Fire"},{"title":"Neighborhood #4 (7 Kettles)","artist":"Arcade Fire"},{"title":"Airbag","artist":"Radiohead"},{"title":"Subterranean Homesick Alien","artist":"Radiohead"},{"title":"Exit Music (For a Film)","artist":"Radiohead"},{"title":"Fitter Happier","artist":"Radiohead"},{"title":"Climbing Up the Walls","artist":"Radiohead"},{"title":"Speak to Me","artist":"Pink Floyd"},{"title":"Breathe (In the Air)","artist":"Pink Floyd"},{"title":"On the Run","artist":"Pink Floyd"},{"title":"The Great Gig in the Sky","artist":"Pink Floyd"},{"title":"Us and Them","artist":"Pink Floyd"},{"title":"Any Colour You Like","artist":"Pink Floyd"},{"title":"Brain Damage","artist":"Pink Floyd"},{"title":"Eclipse","artist":"Pink Floyd"},{"title":"Kaleidoscope","artist":"Coldplay"}],"uncollected":[{"title":"Bohemian Rhapsody","artist":"Queen"},{"title":"Heroes","artist":"David Bowie"}],"uncollectedTotal":2}]},{"id":"alternative-indie-rock","en":"Alternative & Indie Rock","zh":"另类与独立摇滚","styles":[{"id":"alternative-rock","en":"alternative rock","zh":"另类摇滚","description":"以吉他、贝斯和鼓的现场合奏为基础，吸收噪音、电子纹理、实验结构和更复杂的歌曲结构。它保留摇滚乐队的冲击力，也允许旋律、动态和声音空间不断变形。","worksTotal":19,"lines":["alternative","rock"],"size":68,"compact":true,"tight":false,"href":"摇滚.html#alternative-rock","collected":[{"title":"Paranoid Android","artist":"Radiohead"},{"title":"Karma Police","artist":"Radiohead"},{"title":"No Surprises","artist":"Radiohead"},{"title":"Airbag","artist":"Radiohead"},{"title":"Subterranean Homesick Alien","artist":"Radiohead"},{"title":"Exit Music (For a Film)","artist":"Radiohead"},{"title":"Let Down","artist":"Radiohead"},{"title":"Electioneering","artist":"Radiohead"},{"title":"Climbing Up the Walls","artist":"Radiohead"},{"title":"Lucky","artist":"Radiohead"},{"title":"The Tourist","artist":"Radiohead"},{"title":"SKINNY","artist":"Billie Eilish"},{"title":"BLUE","artist":"Billie Eilish"},{"title":"A Head Full of Dreams","artist":"Coldplay"},{"title":"Birds","artist":"Coldplay"},{"title":"Fun","artist":"Coldplay"},{"title":"Army of One","artist":"Coldplay"},{"title":"Amazing Day","artist":"Coldplay"},{"title":"Up&Up","artist":"Coldplay"}],"uncollected":[{"title":"Smells Like Teen Spirit","artist":"Nirvana"},{"title":"Losing My Religion","artist":"R.E.M."},{"title":"Zombie","artist":"The Cranberries"}],"uncollectedTotal":3},{"id":"indie-rock","en":"indie rock","zh":"独立摇滚","description":"以吉他、贝斯、鼓的现场合奏为主体，保留独立制作的空间和乐队互动。编曲通常围绕歌曲结构展开，允许颗粒感、松散衔接和较为直接的演唱。","worksTotal":4,"lines":["indie rock"],"size":62,"compact":false,"tight":false,"href":"摇滚.html#indie-rock","collected":[{"title":"u + me = <3","artist":"Olivia Rodrigo"},{"title":"my way","artist":"Olivia Rodrigo"},{"title":"cigarette smoke","artist":"Olivia Rodrigo"},{"title":"begged","artist":"Olivia Rodrigo"}],"uncollected":[{"title":"Mr. Brightside","artist":"The Killers"},{"title":"Do I Wanna Know?","artist":"Arctic Monkeys"},{"title":"Last Nite","artist":"The Strokes"}],"uncollectedTotal":3},{"id":"post-punk","en":"post-punk","zh":"后朋克","description":"强调紧凑节奏、棱角分明的吉他和贝斯、克制音色与不安定的空间。旋律可以清楚，整体听感保持警觉和推进感。","worksTotal":5,"lines":["post-punk"],"size":64,"compact":false,"tight":false,"href":"摇滚.html#post-punk","collected":[{"title":"Neighborhood #3 (Power Out)","artist":"Arcade Fire"},{"title":"maggots for brains","artist":"Olivia Rodrigo"},{"title":"the cure","artist":"Olivia Rodrigo"},{"title":"expectations","artist":"Olivia Rodrigo"},{"title":"Neighborhood #2 (Laika)","artist":"Arcade Fire"}],"uncollected":[{"title":"Love Will Tear Us Apart","artist":"Joy Division"},{"title":"This Charming Man","artist":"The Smiths"},{"title":"A Forest","artist":"The Cure"}],"uncollectedTotal":3},{"id":"lo-fi","en":"lo-fi","zh":"低保真","description":"以有意保留设备底噪、空间声、近距低音量演唱与未修饰的录音瑕疵为特征，让家庭录音、有限设备与环境声成为作品质感的一部分。","worksTotal":5,"lines":["lo-fi"],"size":54,"compact":false,"tight":false,"href":"摇滚.html#lo-fi","collected":[{"title":"No Shade in the Shadow of the Cross","artist":"Sufjan Stevens"},{"title":"Carrie & Lowell","artist":"Sufjan Stevens"},{"title":"Blue Bucket of Gold","artist":"Sufjan Stevens"},{"title":"All of Me Wants All of You","artist":"Sufjan Stevens"},{"title":"Drawn to the Blood","artist":"Sufjan Stevens"}],"uncollected":[{"title":"In the Aeroplane Over the Sea","artist":"Neutral Milk Hotel"},{"title":"My Kind of Woman","artist":"Mac DeMarco"}],"uncollectedTotal":2}]},{"id":"blues-roots-rock","en":"Blues & Roots Rock","zh":"蓝调与根源摇滚","styles":[{"id":"blues-rock","en":"blues rock","zh":"蓝调摇滚","description":"以蓝调音阶、推弦和呼应式乐句为根基，配合摇滚鼓组与电吉他音色。编曲保留即兴空间，也强调清晰的主唱与律动。","worksTotal":10,"lines":["blues rock"],"size":64,"compact":false,"tight":false,"href":"摇滚.html#blues-rock","collected":[{"title":"Gravity","artist":"John Mayer"},{"title":"Slow Dancing in a Burning Room","artist":"John Mayer"},{"title":"Vultures","artist":"John Mayer"},{"title":"Belief","artist":"John Mayer"},{"title":"Bold as Love","artist":"John Mayer"},{"title":"无菇朋友","artist":"方大同"},{"title":"Over","artist":"方大同"},{"title":"The Chain","artist":"Fleetwood Mac"},{"title":"Oh Daddy","artist":"Fleetwood Mac"},{"title":"Gold Dust Woman","artist":"Fleetwood Mac"}],"uncollected":[{"title":"Crossroads","artist":"Cream"},{"title":"Pride and Joy","artist":"Stevie Ray Vaughan and Double Trouble"}],"uncollectedTotal":2}]},{"id":"pop-soft-rock","en":"Pop & Soft Rock","zh":"流行与软摇滚","styles":[{"id":"pop-rock","en":"pop rock","zh":"流行摇滚","description":"用清晰旋律、可唱的副歌与摇滚乐队编制搭建歌曲，制作上保留吉他、贝斯、鼓的现场质感，同时强化流行歌曲的段落和记忆点。","worksTotal":50,"lines":["pop rock"],"size":60,"compact":false,"tight":false,"href":"摇滚.html#pop-rock","collected":[{"title":"Waiting on the World to Change","artist":"John Mayer"},{"title":"Dreaming with a Broken Heart","artist":"John Mayer"},{"title":"The Heart of Life","artist":"John Mayer"},{"title":"Belief","artist":"John Mayer"},{"title":"Stop This Train","artist":"John Mayer"},{"title":"In Repair","artist":"John Mayer"},{"title":"花も騒めく","artist":"ヨルシカ"},{"title":"ポスト春","artist":"ヨルシカ"},{"title":"太陽","artist":"ヨルシカ"},{"title":"晴る","artist":"ヨルシカ"},{"title":"修羅","artist":"ヨルシカ"},{"title":"ヒッチコック (Re-Recording)","artist":"ヨルシカ"},{"title":"Let's Go Crazy","artist":"Prince"},{"title":"Take Me with U","artist":"Prince"},{"title":"Computer Blue","artist":"Prince"},{"title":"Darling Nikki","artist":"Prince"},{"title":"Baby I'm a Star","artist":"Prince"},{"title":"Purple Rain","artist":"Prince"},{"title":"情胜策略","artist":"方大同"},{"title":"无菇朋友","artist":"方大同"},{"title":"自以为（feat. 徐佳莹）","artist":"方大同"},{"title":"Second Hand News","artist":"Fleetwood Mac"},{"title":"Dreams","artist":"Fleetwood Mac"},{"title":"Don't Stop","artist":"Fleetwood Mac"},{"title":"Go Your Own Way","artist":"Fleetwood Mac"},{"title":"The Chain","artist":"Fleetwood Mac"},{"title":"You Make Loving Fun","artist":"Fleetwood Mac"},{"title":"I Don't Want to Know","artist":"Fleetwood Mac"},{"title":"feelslikeimfallinginlove","artist":"Coldplay"},{"title":"WE PRAY","artist":"Coldplay"},{"title":"GOOD FEELiNGS","artist":"Coldplay"},{"title":"iAAM","artist":"Coldplay"},{"title":"A Head Full of Dreams","artist":"Coldplay"},{"title":"Birds","artist":"Coldplay"},{"title":"Everglow","artist":"Coldplay"},{"title":"Adventure of a Lifetime","artist":"Coldplay"},{"title":"Fun","artist":"Coldplay"},{"title":"Army of One","artist":"Coldplay"},{"title":"Amazing Day","artist":"Coldplay"},{"title":"Up&Up","artist":"Coldplay"},{"title":"万一对了呢","artist":"ChiliChill乐团"},{"title":"逃","artist":"ChiliChill乐团"},{"title":"我的悲伤是水做的（作者版）","artist":"ChiliChill乐团"},{"title":"橙子汽水","artist":"ChiliChill乐团"},{"title":"饿魔少女（Emo Girl）","artist":"ChiliChill乐团"},{"title":"入秋的第一场雨真让人矫情","artist":"ChiliChill乐团"},{"title":"社畜少女","artist":"ChiliChill乐团"},{"title":"恋爱困难少男","artist":"ChiliChill乐团"},{"title":"难过233秒","artist":"ChiliChill乐团"},{"title":"双人船","artist":"ChiliChill乐团"}],"uncollected":[{"title":"Don't Look Back in Anger","artist":"Oasis"},{"title":"Every Breath You Take","artist":"The Police"},{"title":"Since U Been Gone","artist":"Kelly Clarkson"}],"uncollectedTotal":3},{"id":"soft-rock","en":"soft rock","zh":"软摇滚","description":"以柔和音色、舒缓节奏和清晰旋律为主，常用原声吉他、钢琴与克制鼓组，让摇滚编制呈现温暖、亲近的听感。","worksTotal":18,"lines":["soft rock"],"size":60,"compact":false,"tight":false,"href":"摇滚.html#soft-rock","collected":[{"title":"The Heart of Life","artist":"John Mayer"},{"title":"Dreaming with a Broken Heart","artist":"John Mayer"},{"title":"Stop This Train","artist":"John Mayer"},{"title":"In Repair","artist":"John Mayer"},{"title":"The Game of Love","artist":"Daft Punk"},{"title":"Instant Crush","artist":"Daft Punk"},{"title":"Fragments of Time","artist":"Daft Punk"},{"title":"Dreams","artist":"Fleetwood Mac"},{"title":"Never Going Back Again","artist":"Fleetwood Mac"},{"title":"Songbird","artist":"Fleetwood Mac"},{"title":"You Make Loving Fun","artist":"Fleetwood Mac"},{"title":"Oh Daddy","artist":"Fleetwood Mac"},{"title":"Gold Dust Woman","artist":"Fleetwood Mac"},{"title":"Out of Time","artist":"The Weeknd"},{"title":"Here We Go… Again（feat. Tyler, the Creator）","artist":"The Weeknd"},{"title":"Best Friends","artist":"The Weeknd"},{"title":"Less Than Zero","artist":"The Weeknd"},{"title":"Phantom Regret by Jim","artist":"The Weeknd"}],"uncollected":[{"title":"I Can't Tell You Why","artist":"Eagles"},{"title":"Sailing","artist":"Christopher Cross"}],"uncollectedTotal":2}]}]},{"id":"pop","en":"Pop","zh":"流行","hex":"#E7C96F","rgb":"231 201 111","x":0,"y":6,"w":508,"h":350,"file":"流行.html","shape":"49% 51% 46% 54% / 47% 53% 47% 53%","subgenres":[{"id":"synth-electronic-pop","en":"Synth & Electronic Pop","zh":"合成器与电子流行","styles":[{"id":"synth-pop","en":"synth-pop","zh":"合成器流行","description":"以合成器、鼓机编程和清晰副歌为核心，电子音色与人声旋律直接咬合。它既能服务舞曲，也能在慢速段落制造冷色空间。","worksTotal":37,"lines":["synth-pop"],"size":62,"compact":false,"tight":false,"href":"流行.html#synth-pop","collected":[{"title":"drop dead","artist":"Olivia Rodrigo"},{"title":"maggots for brains","artist":"Olivia Rodrigo"},{"title":"expectations","artist":"Olivia Rodrigo"},{"title":"stupid song","artist":"Olivia Rodrigo"},{"title":"L’AMOUR DE MA VIE","artist":"Billie Eilish"},{"title":"THE DINER","artist":"Billie Eilish"},{"title":"The Game of Love","artist":"Daft Punk"},{"title":"Instant Crush","artist":"Daft Punk"},{"title":"Fragments of Time","artist":"Daft Punk"},{"title":"Take Me with U","artist":"Prince"},{"title":"When Doves Cry","artist":"Prince"},{"title":"I Would Die 4 U","artist":"Prince"},{"title":"MOON MUSiC","artist":"Coldplay"},{"title":"feelslikeimfallinginlove","artist":"Coldplay"},{"title":"GOOD FEELiNGS","artist":"Coldplay"},{"title":"🌈","artist":"Coldplay"},{"title":"AETERNA","artist":"Coldplay"},{"title":"Dawn FM","artist":"The Weeknd"},{"title":"Gasoline","artist":"The Weeknd"},{"title":"How Do I Make You Love Me?","artist":"The Weeknd"},{"title":"Take My Breath","artist":"The Weeknd"},{"title":"Sacrifice","artist":"The Weeknd"},{"title":"Out of Time","artist":"The Weeknd"},{"title":"Is There Someone Else?","artist":"The Weeknd"},{"title":"Starry Eyes","artist":"The Weeknd"},{"title":"Every Angel Is Terrifying","artist":"The Weeknd"},{"title":"Don’t Break My Heart","artist":"The Weeknd"},{"title":"Less Than Zero","artist":"The Weeknd"},{"title":"A Head Full of Dreams","artist":"Coldplay"},{"title":"Hymn for the Weekend","artist":"Coldplay"},{"title":"Adventure of a Lifetime","artist":"Coldplay"},{"title":"Army of One","artist":"Coldplay"},{"title":"Up&Up","artist":"Coldplay"},{"title":"J'adore Venise","artist":"Loredana Bertè"},{"title":"Lady Lady Lady","artist":"Giorgio Moroder & Joe Esposito"},{"title":"Words","artist":"F. R. David"},{"title":"È la vita","artist":"Marco Armani"}],"uncollected":[{"title":"Sweet Dreams (Are Made of This)","artist":"Eurythmics"},{"title":"Just Can't Get Enough","artist":"Depeche Mode"},{"title":"Take on Me","artist":"a-ha"}],"uncollectedTotal":3},{"id":"electro-pop","en":"electro-pop","zh":"电子流行","description":"以电子节拍、合成器音色和可唱的旋律为核心，制作上强调低频、颗粒、空间和段落之间的音色变化。它可以把舞曲的推进感与私人化的低声演唱放在同一首歌里。","worksTotal":32,"lines":["electro-","pop"],"size":64,"compact":false,"tight":false,"href":"流行.html#electro-pop","collected":[{"title":"LUNCH","artist":"Billie Eilish"},{"title":"BIRDS OF A FEATHER","artist":"Billie Eilish"},{"title":"L’AMOUR DE MA VIE","artist":"Billie Eilish"},{"title":"THE DINER","artist":"Billie Eilish"},{"title":"BITTERSUITE","artist":"Billie Eilish"},{"title":"Within","artist":"Daft Punk"},{"title":"Motherboard","artist":"Daft Punk"},{"title":"🌈","artist":"Coldplay"},{"title":"AETERNA","artist":"Coldplay"},{"title":"Dawn FM","artist":"The Weeknd"},{"title":"Gasoline","artist":"The Weeknd"},{"title":"Starry Eyes","artist":"The Weeknd"},{"title":"Every Angel Is Terrifying","artist":"The Weeknd"},{"title":"Don’t Break My Heart","artist":"The Weeknd"},{"title":"I Heard You’re Married（feat. Lil Wayne）","artist":"The Weeknd"},{"title":"Intro: Girl Under The Grey Cloud.","artist":"RAYE"},{"title":"I Will Overcome.","artist":"RAYE"},{"title":"Beware.. The South London Lover Boy.","artist":"RAYE"},{"title":"The WhatsApp Shakespeare.","artist":"RAYE"},{"title":"Winter Woman.","artist":"RAYE"},{"title":"Click Clack Symphony.","artist":"RAYE"},{"title":"I Know You're Hurting.","artist":"RAYE"},{"title":"Life Boat.","artist":"RAYE"},{"title":"I Hate The Way I Look Today.","artist":"RAYE"},{"title":"Goodbye Henry.","artist":"RAYE"},{"title":"Nightingale Lane.","artist":"RAYE"},{"title":"Skin & Bones.","artist":"RAYE"},{"title":"WHERE IS MY HUSBAND!","artist":"RAYE"},{"title":"Fields.","artist":"RAYE"},{"title":"Joy.","artist":"RAYE"},{"title":"Happier Times Ahead.","artist":"RAYE"},{"title":"Fin.","artist":"RAYE"}],"uncollected":[{"title":"Toxic","artist":"Britney Spears"},{"title":"Don't Start Now","artist":"Dua Lipa"}],"uncollectedTotal":2},{"id":"new-wave","en":"new wave","zh":"新浪潮","description":"延续 post-punk 的紧张感，同时加强合成器、舞曲节拍和可唱的副歌，把冷色电子音色与摇滚乐队的现场推进接在一起。","worksTotal":12,"lines":["new wave"],"size":62,"compact":false,"tight":false,"href":"流行.html#new-wave","collected":[{"title":"drop dead","artist":"Olivia Rodrigo"},{"title":"maggots for brains","artist":"Olivia Rodrigo"},{"title":"expectations","artist":"Olivia Rodrigo"},{"title":"Darling Nikki","artist":"Prince"},{"title":"When Doves Cry","artist":"Prince"},{"title":"Dawn FM","artist":"The Weeknd"},{"title":"Gasoline","artist":"The Weeknd"},{"title":"Out of Time","artist":"The Weeknd"},{"title":"Don’t Break My Heart","artist":"The Weeknd"},{"title":"Less Than Zero","artist":"The Weeknd"},{"title":"Radio Varsavia","artist":"Franco Battiato"},{"title":"Love My Way","artist":"The Psychedelic Furs"}],"uncollected":[{"title":"Heart of Glass","artist":"Blondie"},{"title":"Just What I Needed","artist":"The Cars"}],"uncollectedTotal":2}]},{"id":"dream-jangle-pop","en":"Dream & Jangle Pop","zh":"梦幻与清脆吉他流行","styles":[{"id":"dream-pop","en":"dream pop","zh":"梦幻流行","description":"通过混响、模糊音色、层叠人声与缓慢展开的空间感削弱节拍轮廓，让人声像从雾状背景中浮出。","worksTotal":5,"lines":["dream pop"],"size":64,"compact":false,"tight":false,"href":"流行.html#dream-pop","collected":[{"title":"honeybee","artist":"Olivia Rodrigo"},{"title":"purple","artist":"Olivia Rodrigo"},{"title":"the cure","artist":"Olivia Rodrigo"},{"title":"begged","artist":"Olivia Rodrigo"},{"title":"less","artist":"Olivia Rodrigo"}],"uncollected":[{"title":"Cherry-Coloured Funk","artist":"Cocteau Twins"},{"title":"Space Song","artist":"Beach House"},{"title":"Fade Into You","artist":"Mazzy Star"}],"uncollectedTotal":3},{"id":"jangle-pop","en":"jangle pop","zh":"清脆吉他流行","description":"依靠清亮、带金属感的吉他分解和弦与旋律化贝斯推进，听感比 post-punk 更明亮，保留 1980 年代学院摇滚的轻快表面。","worksTotal":3,"lines":["jangle pop"],"size":66,"compact":false,"tight":false,"href":"流行.html#jangle-pop","collected":[{"title":"maggots for brains","artist":"Olivia Rodrigo"},{"title":"u + me = <3","artist":"Olivia Rodrigo"},{"title":"stupid song","artist":"Olivia Rodrigo"}],"uncollected":[{"title":"There She Goes","artist":"The La's"},{"title":"Fall on Me","artist":"R.E.M."}],"uncollectedTotal":2}]},{"id":"art-chamber-pop","en":"Art & Chamber Pop","zh":"艺术与室内流行","styles":[{"id":"art-pop","en":"art pop","zh":"艺术流行","description":"把流行歌曲当作完整的艺术项目来处理，强调概念、视觉、声音质感和歌曲内部的结构变化。旋律仍然可以清楚，编曲却会吸收实验音乐、电子、爵士或戏剧化段落。","worksTotal":36,"lines":["art pop"],"size":58,"compact":false,"tight":false,"href":"流行.html#art-pop","collected":[{"title":"CHIHIRO","artist":"Billie Eilish"},{"title":"THE GREATEST","artist":"Billie Eilish"},{"title":"Nice To Each Other","artist":"Olivia Dean"},{"title":"SKINNY","artist":"Billie Eilish"},{"title":"WILDFLOWER","artist":"Billie Eilish"},{"title":"BITTERSUITE","artist":"Billie Eilish"},{"title":"BLUE","artist":"Billie Eilish"},{"title":"The Art of Loving (Intro)","artist":"Olivia Dean"},{"title":"Lady Lady","artist":"Olivia Dean"},{"title":"Close Up","artist":"Olivia Dean"},{"title":"So Easy (To Fall In Love)","artist":"Olivia Dean"},{"title":"Man I Need","artist":"Olivia Dean"},{"title":"Something Inbetween","artist":"Olivia Dean"},{"title":"Within","artist":"Daft Punk"},{"title":"雲になる","artist":"ヨルシカ"},{"title":"魔性","artist":"ヨルシカ"},{"title":"プレイシック","artist":"ヨルシカ"},{"title":"火葬","artist":"ヨルシカ"},{"title":"アポリア","artist":"ヨルシカ"},{"title":"へび","artist":"ヨルシカ"},{"title":"櫂","artist":"ヨルシカ"},{"title":"MOON MUSiC","artist":"Coldplay"},{"title":"JUPiTER","artist":"Coldplay"},{"title":"iAAM","artist":"Coldplay"},{"title":"ALL MY LOVE","artist":"Coldplay"},{"title":"ONE WORLD","artist":"Coldplay"},{"title":"万一对了呢","artist":"ChiliChill乐团"},{"title":"逃","artist":"ChiliChill乐团"},{"title":"我的悲伤是水做的（作者版）","artist":"ChiliChill乐团"},{"title":"橙子汽水","artist":"ChiliChill乐团"},{"title":"饿魔少女（Emo Girl）","artist":"ChiliChill乐团"},{"title":"入秋的第一场雨真让人矫情","artist":"ChiliChill乐团"},{"title":"社畜少女","artist":"ChiliChill乐团"},{"title":"恋爱困难少男","artist":"ChiliChill乐团"},{"title":"难过233秒","artist":"ChiliChill乐团"},{"title":"双人船","artist":"ChiliChill乐团"}],"uncollected":[{"title":"Running Up That Hill (A Deal with God)","artist":"Kate Bush"},{"title":"Venus as a Boy","artist":"Björk"}],"uncollectedTotal":2},{"id":"chamber-pop","en":"chamber pop","zh":"室内流行","description":"用弦乐、钢琴、木管等室内乐器扩展流行或摇滚编曲，保留清晰旋律和歌曲结构。","worksTotal":31,"lines":["chamber","pop"],"size":66,"compact":false,"tight":false,"href":"流行.html#chamber-pop","collected":[{"title":"Neighborhood #1 (Tunnels)","artist":"Arcade Fire"},{"title":"In the Backseat","artist":"Arcade Fire"},{"title":"cigarette smoke","artist":"Olivia Rodrigo"},{"title":"Loud","artist":"Olivia Dean"},{"title":"Neighborhood #4 (7 Kettles)","artist":"Arcade Fire"},{"title":"Crown of Love","artist":"Arcade Fire"},{"title":"The Art of Loving (Intro)","artist":"Olivia Dean"},{"title":"Close Up","artist":"Olivia Dean"},{"title":"Let Alone The One You Love","artist":"Olivia Dean"},{"title":"Something Inbetween","artist":"Olivia Dean"},{"title":"Baby Steps","artist":"Olivia Dean"},{"title":"I've Seen It","artist":"Olivia Dean"},{"title":"早朝、郵便受け","artist":"ヨルシカ"},{"title":"忘れてください","artist":"ヨルシカ"},{"title":"うめき","artist":"ヨルシカ"},{"title":"啄木鳥","artist":"ヨルシカ"},{"title":"月光浴","artist":"ヨルシカ"},{"title":"海へ","artist":"ヨルシカ"},{"title":"JUPiTER","artist":"Coldplay"},{"title":"ALL MY LOVE","artist":"Coldplay"},{"title":"ONE WORLD","artist":"Coldplay"},{"title":"万一对了呢","artist":"ChiliChill乐团"},{"title":"逃","artist":"ChiliChill乐团"},{"title":"我的悲伤是水做的（作者版）","artist":"ChiliChill乐团"},{"title":"橙子汽水","artist":"ChiliChill乐团"},{"title":"饿魔少女（Emo Girl）","artist":"ChiliChill乐团"},{"title":"入秋的第一场雨真让人矫情","artist":"ChiliChill乐团"},{"title":"社畜少女","artist":"ChiliChill乐团"},{"title":"恋爱困难少男","artist":"ChiliChill乐团"},{"title":"难过233秒","artist":"ChiliChill乐团"},{"title":"双人船","artist":"ChiliChill乐团"}],"uncollected":[{"title":"The Book of Love","artist":"The Magnetic Fields"},{"title":"Casimir Pulaski Day","artist":"Sufjan Stevens"}],"uncollectedTotal":2},{"id":"baroque-pop","en":"baroque pop","zh":"巴洛克流行","description":"使用钢琴、弦乐、戏剧化段落与装饰性旋律，把流行歌曲推向更完整的室内乐场景。","worksTotal":8,"lines":["baroque","pop"],"size":66,"compact":false,"tight":false,"href":"流行.html#baroque-pop","collected":[{"title":"Wake Up","artist":"Arcade Fire"},{"title":"what's wrong with me","artist":"Olivia Rodrigo"},{"title":"cigarette smoke","artist":"Olivia Rodrigo"},{"title":"A Couple Minutes","artist":"Olivia Dean"},{"title":"Crown of Love","artist":"Arcade Fire"},{"title":"less","artist":"Olivia Rodrigo"},{"title":"Lady Lady","artist":"Olivia Dean"},{"title":"I've Seen It","artist":"Olivia Dean"}],"uncollected":[{"title":"God Only Knows","artist":"The Beach Boys"},{"title":"Eleanor Rigby","artist":"The Beatles"}],"uncollectedTotal":2}]},{"id":"progressive-pop","en":"Progressive Pop","zh":"前卫流行","styles":[{"id":"prog-pop","en":"prog-pop","zh":"前卫流行","description":"用多段式结构、非典型和声、主题动机与录音室编排扩展流行歌曲，保留可唱旋律与清晰副歌，作品常带有概念化或艺术化倾向。","worksTotal":3,"lines":["prog-pop"],"size":62,"compact":false,"tight":false,"href":"流行.html#prog-pop","collected":[{"title":"Giorgio by Moroder","artist":"Daft Punk"},{"title":"Touch","artist":"Daft Punk"},{"title":"Beyond","artist":"Daft Punk"}],"uncollected":[{"title":"Bohemian Rhapsody","artist":"Queen"},{"title":"A Day in the Life","artist":"The Beatles"},{"title":"Good Vibrations","artist":"The Beach Boys"}],"uncollectedTotal":3}]},{"id":"chanson-song-tradition","en":"Chanson & Song Tradition","zh":"香颂与歌曲传统","styles":[{"id":"quebec-chanson","en":"Québec chanson","zh":"魁北克香颂","description":"来自法语歌曲传统，强调语言、叙事与旋律。进入摇滚编曲后，手风琴、弦乐和法语演唱会把地域记忆带进乐队的声音。","worksTotal":2,"lines":["Québec","chanson"],"size":66,"compact":false,"tight":false,"href":"流行.html#quebec-chanson","collected":[{"title":"Une année sans lumière","artist":"Arcade Fire"},{"title":"Haïti","artist":"Arcade Fire"}],"uncollected":[{"title":"Mon pays","artist":"Gilles Vigneault"},{"title":"Dégénérations","artist":"Mes Aïeux"}],"uncollectedTotal":2}]}]},{"id":"r-b-soul","en":"R&B / Soul","zh":"节奏布鲁斯与灵魂乐","hex":"#D89C76","rgb":"216 156 118","x":0,"y":370,"w":460,"h":200,"file":"节奏布鲁斯与灵魂乐.html","shape":"48% 52% 45% 55% / 51% 46% 54% 49%","subgenres":[{"id":"soul-blue-eyed-soul","en":"Soul & Blue-Eyed Soul","zh":"灵魂乐与蓝眼灵魂乐","styles":[{"id":"blue-eyed-soul","en":"blue-eyed soul","zh":"蓝眼灵魂乐","description":"由白人音乐人演绎的灵魂乐与节奏布鲁斯支系，保留灵魂乐式的声线、和声与律动，常与蓝调、摇滚或流行制作结合。","worksTotal":3,"lines":["blue-eyed","soul"],"size":68,"compact":true,"tight":false,"href":"节奏布鲁斯与灵魂乐.html#blue-eyed-soul","collected":[{"title":"Gravity","artist":"John Mayer"},{"title":"The Heart of Life","artist":"John Mayer"},{"title":"I'm Gonna Find Another You","artist":"John Mayer"}],"uncollected":[{"title":"Sara Smile","artist":"Daryl Hall & John Oates"},{"title":"Rolling in the Deep","artist":"Adele"}],"uncollectedTotal":2},{"id":"soul","en":"soul","zh":"灵魂乐","description":"以富有情感的人声、呼应式和声、律动鲜明的贝斯与鼓为核心，吸收福音音乐与节奏布鲁斯的演唱方式，强调表演的直接感染力。","worksTotal":32,"lines":["soul"],"size":54,"compact":false,"tight":false,"href":"节奏布鲁斯与灵魂乐.html#soul","collected":[{"title":"Gravity","artist":"John Mayer"},{"title":"Waiting on the World to Change","artist":"John Mayer"},{"title":"I'm Gonna Find Another You","artist":"John Mayer"},{"title":"The Game of Love","artist":"Daft Punk"},{"title":"The Beautiful Ones","artist":"Prince"},{"title":"I Would Die 4 U","artist":"Prince"},{"title":"Purple Rain","artist":"Prince"},{"title":"Gotta Make a Change","artist":"方大同"},{"title":"昙花","artist":"方大同"},{"title":"因为你","artist":"方大同"},{"title":"二人游","artist":"方大同"},{"title":"好不容易","artist":"方大同"},{"title":"Over (Reprise)","artist":"方大同"},{"title":"A Tale by Quincy","artist":"The Weeknd"},{"title":"Phantom Regret by Jim","artist":"The Weeknd"},{"title":"Intro: Girl Under The Grey Cloud.","artist":"RAYE"},{"title":"I Will Overcome.","artist":"RAYE"},{"title":"Beware.. The South London Lover Boy.","artist":"RAYE"},{"title":"The WhatsApp Shakespeare.","artist":"RAYE"},{"title":"Winter Woman.","artist":"RAYE"},{"title":"Click Clack Symphony.","artist":"RAYE"},{"title":"I Know You're Hurting.","artist":"RAYE"},{"title":"Life Boat.","artist":"RAYE"},{"title":"I Hate The Way I Look Today.","artist":"RAYE"},{"title":"Goodbye Henry.","artist":"RAYE"},{"title":"Nightingale Lane.","artist":"RAYE"},{"title":"Skin & Bones.","artist":"RAYE"},{"title":"WHERE IS MY HUSBAND!","artist":"RAYE"},{"title":"Fields.","artist":"RAYE"},{"title":"Joy.","artist":"RAYE"},{"title":"Happier Times Ahead.","artist":"RAYE"},{"title":"Fin.","artist":"RAYE"}],"uncollected":[{"title":"Respect","artist":"Aretha Franklin"},{"title":"A Change Is Gonna Come","artist":"Sam Cooke"},{"title":"Superstition","artist":"Stevie Wonder"}],"uncollectedTotal":3}]},{"id":"rhythm-blues","en":"Rhythm & Blues","zh":"节奏布鲁斯","styles":[{"id":"r-b","en":"R&B","zh":"节奏布鲁斯","description":"以节奏组、键盘、人声和声与顺滑旋律为核心，融合灵魂乐、放克与流行制作，重视律动、音色质感和演唱细节。","worksTotal":39,"lines":["R&B"],"size":54,"compact":false,"tight":false,"href":"节奏布鲁斯与灵魂乐.html#r-b","collected":[{"title":"I Don't Trust Myself (With Loving You)","artist":"John Mayer"},{"title":"Vultures","artist":"John Mayer"},{"title":"The Heart of Life","artist":"John Mayer"},{"title":"The Beautiful Ones","artist":"Prince"},{"title":"I Would Die 4 U","artist":"Prince"},{"title":"Gotta Make a Change","artist":"方大同"},{"title":"昙花","artist":"方大同"},{"title":"张永成（feat. Ghost Style）","artist":"方大同"},{"title":"因为你","artist":"方大同"},{"title":"情胜策略","artist":"方大同"},{"title":"自以为（feat. 徐佳莹）","artist":"方大同"},{"title":"二人游","artist":"方大同"},{"title":"Over","artist":"方大同"},{"title":"Take Me","artist":"方大同"},{"title":"好不容易","artist":"方大同"},{"title":"Over (Reprise)","artist":"方大同"},{"title":"Sacrifice","artist":"The Weeknd"},{"title":"A Tale by Quincy","artist":"The Weeknd"},{"title":"Here We Go… Again（feat. Tyler, the Creator）","artist":"The Weeknd"},{"title":"Best Friends","artist":"The Weeknd"},{"title":"Is There Someone Else?","artist":"The Weeknd"},{"title":"I Heard You’re Married（feat. Lil Wayne）","artist":"The Weeknd"},{"title":"Intro: Girl Under The Grey Cloud.","artist":"RAYE"},{"title":"I Will Overcome.","artist":"RAYE"},{"title":"Beware.. The South London Lover Boy.","artist":"RAYE"},{"title":"The WhatsApp Shakespeare.","artist":"RAYE"},{"title":"Winter Woman.","artist":"RAYE"},{"title":"Click Clack Symphony.","artist":"RAYE"},{"title":"I Know You're Hurting.","artist":"RAYE"},{"title":"Life Boat.","artist":"RAYE"},{"title":"I Hate The Way I Look Today.","artist":"RAYE"},{"title":"Goodbye Henry.","artist":"RAYE"},{"title":"Nightingale Lane.","artist":"RAYE"},{"title":"Skin & Bones.","artist":"RAYE"},{"title":"WHERE IS MY HUSBAND!","artist":"RAYE"},{"title":"Fields.","artist":"RAYE"},{"title":"Joy.","artist":"RAYE"},{"title":"Happier Times Ahead.","artist":"RAYE"},{"title":"Fin.","artist":"RAYE"}],"uncollected":[{"title":"No Scrubs","artist":"TLC"},{"title":"Adorn","artist":"Miguel"}],"uncollectedTotal":2}]},{"id":"disco-funk","en":"Disco & Funk","zh":"迪斯科与放克","styles":[{"id":"disco","en":"disco","zh":"迪斯科","description":"以四拍底鼓、律动鲜明的贝斯、弦乐与切分吉他推进，围绕舞池、释放与集体欢愉展开，保留可唱副歌与清晰的身体节拍。","worksTotal":28,"lines":["disco"],"size":56,"compact":false,"tight":false,"href":"节奏布鲁斯与灵魂乐.html#disco","collected":[{"title":"Get Lucky","artist":"Daft Punk"},{"title":"Lose Yourself to Dance","artist":"Daft Punk"},{"title":"Give Life Back to Music","artist":"Daft Punk"},{"title":"Beyond","artist":"Daft Punk"},{"title":"WE PRAY","artist":"Coldplay"},{"title":"AETERNA","artist":"Coldplay"},{"title":"How Do I Make You Love Me?","artist":"The Weeknd"},{"title":"Take My Breath","artist":"The Weeknd"},{"title":"Hymn for the Weekend","artist":"Coldplay"},{"title":"Adventure of a Lifetime","artist":"Coldplay"},{"title":"Paris Latino","artist":"Bandolero"},{"title":"Intro: Girl Under The Grey Cloud.","artist":"RAYE"},{"title":"I Will Overcome.","artist":"RAYE"},{"title":"Beware.. The South London Lover Boy.","artist":"RAYE"},{"title":"The WhatsApp Shakespeare.","artist":"RAYE"},{"title":"Winter Woman.","artist":"RAYE"},{"title":"Click Clack Symphony.","artist":"RAYE"},{"title":"I Know You're Hurting.","artist":"RAYE"},{"title":"Life Boat.","artist":"RAYE"},{"title":"I Hate The Way I Look Today.","artist":"RAYE"},{"title":"Goodbye Henry.","artist":"RAYE"},{"title":"Nightingale Lane.","artist":"RAYE"},{"title":"Skin & Bones.","artist":"RAYE"},{"title":"WHERE IS MY HUSBAND!","artist":"RAYE"},{"title":"Fields.","artist":"RAYE"},{"title":"Joy.","artist":"RAYE"},{"title":"Happier Times Ahead.","artist":"RAYE"},{"title":"Fin.","artist":"RAYE"}],"uncollected":[{"title":"Stayin’ Alive","artist":"Bee Gees"},{"title":"Le Freak","artist":"Chic"},{"title":"I Will Survive","artist":"Gloria Gaynor"}],"uncollectedTotal":3},{"id":"funk","en":"funk","zh":"放克","description":"以切分贝斯、单音吉他拨弦、紧凑鼓组和呼应式铜管为核心，强调律动与集体互动，常把节奏本身放在歌词之前。","worksTotal":32,"lines":["funk"],"size":56,"compact":false,"tight":false,"href":"节奏布鲁斯与灵魂乐.html#funk","collected":[{"title":"Get Lucky","artist":"Daft Punk"},{"title":"Lose Yourself to Dance","artist":"Daft Punk"},{"title":"Give Life Back to Music","artist":"Daft Punk"},{"title":"火星人","artist":"ヨルシカ"},{"title":"ルバート","artist":"ヨルシカ"},{"title":"千鳥","artist":"ヨルシカ"},{"title":"Let's Go Crazy","artist":"Prince"},{"title":"Computer Blue","artist":"Prince"},{"title":"When Doves Cry","artist":"Prince"},{"title":"Baby I'm a Star","artist":"Prince"},{"title":"张永成（feat. Ghost Style）","artist":"方大同"},{"title":"Take Me","artist":"方大同"},{"title":"WE PRAY","artist":"Coldplay"},{"title":"How Do I Make You Love Me?","artist":"The Weeknd"},{"title":"Sacrifice","artist":"The Weeknd"},{"title":"Intro: Girl Under The Grey Cloud.","artist":"RAYE"},{"title":"I Will Overcome.","artist":"RAYE"},{"title":"Beware.. The South London Lover Boy.","artist":"RAYE"},{"title":"The WhatsApp Shakespeare.","artist":"RAYE"},{"title":"Winter Woman.","artist":"RAYE"},{"title":"Click Clack Symphony.","artist":"RAYE"},{"title":"I Know You're Hurting.","artist":"RAYE"},{"title":"Life Boat.","artist":"RAYE"},{"title":"I Hate The Way I Look Today.","artist":"RAYE"},{"title":"Goodbye Henry.","artist":"RAYE"},{"title":"Nightingale Lane.","artist":"RAYE"},{"title":"Skin & Bones.","artist":"RAYE"},{"title":"WHERE IS MY HUSBAND!","artist":"RAYE"},{"title":"Fields.","artist":"RAYE"},{"title":"Joy.","artist":"RAYE"},{"title":"Happier Times Ahead.","artist":"RAYE"},{"title":"Fin.","artist":"RAYE"}],"uncollected":[{"title":"Superstition","artist":"Stevie Wonder"},{"title":"Give Up the Funk (Tear the Roof off the Sucker)","artist":"Parliament"},{"title":"Uptown Funk","artist":"Mark Ronson feat. Bruno Mars"}],"uncollectedTotal":3}]}]},{"id":"electronic","en":"Electronic","zh":"电子","hex":"#A8B6DF","rgb":"168 182 223","x":24,"y":580,"w":286,"h":172,"file":"电子.html","shape":"44% 56% 48% 52% / 51% 47% 53% 49%","subgenres":[{"id":"house-club","en":"House & Club","zh":"浩室与俱乐部","styles":[{"id":"house","en":"house","zh":"浩室","description":"以持续的四拍底鼓、合成器低音、切分打击乐与循环人声采样为核心，用重复和细微变化推动舞池律动。","worksTotal":21,"lines":["house"],"size":56,"compact":false,"tight":false,"href":"电子.html#house","collected":[{"title":"Doin’ It Right","artist":"Daft Punk"},{"title":"Contact","artist":"Daft Punk"},{"title":"How Do I Make You Love Me?","artist":"The Weeknd"},{"title":"Take My Breath","artist":"The Weeknd"},{"title":"Intro: Girl Under The Grey Cloud.","artist":"RAYE"},{"title":"I Will Overcome.","artist":"RAYE"},{"title":"Beware.. The South London Lover Boy.","artist":"RAYE"},{"title":"The WhatsApp Shakespeare.","artist":"RAYE"},{"title":"Winter Woman.","artist":"RAYE"},{"title":"Click Clack Symphony.","artist":"RAYE"},{"title":"I Know You're Hurting.","artist":"RAYE"},{"title":"Life Boat.","artist":"RAYE"},{"title":"I Hate The Way I Look Today.","artist":"RAYE"},{"title":"Goodbye Henry.","artist":"RAYE"},{"title":"Nightingale Lane.","artist":"RAYE"},{"title":"Skin & Bones.","artist":"RAYE"},{"title":"WHERE IS MY HUSBAND!","artist":"RAYE"},{"title":"Fields.","artist":"RAYE"},{"title":"Joy.","artist":"RAYE"},{"title":"Happier Times Ahead.","artist":"RAYE"},{"title":"Fin.","artist":"RAYE"}],"uncollected":[{"title":"Move Your Body","artist":"Marshall Jefferson"},{"title":"Can You Feel It","artist":"Mr. Fingers"},{"title":"Around the World","artist":"Daft Punk"}],"uncollectedTotal":3}]},{"id":"ambient-experimental","en":"Ambient & Experimental","zh":"氛围与实验","styles":[{"id":"ambient","en":"ambient","zh":"氛围音乐","description":"以缓慢变化的合成器、钢琴泛音、空间混响与低动态事件营造持续的声音环境，弱化传统主歌和副歌结构。","worksTotal":4,"lines":["ambient"],"size":60,"compact":false,"tight":false,"href":"电子.html#ambient","collected":[{"title":"Motherboard","artist":"Daft Punk"},{"title":"Colour Spectrum","artist":"Coldplay"},{"title":"M.A.Y. in the Backyard","artist":"Ryuichi Sakamoto"},{"title":"Germination","artist":"Ryuichi Sakamoto"}],"uncollected":[{"title":"1/1","artist":"Brian Eno"},{"title":"An Ending (Ascent)","artist":"Brian Eno"},{"title":"The Disintegration Loops I","artist":"William Basinski"}],"uncollectedTotal":3}]}]},{"id":"jazz","en":"Jazz","zh":"爵士","hex":"#AE88AD","rgb":"174 136 173","x":334,"y":584,"w":262,"h":166,"file":"爵士.html","shape":"50% 50% 46% 54% / 48% 52% 48% 52%","subgenres":[{"id":"fusion-electronic-jazz","en":"Fusion & Electronic Jazz","zh":"融合与电子爵士","styles":[{"id":"jazz-fusion","en":"jazz fusion","zh":"融合爵士","description":"把爵士即兴与和声语汇同摇滚或放克的电声节奏组结合，常见长篇独奏、复杂和弦进行与高密度器乐互动。","worksTotal":2,"lines":["jazz","fusion"],"size":64,"compact":false,"tight":false,"href":"爵士.html#jazz-fusion","collected":[{"title":"Giorgio by Moroder","artist":"Daft Punk"},{"title":"Touch","artist":"Daft Punk"}],"uncollected":[{"title":"Birdland","artist":"Weather Report"},{"title":"Chameleon","artist":"Herbie Hancock"}],"uncollectedTotal":2},{"id":"electro-jazz-funk","en":"electro-jazz-funk","zh":"电子爵士放克","description":"电子合成器、爵士和声与放克贝斯、切分吉他交汇的混合风格，篇幅较长，常以合成器主旋律、管弦重击和舞曲节拍逐步推进。","worksTotal":1,"lines":["electro-","jazz-funk"],"size":66,"compact":true,"tight":false,"href":"爵士.html#electro-jazz-funk","collected":[{"title":"Giorgio by Moroder","artist":"Daft Punk"}],"uncollected":[{"title":"Them Changes","artist":"Thundercat"},{"title":"Chameleon","artist":"Herbie Hancock"}],"uncollectedTotal":2}]}]},{"id":"folk","en":"Folk","zh":"民谣","hex":"#9EB78F","rgb":"158 183 143","x":618,"y":578,"w":316,"h":174,"file":"民谣.html","shape":"48% 52% 50% 50% / 53% 47% 53% 47%","subgenres":[{"id":"contemporary-indie-folk","en":"Contemporary & Indie Folk","zh":"当代与独立民谣","styles":[{"id":"indie-folk","en":"indie folk","zh":"独立民谣","description":"以原声吉他、钢琴与克制编配承载私人化叙事，保留民谣歌曲结构，同时吸收独立制作、室内乐器与少量电子质感。","worksTotal":11,"lines":["indie folk"],"size":64,"compact":false,"tight":false,"href":"民谣.html#indie-folk","collected":[{"title":"Death with Dignity","artist":"Sufjan Stevens"},{"title":"Should Have Known Better","artist":"Sufjan Stevens"},{"title":"Fourth of July","artist":"Sufjan Stevens"},{"title":"All of Me Wants All of You","artist":"Sufjan Stevens"},{"title":"Drawn to the Blood","artist":"Sufjan Stevens"},{"title":"Eugene","artist":"Sufjan Stevens"},{"title":"The Only Thing","artist":"Sufjan Stevens"},{"title":"John My Beloved","artist":"Sufjan Stevens"},{"title":"Futile Devices (Doveman Remix)","artist":"Sufjan Stevens"},{"title":"Mystery of Love","artist":"Sufjan Stevens"},{"title":"Visions of Gideon","artist":"Sufjan Stevens"}],"uncollected":[{"title":"Skinny Love","artist":"Bon Iver"},{"title":"White Winter Hymnal","artist":"Fleet Foxes"}],"uncollectedTotal":2}]}]},{"id":"classical","en":"Classical","zh":"古典","hex":"#98B3C6","rgb":"152 179 198","x":480,"y":365,"w":520,"h":207,"file":"古典.html","shape":"47% 53% 50% 50% / 50% 48% 52% 50%","subgenres":[{"id":"vocal-choral","en":"Vocal & Choral","zh":"声乐与合唱","styles":[{"id":"choral-music","en":"choral music","zh":"合唱音乐","description":"以多声部集体歌唱为核心，可以独立存在，也可以进入摇滚编曲。多人齐唱把个人视角扩展成群体声音，常用于副歌或情绪高点。","worksTotal":2,"lines":["choral","music"],"size":64,"compact":false,"tight":false,"href":"古典.html#choral-music","collected":[{"title":"Wake Up","artist":"Arcade Fire"},{"title":"Rebellion (Lies)","artist":"Arcade Fire"}],"uncollected":[{"title":"Messiah, HWV 56: Hallelujah","artist":"George Frideric Handel"},{"title":"Spem in alium","artist":"Thomas Tallis"}],"uncollectedTotal":2}]},{"id":"solo-chamber","en":"Solo & Chamber","zh":"独奏与室内乐","styles":[{"id":"solo-piano","en":"solo piano","zh":"钢琴独奏","description":"以钢琴独奏承担旋律、和声与节奏，不依赖人声；通过触键、踏板、织体疏密与动态留白组织完整表达。","worksTotal":12,"lines":["solo","piano"],"size":62,"compact":false,"tight":false,"href":"古典.html#solo-piano","collected":[{"title":"TOKYO DREAM","artist":"JINBAO"},{"title":"東京タワー","artist":"JINBAO"},{"title":"虹","artist":"JINBAO"},{"title":"東京の街","artist":"JINBAO"},{"title":"日暮里","artist":"JINBAO"},{"title":"自由が丘","artist":"JINBAO"},{"title":"青木ヶ原樹海","artist":"JINBAO"},{"title":"おやすみ,東京","artist":"JINBAO"},{"title":"Sonatine bureaucratique","artist":"Frank Glazer"},{"title":"Zion hört die Wächter singen","artist":"Alessio Bax"},{"title":"Une barque sur l'océan","artist":"André Laplante"},{"title":"Le Jardin féerique","artist":"Valéria Szervánszky & Ronald Cavaye"}],"uncollected":[{"title":"Clair de lune","artist":"Claude Debussy"},{"title":"Nocturne in E-flat major, Op. 9 No. 2","artist":"Frédéric Chopin"},{"title":"Gymnopédie No. 1","artist":"Erik Satie"}],"uncollectedTotal":3},{"id":"contemporary-instrumental","en":"contemporary instrumental","zh":"当代器乐","description":"以钢琴、合成器、弦乐或环境录音构成纯器乐作品，保留当代录音质感与极简编配，不依赖歌词叙事。","worksTotal":10,"lines":["contemporary","instrumental"],"size":78,"compact":false,"tight":true,"href":"古典.html#contemporary-instrumental","collected":[{"title":"TOKYO DREAM","artist":"JINBAO"},{"title":"東京タワー","artist":"JINBAO"},{"title":"虹","artist":"JINBAO"},{"title":"東京の街","artist":"JINBAO"},{"title":"日暮里","artist":"JINBAO"},{"title":"自由が丘","artist":"JINBAO"},{"title":"青木ヶ原樹海","artist":"JINBAO"},{"title":"おやすみ,東京","artist":"JINBAO"},{"title":"M.A.Y. in the Backyard","artist":"Ryuichi Sakamoto"},{"title":"Germination","artist":"Ryuichi Sakamoto"}],"uncollected":[{"title":"Merry Christmas Mr. Lawrence","artist":"Ryuichi Sakamoto"},{"title":"Experience","artist":"Ludovico Einaudi"},{"title":"River Flows in You","artist":"Yiruma"}],"uncollectedTotal":3},{"id":"minimalism","en":"minimalism","zh":"极简主义","description":"以短小音型、重复、相位错位和缓慢变化推动音乐，在有限材料中建立清晰的节奏脉冲与结构层次。","worksTotal":1,"lines":["minimalism"],"size":72,"compact":true,"tight":false,"href":"古典.html#minimalism","collected":[{"title":"Hallelujah Junction – 1st Movement","artist":"John Adams"}],"uncollected":[{"title":"In C","artist":"Terry Riley"},{"title":"Music for 18 Musicians","artist":"Steve Reich"},{"title":"Einstein on the Beach: Knee 1","artist":"Philip Glass"}],"uncollectedTotal":3}]}]}]</script>
+  <script>
+(() => {
+  const DATA = JSON.parse(document.getElementById("dictionary-data").textContent);
+  const styleIndex = new Map();
+  DATA.forEach((genre) => {
+    genre.subgenres.forEach((subgenre) => {
+      subgenre.styles.forEach((style) => {
+        styleIndex.set(style.id, { style, genre, subgenre });
+      });
+    });
+  });
+
+  const world = document.getElementById("atlas-world");
+  const panel = document.getElementById("detail-panel");
+  const detailBody = document.getElementById("detail-body");
+  const originalLink = document.getElementById("original-dictionary-link");
+
+  const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;",
+  }[ch]));
+
+  function styleCount(genre) {
+    return genre.subgenres.reduce((total, item) => total + item.styles.length, 0);
+  }
+
+  function setPanelOpen(open) {
+    panel.classList.toggle("is-open", open);
+    panel.setAttribute("aria-hidden", open ? "false" : "true");
+  }
+
+  function renderDetail(entry) {
+    const { style, genre, subgenre } = entry;
+    const related = subgenre.styles.filter((item) => item.id !== style.id);
+    panel.style.setProperty("--panel-tone", genre.rgb);
+
+    const relatedBlock = related.length ? `
+      <hr class="detail-rule">
+      <p class="detail-section-title">同组风格</p>
+      <div class="related-list">
+        ${related.map((item) => `<button type="button" class="related-pill" data-related="${escapeHtml(item.id)}">${escapeHtml(item.en)}</button>`).join("")}
+      </div>` : "";
+
+    const renderWorkItems = (items, extraClass = "") => items.map((work) => `
+      <li class="work-item${extraClass ? ` ${extraClass}` : ""}">
+        <span class="work-dot" aria-hidden="true"></span>
+        <div>
+          <div class="work-title">${escapeHtml(work.title)}</div>
+          <span class="work-artist">${escapeHtml(work.artist)}</span>
+        </div>
+      </li>`).join("");
+    const collectedWorks = renderWorkItems(style.collected);
+    const uncollectedWorks = renderWorkItems(style.uncollected, "work-item--uncollected");
+
+    detailBody.innerHTML = `
+      <div class="detail-topline">
+        <span class="detail-kicker">风格侧记</span>
+        <span class="detail-meta">${escapeHtml(genre.en)} · ${styleCount(genre)} Styles</span>
+      </div>
+      <h2 class="detail-en">${escapeHtml(style.en)}</h2>
+      <p class="detail-zh">${escapeHtml(style.zh)}</p>
+      <p class="detail-path">${escapeHtml(genre.en)} / ${escapeHtml(subgenre.en)} / ${escapeHtml(subgenre.zh)}</p>
+      <hr class="detail-rule">
+      <p class="detail-section-title">词条释义</p>
+      <p class="detail-desc">${escapeHtml(style.description)}</p>
+      ${relatedBlock}
+      <hr class="detail-rule">
+      <p class="detail-section-title">已收集作品 · ${style.collected.length}</p>
+      <ul class="work-list">${collectedWorks}</ul>
+      ${style.uncollected.length ? `
+      <hr class="detail-rule">
+      <p class="detail-section-title">未收集作品 · ${style.uncollected.length}</p>
+      <ul class="work-list work-list--uncollected">${uncollectedWorks}</ul>` : ""}`;
+
+    detailBody.classList.remove("is-entering");
+    void detailBody.offsetWidth;
+    detailBody.classList.add("is-entering");
+
+    detailBody.querySelectorAll("[data-related]").forEach((button) => {
+      button.addEventListener("click", () => selectStyle(button.dataset.related, { open: true }));
+    });
+  }
+
+  function selectStyle(id, options = {}) {
+    const entry = styleIndex.get(id);
+    if (!entry) return;
+    const { style, genre, subgenre } = entry;
+
+    world.classList.add("has-selection");
+    world.querySelectorAll(".genre-group").forEach((node) => {
+      node.classList.toggle("is-active-genre", node.dataset.genre === genre.id);
+    });
+    world.querySelectorAll(".subgenre-unit").forEach((node) => {
+      node.classList.toggle("is-active-subgenre", node.dataset.subgenre === subgenre.id);
+    });
+    world.querySelectorAll(".style-bubble").forEach((node) => {
+      const selected = node.dataset.style === id;
+      const related = node.dataset.subgenre === subgenre.id && !selected;
+      node.classList.toggle("is-selected", selected);
+      node.classList.toggle("is-related", related);
+      node.setAttribute("aria-pressed", selected ? "true" : "false");
+    });
+
+    originalLink.href = style.href;
+    renderDetail(entry);
+    if (options.open !== false) setPanelOpen(true);
+  }
+
+  world.querySelectorAll(".style-bubble").forEach((button) => {
+    button.addEventListener("click", () => selectStyle(button.dataset.style, { open: true }));
+  });
+  document.getElementById("detail-close").addEventListener("click", () => setPanelOpen(false));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setPanelOpen(false);
+  });
+
+  setPanelOpen(false);
+})();
+  </script>
+</body>
+</html>
