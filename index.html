@@ -151,6 +151,14 @@ h1 {
 .masthead__link span { display: inline-block; transition: transform 0.2s ease; }
 .masthead__link:hover { color: var(--accent); }
 .masthead__link:hover span { transform: translateX(4px); }
+.masthead__links {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px 24px;
+}
 
 .album-grid {
   --gap: clamp(22px, 2.4vw, 30px);
@@ -282,6 +290,7 @@ h1 {
 @media (max-width: 860px) {
   .masthead__title-row { align-items: flex-start; }
   .masthead__intro { align-items: flex-start; flex-direction: column; gap: 14px; }
+  .masthead__links { justify-content: flex-start; }
   .album-card { flex-basis: calc((100% - var(--gap)) / 2); }
 }
 @media (max-width: 580px) {
@@ -361,7 +370,10 @@ h1 {
       </div>
       <div class="masthead__intro">
         <p class="masthead__lede">一张唱片，听见它的时代与心跳。</p>
-        <a class="masthead__link" href="音乐风格词典/index.html">音乐风格词典 <span aria-hidden="true">→</span></a>
+        <div class="masthead__links">
+          <a class="masthead__link" href="听众推荐池/index.html">听众推荐池 <span aria-hidden="true">→</span></a>
+          <a class="masthead__link" href="音乐风格词典/index.html">音乐风格词典 <span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </header>
     <section id="album-grid" class="album-grid" aria-label="专辑列表" tabindex="-1">
@@ -390,8 +402,8 @@ h1 {
   <footer class="site-footer">
     <p>唱片档案 · 共 20 张专辑</p>
     <p class="site-footer__release">
-      <span>上传时间：<time datetime="2026-12-25T17:50:06+08:00">2026-12-25 17:50（北京时间）</time></span>
-      <span>上传版本：<strong class="site-footer__version">v2026.12.25.1</strong></span>
+      <span>上传时间：<time datetime="2026-12-25T19:11:17+08:00">2026-12-25 19:11（北京时间）</time></span>
+      <span>上传版本：<strong class="site-footer__version">v2026.12.25.2</strong></span>
     </p>
     <a href="#top">回到顶部 ↑</a>
   </footer>
