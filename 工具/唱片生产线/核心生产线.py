@@ -5,6 +5,7 @@ import argparse
 import glob
 import hashlib
 import html
+import importlib.util
 import json
 import os
 import re
@@ -24,6 +25,19 @@ ROOT = Path(__file__).resolve().parents[2]
 TOOL = Path(__file__).resolve().parent
 TEMPLATES = TOOL / "模板"
 PROMPTS = TOOL / "提示词"
+
+
+def _load_listener_interaction_module():
+    path = TOOL / "听众互动.py"
+    spec = importlib.util.spec_from_file_location("record_archive_listener_interaction", path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"无法加载听众互动模块：{path}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+LISTENER_INTERACTION = _load_listener_interaction_module()
 ALBUMS_DIR = ROOT / "专辑"
 STYLE_DIR = ROOT / "音乐风格词典"
 MANIFEST_PATH = ALBUMS_DIR / "专辑清单.json"
@@ -241,7 +255,7 @@ def parse_copy(path: Path) -> dict[str, Any]:
     style_sound = style_sub.get("音乐风格", style_sub.get("声音", ""))
     style_content = style_sub.get("表现内容", style_sub.get("内容", ""))
     style_fields = fields(style_body)
-    terms = [item.strip() for item in re.split(r"[｜|,，]", style_fields.get("风格词条", "")) if item.strip() and not is_placeholder(item)]
+    terms = normalize_style_terms(style_fields.get("风格词条", ""))
     tracks = []
     for heading, block in split_subheads(sec.get("05", {}).get("body", "")):
         match = re.match(r"(\d{1,2})\s*[/｜]\s*(.+)", heading)
@@ -394,8 +408,13 @@ def validate_model(model: dict[str, Any], strict: bool = False) -> list[str]:
     if missing_style_heads:
         issues.append("04 必须完整写出四个小标题：" + "、".join(missing_style_heads) + "。")
     for term in model["style"]["terms"]:
-        if find_style_entry(term) is None:
-            issues.append(f"风格词条“{term}”未收录到音乐风格词典。")
+        if find_style_entry(term) is not None:
+            continue
+        leaf = style_leaf(term)
+        if leaf.lower() in style_category_names():
+            issues.append(f"风格词条“{leaf}”是顶层分类，请改填具体风格词条。")
+        elif not is_pending_style_term(term):
+            issues.append(f"风格词条“{term}”未收录到音乐风格词典；新增词条请标注“（待审核）”。")
     for track in model["tracks"]:
         for key, label in (("music", "元素"), ("meaning", "表达"), ("literature", "文学")):
             if not track[key].strip():
@@ -471,6 +490,22 @@ def _research_release_value(dossier: str) -> str:
     return ""
 
 
+def has_standard_tracklist_table(text: str) -> bool:
+    for line in text.splitlines():
+        stripped = line.strip()
+        if not stripped.startswith("|"):
+            continue
+        cells = [re.sub(r"[*_`]", "", cell).strip() for cell in stripped.strip("|").split("|")]
+        if len(cells) < 2:
+            continue
+        for index in (0, 1):
+            if index >= len(cells):
+                continue
+            if re.fullmatch(r"0?1\.?", cells[index]):
+                return True
+    return False
+
+
 def research_issues(album_dir: Path) -> list[str]:
     dossier_path = album_dir / "研究资料" / "研究档案.md"
     sources_path = album_dir / "参考资料" / "资料来源.md"
@@ -502,7 +537,7 @@ def research_issues(album_dir: Path) -> list[str]:
         issues.append("研究档案仍是未填写的模板。")
     if len(re.sub(r"\s+", "", dossier)) < 800:
         issues.append("研究档案内容过短，尚未形成可用研究。")
-    if not re.search(r"(?m)^\|\s*0?1\s*\|", dossier):
+    if not has_standard_tracklist_table(dossier):
         issues.append("研究档案缺少标准版曲序表。")
     raw_urls = re.findall(r"https?://[^\s<>\"']+", sources)
     source_urls = {
@@ -897,7 +932,23 @@ def clean_generated_markdown(value: str) -> str:
     marker = value.find("# ")
     if marker > 0:
         value = value[marker:].strip()
-    return value
+    lines: list[str] = []
+    in_sections = False
+    for line in value.splitlines():
+        if line.startswith("## "):
+            in_sections = True
+        if in_sections and line.lstrip().startswith(">"):
+            continue
+        lines.append(line)
+    return "\n".join(lines).strip()
+
+
+REQUIRED_COPY_SECTIONS = tuple(f"{index:02d}" for index in range(9))
+
+
+def missing_copy_sections(markdown: str) -> list[str]:
+    present = {match.group(1) for match in SECTION_RE.finditer(markdown)}
+    return [section for section in REQUIRED_COPY_SECTIONS if section not in present]
 
 
 def prune_incomplete_reviews(markdown: str) -> str:
@@ -960,6 +1011,15 @@ The only permitted tool use is appending brief progress lines to 日志/编辑�
 Keep the section structure exactly as the current template. Fill verifiable content from the research dossier. Keep private evaluation fields empty. If a section is not supported by the research material, use the existing placeholder form.
 """
     generated = clean_generated_markdown(run_codex_prompt("editorial", album_dir, prompt))
+    missing_sections = missing_copy_sections(generated)
+    if missing_sections:
+        unfinished = album_dir / "日志" / "编辑未完成回复.md"
+        write_text(unfinished, generated + "\n")
+        raise PipelineError(
+            "编辑阶段返回内容没有形成完整的网站 Markdown 文稿（缺少标准章节："
+            + "、".join(missing_sections)
+            + f"，可能是内容过滤器拦截或输出未完成）。原始回复：{unfinished}；研究资料与现有文字稿均未覆盖。"
+        )
     generated = prune_incomplete_reviews(generated)
     candidate = album_dir / "日志" / "编辑候选稿.md"
     write_text(candidate, generated + "\n")
@@ -1075,6 +1135,7 @@ def nav_links(model: dict[str, Any]) -> str:
     if model["reviews"]:
         items.append(("reviews", "乐评"))
     items.append(("personal-evaluation", "私人评价"))
+    items.append(("listener-interaction", "听众互动"))
     return "".join(f'<a href="#{key}">{label}</a>' for key, label in items)
 
 
@@ -1178,27 +1239,34 @@ def render_personal() -> str:
     return section("07", "私人评价", inner, "personal-evaluation", "chapter--personal")
 
 
+def render_listener_interaction_section(album_dir: Path, model: dict[str, Any], entry: dict[str, Any], listener_version: str) -> str:
+    meta = model["meta"]
+    artist = meta.get("首屏小标题", entry.get("artist", ""))
+    album = meta.get("首屏主标题", entry.get("album", ""))
+    frame_title = f"{artist}《{album}》听众互动"
+    inner = f'''<div class="listener-frame-shell"><iframe class="listener-interaction-frame" id="listener-interaction-frame" src="听众互动.html?embed=1&amp;v={html.escape(listener_version, quote=True)}" title="{html.escape(frame_title, quote=True)}"></iframe></div>'''
+    return section("08", "听众互动", inner, "listener-interaction", "chapter--interaction")
+
+
 def render_sources(model: dict[str, Any]) -> str:
     if not model["sources"]:
         return ""
     items = "".join(f'<li><a href="{html.escape(item["url"])}" target="_blank" rel="noreferrer">{html.escape(item["label"])}</a></li>' for item in model["sources"])
-    return section("08", "资料来源", f'<ul class="source-list source-list--wide">{items}</ul>', "sources")
+    return section("09", "资料来源", f'<ul class="source-list source-list--wide">{items}</ul>', "sources")
 
 
-def render_site(model: dict[str, Any], theme: dict[str, Any], assets: dict[str, Any], album_dir: Path, entry: dict[str, Any], style_version: str = "", script_version: str = "") -> str:
+def render_site(model: dict[str, Any], theme: dict[str, Any], assets: dict[str, Any], album_dir: Path, entry: dict[str, Any], style_version: str = "", script_version: str = "", listener_version: str = "") -> str:
     meta = model["meta"]
     title = meta.get("浏览器标题", f'{meta.get("首屏小标题", "")}《{meta.get("首屏主标题", "")}》专辑档案')
     cover = assets.get("cover", {})
     cover_path = asset_link(album_dir, cover.get("path", "素材/封面.jpg"), meta.get("首屏主标题", "LP"), theme)
     hero = f'<section class="hero" id="top" aria-labelledby="hero-title"><div class="hero__copy"><p class="eyebrow">{html.escape(meta.get("首屏小标题", ""))}</p><h1 id="hero-title">{html.escape(meta.get("首屏主标题", ""))}</h1><dl class="hero__meta"><div><dt>Year</dt><dd>{html.escape(meta.get("Year", ""))}</dd></div><div><dt>Genre</dt><dd>{html.escape(meta.get("Genre", ""))}</dd></div><div><dt>City</dt><dd>{html.escape(meta.get("City", ""))}</dd></div><div><dt>Tracks</dt><dd>{len(model["tracks"])}</dd></div></dl><a class="text-link" href="#artwork">走进专辑 <span aria-hidden="true">↓</span></a></div><figure class="hero__cover"><img src="{html.escape(cover_path)}" alt="{html.escape(cover.get("alt", meta.get("封面替代文本", "专辑封面")))}" width="1200" height="1200" decoding="async" fetchpriority="high"></figure></section>'
-    sections = [render_artwork(model, theme), render_artist(model, theme, assets, album_dir), render_making(model), render_style(model), render_tracks(model), render_reviews(model), render_personal(), render_sources(model)]
+    sections = [render_artwork(model, theme), render_artist(model, theme, assets, album_dir), render_making(model), render_style(model), render_tracks(model), render_reviews(model), render_personal(), render_listener_interaction_section(album_dir, model, entry, listener_version), render_sources(model)]
     template = read_text(TEMPLATES / "网站模板.html")
-    replacements = {"__META_DESCRIPTION__": html.escape(meta.get("页面描述", title)), "__THEME_COLOR__": theme["palette"]["paper"], "__BODY_CLASS__": "theme-" + theme["active"], "__SKIP_LINK__": html.escape(meta.get("跳至正文链接", "跳至正文")), "__SITE_TITLE__": html.escape(title), "__BRAND__": html.escape(meta.get("页头品牌", f'唱片档案 · No. {entry.get("index", 0):02d}')), "__NAV__": nav_links(model), "__HERO__": hero, "__ARTWORK__": sections[0], "__ARTIST__": sections[1], "__MAKING__": sections[2], "__STYLE__": sections[3], "__TRACKS__": sections[4], "__REVIEWS__": sections[5], "__PERSONAL__": sections[6], "__SOURCES__": sections[7], "__FOOTER_BRAND__": html.escape(meta.get("页头品牌", f'唱片档案 · No. {entry.get("index", 0):02d}')), "__STYLE_VERSION__": html.escape(style_version), "__SCRIPT_VERSION__": html.escape(script_version)}
+    replacements = {"__META_DESCRIPTION__": html.escape(meta.get("页面描述", title)), "__THEME_COLOR__": theme["palette"]["paper"], "__BODY_CLASS__": "theme-" + theme["active"], "__SKIP_LINK__": html.escape(meta.get("跳至正文链接", "跳至正文")), "__SITE_TITLE__": html.escape(title), "__BRAND__": html.escape(meta.get("页头品牌", f'唱片档案 · No. {entry.get("index", 0):02d}')), "__NAV__": nav_links(model), "__HERO__": hero, "__ARTWORK__": sections[0], "__ARTIST__": sections[1], "__MAKING__": sections[2], "__STYLE__": sections[3], "__TRACKS__": sections[4], "__REVIEWS__": sections[5], "__PERSONAL__": sections[6], "__LISTENER_INTERACTION__": sections[7], "__SOURCES__": sections[8], "__FOOTER_BRAND__": html.escape(meta.get("页头品牌", f'唱片档案 · No. {entry.get("index", 0):02d}')), "__STYLE_VERSION__": html.escape(style_version), "__SCRIPT_VERSION__": html.escape(script_version)}
     for key, value in replacements.items():
         template = template.replace(key, value)
     return template
-
-
 def render_css(theme: dict[str, Any]) -> str:
     template = read_text(TEMPLATES / "网站模板.css")
     p, f = theme["palette"], theme["fonts"]
@@ -1206,7 +1274,8 @@ def render_css(theme: dict[str, Any]) -> str:
     for key, value in values.items():
         template = template.replace(key, value)
     contrast = read_text(TEMPLATES / "网站对比度样式.css")
-    return template.rstrip() + "\n\n" + contrast.strip() + "\n"
+    interaction_css = read_text(TEMPLATES / "听众互动父页.css").strip()
+    return template.rstrip() + "\n\n" + contrast.strip() + "\n\n" + interaction_css + "\n"
 
 
 def render_js(model: dict[str, Any]) -> str:
@@ -1226,7 +1295,8 @@ def render_js(model: dict[str, Any]) -> str:
     template = template.replace("__TRACKS_JSON__", json.dumps(tracks, ensure_ascii=False, indent=2))
     template = template.replace("__AUTHOR_EVALUATION_JSON__", json.dumps(author, ensure_ascii=False, indent=2))
     template = template.replace("__TRACK_GROUPS_JSON__", json.dumps(groups, ensure_ascii=False))
-    return template
+    interaction_js = read_text(TEMPLATES / "听众互动父页.js").strip()
+    return template.rstrip() + "\n" + interaction_js + "\n"
 
 
 def style_slug(term: str) -> str:
@@ -1293,6 +1363,45 @@ def style_leaf(term: str) -> str:
     return re.sub(r"\s*[（(][^（）()]*[）)]\s*$", "", leaf).strip()
 
 
+PENDING_STYLE_RE = re.compile(r"[（(]\s*待审核\s*[）)]\s*$")
+STYLE_TERM_SPLIT_RE = re.compile(r"[｜|,，、;；\n]+")
+
+
+def is_pending_style_term(term: str) -> bool:
+    return bool(PENDING_STYLE_RE.search((term or "").strip()))
+
+
+def style_category_names() -> set[str]:
+    return {style_leaf(name).lower() for name in style_groups() if name.strip()}
+
+
+def normalize_style_terms(value: str) -> list[str]:
+    specific: list[str] = []
+    categories: list[str] = []
+    category_names = style_category_names()
+    for raw in STYLE_TERM_SPLIT_RE.split(value or ""):
+        raw = raw.strip()
+        if not raw:
+            continue
+        found = find_style_entry(raw)
+        if found:
+            normalized = found[1]["en"]
+            bucket = specific
+        else:
+            leaf = style_leaf(raw)
+            if not leaf or is_placeholder(leaf):
+                continue
+            if leaf.lower() in category_names:
+                normalized = leaf
+                bucket = categories
+            else:
+                normalized = leaf + ("（待审核）" if is_pending_style_term(raw) else "")
+                bucket = specific
+        if all(item.lower() != normalized.lower() for item in bucket):
+            bucket.append(normalized)
+    return specific or categories
+
+
 def style_term_candidates(term: str) -> set[str]:
     cleaned = term.strip()
     candidates = {cleaned.lower()}
@@ -1319,7 +1428,6 @@ def style_display_name(term: str) -> str:
 
 
 def style_link(term: str) -> str:
-    lower = term.lower().strip()
     found = find_style_entry(term)
     if found:
         category, item = found
@@ -1336,12 +1444,13 @@ def style_link(term: str) -> str:
             category_file = style_slug(category) or "摇滚"
         slug = style_slug(item["en"]) or "pending"
         return f"../../../音乐风格词典/{category_file}.html#{slug}"
-    slug = style_slug(term) or "pending"
+    clean_term = style_leaf(term) or term.strip()
+    slug = style_slug(clean_term) or "pending"
     pending_path = STYLE_DIR / "待审核词条.json"
     pending = load_json(pending_path, {"styles": []})
-    known = {item["term"].lower() for item in pending.get("styles", [])}
-    if lower not in known:
-        pending.setdefault("styles", []).append({"term": term, "slug": slug, "status": "pending", "description": "这是新专辑使用、但共享词典尚未定义的音乐类型。发布前需要确认定义、分类和代表作品。"})
+    known = {style_leaf(item.get("term", "")).lower() for item in pending.get("styles", [])}
+    if clean_term.lower() not in known:
+        pending.setdefault("styles", []).append({"term": clean_term, "slug": slug, "status": "pending", "description": "这是新专辑使用、但共享词典尚未定义的音乐类型。发布前需要确认定义、分类和代表作品。"})
         save_json(pending_path, pending)
     return f"../../../音乐风格词典/待审核.html#{slug}"
 
@@ -1407,12 +1516,15 @@ def build_site(album_dir: Path, entry: dict[str, Any], strict: bool = False) -> 
     assets = ensure_assets(album_dir, model, theme)
     site_dir = album_dir / "网页"
     site_dir.mkdir(parents=True, exist_ok=True)
+    if (album_dir / "设计" / "互动数据.json").exists() or not (site_dir / "听众互动.html").exists():
+        LISTENER_INTERACTION.render_page(album_dir, model, theme, assets)
+    listener_version = hashlib.sha256((site_dir / "听众互动.html").read_bytes()).hexdigest()[:12]
     site_css = render_css(theme)
     write_text(site_dir / "样式.css", site_css)
     style_version = hashlib.sha256((site_dir / "样式.css").read_bytes()).hexdigest()[:12]
     write_text(site_dir / "脚本.js", render_js(model))
     script_version = hashlib.sha256((site_dir / "脚本.js").read_bytes()).hexdigest()[:12]
-    write_text(site_dir / "index.html", render_site(model, theme, assets, album_dir, entry, style_version, script_version))
+    write_text(site_dir / "index.html", render_site(model, theme, assets, album_dir, entry, style_version, script_version, listener_version))
     ensure_favicon(album_dir, theme)
     build_pending_page()
     entry["accent"] = theme["palette"]["accent"]

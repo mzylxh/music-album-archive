@@ -1,0 +1,3 @@
+/* 08 听众互动 */
+.chapter--interaction .listener-frame-shell { width: 100%; }
+.chapter--interaction .listener-interaction-frame { display: block; width: 100%; height: 1200px; border: 1px solid var(--line); background: var(--paper); }

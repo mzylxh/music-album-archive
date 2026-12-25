@@ -184,12 +184,47 @@ class PipelineTests(unittest.TestCase):
             with self.assertRaises(pipeline.PipelineError):
                 pipeline.parse_scores(bad)
 
+    def test_incomplete_editorial_reply_is_detected(self):
+        refusal = "抱歉，上一轮内容被内容过滤器拦截，我无法重试或通过改写绕过限制。"
+        self.assertEqual(pipeline.missing_copy_sections(refusal), list(pipeline.REQUIRED_COPY_SECTIONS))
+        self.assertEqual(pipeline.missing_copy_sections(SAMPLE_COPY), [])
+
     def test_parse_track_labels(self):
         model = pipeline.parse_copy(self.album / "文字稿" / "文字稿.md")
         self.assertEqual([track["title"] for track in model["tracks"]], ["First Track", "Second Track"])
         self.assertEqual(model["tracks"][0]["transitionLabel"], "01 → 02")
         self.assertEqual(model["tracks"][1]["transitionLabel"], "02 → 结束")
         self.assertEqual(model["personal"]["scores"]["replayDesire"], 4)
+    def test_style_terms_normalize_enumeration_and_pending_labels(self):
+        raw = "Pop（待审核）、pop rock（待审核）、chamber pop（待审核）、art pop（待审核）"
+        self.assertEqual(pipeline.normalize_style_terms(raw), ["pop rock", "chamber pop", "art pop"])
+        self.assertEqual(pipeline.normalize_style_terms("Rock｜post-punk｜post-punk"), ["post-punk"])
+        self.assertEqual(pipeline.normalize_style_terms("Pop"), ["Pop"])
+
+    def test_pending_style_terms_pass_validation_until_publish(self):
+        copy_path = self.album / "文字稿" / "文字稿.md"
+        copy_text = copy_path.read_text(encoding="utf-8")
+        copy_path.write_text(copy_text.replace("art rock｜post-punk", "test-only-pop（待审核）｜art rock"), encoding="utf-8")
+        model = pipeline.parse_copy(copy_path)
+        self.assertEqual(model["style"]["terms"], ["test-only-pop（待审核）", "art rock"])
+        issues = pipeline.validate_model(model, strict=True)
+        self.assertFalse(any("test-only-pop" in issue for issue in issues))
+
+        copy_path.write_text(copy_text.replace("art rock｜post-punk", "Pop"), encoding="utf-8")
+        category_model = pipeline.parse_copy(copy_path)
+        category_issues = pipeline.validate_model(category_model, strict=True)
+        self.assertTrue(any("顶层分类" in issue for issue in category_issues))
+
+    def test_pending_style_link_stores_clean_term(self):
+        style_dir = self.tmp / "dictionary-pending"
+        style_dir.mkdir(exist_ok=True)
+        (style_dir / "词条内容.md").write_text("# 词典\n\n## Pop\n\n### Test / 测试\n\n#### test-pop / 测试流行\n\n说明。\n", encoding="utf-8")
+        with patch.object(pipeline, "STYLE_DIR", style_dir):
+            href = pipeline.style_link("city pop（待审核）")
+            pending = json.loads((style_dir / "待审核词条.json").read_text(encoding="utf-8"))
+        self.assertTrue(href.endswith("待审核.html#city-pop"))
+        self.assertEqual(pending["styles"][0]["term"], "city pop")
+        self.assertEqual(pending["styles"][0]["slug"], "city-pop")
 
     def test_md_inline_handles_code_relative_links_and_parentheses(self):
         raw = "查看 `素材/封面.jpg`、[Wikipedia](https://en.wikipedia.org/wiki/Continuum_(John_Mayer_album)#Cover_art) 与 [素材清单](../素材/素材清单.json)。"
@@ -287,6 +322,35 @@ class PipelineTests(unittest.TestCase):
         )
         self.assertEqual(pipeline.research_issues(self.album), [])
 
+    def test_research_tracklist_with_leading_act_column_is_accepted(self):
+        research = self.album / "研究资料"
+        references = self.album / "参考资料"
+        research.mkdir()
+        references.mkdir()
+        dossier = (
+            "# Test Album\n\n- 艺人：Test Artist\n- 专辑：Test Album\n- 发行日期：2026-01-01\n\n"
+            "| 幕次 | 曲序 | 曲名 |\n|---|---:|---|\n"
+            "| 第一幕 秋 | 1 | First Track |\n"
+            "| 第一幕 秋 | 2 | Second Track |\n\n"
+            + "可核实的研究内容。" * 120
+        )
+        (research / "研究档案.md").write_text(dossier, encoding="utf-8")
+        (references / "资料来源.md").write_text(
+            "# Sources\n\n- [One](https://source-one.test/one)\n- [Two](https://source-two.test/two)\n- [Three](https://source-three.test/three)\n",
+            encoding="utf-8",
+        )
+        self.assertEqual(pipeline.research_issues(self.album), [])
+
+    def test_clean_generated_markdown_strips_body_template_advisories(self):
+        raw = (
+            "# Test Album\n\n> 版本：1.0\n\n"
+            "## 01 视觉设计\n\n> 允许边界：不要写主题预设。\n\n封面正文。\n"
+        )
+        cleaned = pipeline.clean_generated_markdown(raw)
+        self.assertIn("> 版本：1.0", cleaned)
+        self.assertNotIn("允许边界", cleaned)
+        self.assertIn("封面正文。", cleaned)
+
     def test_progress_lines_are_incremental(self):
         path = self.album / "日志" / "研究进度.md"
         path.parent.mkdir()
@@ -353,6 +417,37 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("First Track", js)
         self.assertNotIn("__TRACKS_JSON__", js)
         self.assertTrue((result["site"] / "样式.css").exists())
+
+    def test_build_site_generates_listener_interaction_and_author_scores(self):
+        entry = {"slug": "test-album", "artist": "Test Artist", "album": "Test Album", "index": 99, "status": "draft"}
+        result = pipeline.build_site(self.album, entry, strict=False)
+        site = result["site"]
+        html = (site / "index.html").read_text(encoding="utf-8")
+        js = (site / "脚本.js").read_text(encoding="utf-8")
+        css = (site / "样式.css").read_text(encoding="utf-8")
+        page = (site / "听众互动.html").read_text(encoding="utf-8")
+        data = json.loads((self.album / "设计" / "互动数据.json").read_text(encoding="utf-8"))
+        self.assertIn('id="listener-interaction-frame"', html)
+        self.assertIn('href="#listener-interaction"', html)
+        self.assertIn("资料来源", html)
+        self.assertIn(".listener-interaction-frame", css)
+        self.assertIn("listener-interaction-height-request", js)
+        self.assertIn('"configured": true', js)
+        self.assertIn("Test Album · 听众互动", page)
+        self.assertIn("album-listener-", page)
+        self.assertIn('"authorScores": {', page)
+        self.assertIn('"replayDesire": 4', page)
+        self.assertEqual(len(data["trackVotes"]), 2)
+        self.assertTrue(all(sum(counts) == data["listenerTotal"] for counts in data["ratingCounts"].values()))
+
+    def test_build_site_preserves_legacy_listener_page_without_data(self):
+        site = self.album / "网页"
+        site.mkdir()
+        legacy = site / "听众互动.html"
+        legacy.write_text("<!doctype html><title>legacy listener</title>", encoding="utf-8")
+        entry = {"slug": "test-album", "artist": "Test Artist", "album": "Test Album", "index": 99, "status": "draft"}
+        pipeline.build_site(self.album, entry, strict=False)
+        self.assertEqual(legacy.read_text(encoding="utf-8"), "<!doctype html><title>legacy listener</title>")
 
     def test_theme_with_mid_gray_mist_keeps_readable_ink(self):
         theme = pipeline.normalize_theme({
@@ -588,6 +683,7 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("中文释义", editorial_prompt)
         self.assertNotIn("只写一句英文歌词", editorial_prompt)
         self.assertIn("首页主风格", editorial_prompt)
+        self.assertIn("不列 Rock、Pop 等顶层分类", editorial_prompt)
         self.assertIn("不要为了加粗把词语生硬提前到句首", editorial_prompt)
         self.assertIn("而不是", editorial_prompt)
 
