@@ -118,28 +118,30 @@ a { color: inherit; text-decoration: none; }
 }
 .site-nav a:hover { border-color: currentColor; }
 .site-nav__sep { opacity: 0.45; }
-.offline-pill {
+.site-nav .site-back-link {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 30px;
-  padding: 4px 11px 5px;
-  color: var(--ink-soft);
-  background: rgba(255, 252, 244, 0.42);
-  border: 1px solid var(--line);
+  gap: 7px;
+  min-height: 38px;
+  padding: 7px 14px 8px;
+  color: var(--ink);
+  background: rgba(255, 252, 244, 0.52);
+  border: 1px solid rgba(75, 62, 49, 0.24);
   border-radius: 999px;
+  box-shadow: 0 6px 14px rgba(61, 52, 38, 0.08);
   font-family: var(--sans);
-  font-size: 11.5px;
-  letter-spacing: 0.08em;
-  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
-.offline-pill::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 3px rgba(56, 83, 61, 0.12);
+.site-nav .site-back-link span { font-family: var(--mono); font-size: 16px; line-height: 1; }
+.site-nav .site-back-link:hover {
+  background: rgba(255, 253, 247, 0.88);
+  border-color: rgba(75, 62, 49, 0.46);
+  box-shadow: 0 8px 18px rgba(61, 52, 38, 0.12);
+  transform: translateY(-1px);
 }
 
 .hero {
@@ -678,7 +680,7 @@ a { color: inherit; text-decoration: none; }
   .site-head { padding-top: 16px; }
   .site-nav { font-size: 11px; gap: 7px; }
   .site-nav a { min-height: 44px; }
-  .offline-pill { min-height: 27px; padding: 3px 9px; font-size: 10.5px; }
+  .site-nav .site-back-link { min-height: 44px; }
   .hero { gap: 27px; padding: 38px 0 28px; }
   .hero h1 { margin: 15px 0 22px; font-size: clamp(3.55rem, 18vw, 5rem); }
   .hero__lede { font-size: 15.5px; line-height: 1.85; }
@@ -724,11 +726,10 @@ a { color: inherit; text-decoration: none; }
   <div class="page">
     <header class="site-head">
       <nav class="site-nav" aria-label="网站导航">
-        <a href="../index.html">唱片档案</a>
+        <a class="site-back-link" href="../index.html"><span aria-hidden="true">←</span>返回主页</a>
         <span class="site-nav__sep">/</span>
         <span aria-current="page">听众推荐</span>
       </nav>
-      <span class="offline-pill">离线演示</span>
     </header>
 
     <main>

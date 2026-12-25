@@ -290,6 +290,122 @@ h1 {
   font-weight: 400;
 }
 
+.suggestion-board {
+  margin-top: clamp(46px, 6vw, 76px);
+  padding: clamp(24px, 3.4vw, 38px);
+  background: rgba(242, 231, 209, 0.78);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  box-shadow: 0 18px 42px rgba(52, 45, 34, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.62);
+}
+.suggestion-board__head {
+  margin-bottom: 24px;
+  padding-bottom: 17px;
+  border-bottom: 1px solid var(--line);
+}
+.suggestion-board__eyebrow {
+  margin: 0 0 5px;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+.suggestion-board h2 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(1.85rem, 3vw, 2.55rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.suggestion-board__layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(24px, 4vw, 44px);
+  align-items: start;
+}
+.suggestion-form { display: grid; gap: 14px; }
+.suggestion-field { display: block; }
+.suggestion-field > span {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.suggestion-field > span small { margin-left: 4px; color: var(--ink-soft); font-weight: 400; }
+.suggestion-field input,
+.suggestion-field textarea {
+  display: block;
+  width: 100%;
+  padding: 11px 13px;
+  color: var(--ink);
+  background: rgba(255, 250, 238, 0.72);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  outline: none;
+  font-family: var(--serif);
+  font-size: 1rem;
+  line-height: 1.65;
+  transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+.suggestion-field textarea { min-height: 112px; resize: vertical; }
+.suggestion-field input::placeholder,
+.suggestion-field textarea::placeholder { color: rgba(91, 81, 69, 0.62); }
+.suggestion-field input:focus,
+.suggestion-field textarea:focus {
+  background: #fffaf0;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(59, 87, 63, 0.12);
+}
+.suggestion-form__bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.suggestion-count { color: var(--ink-soft); font-family: var(--mono); font-size: 0.68rem; }
+.suggestion-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 18px 0 20px;
+  color: #fff8e9;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background 170ms ease, transform 190ms ease, box-shadow 190ms ease;
+}
+.suggestion-submit:hover:not(:disabled) { background: #2f4934; box-shadow: 0 10px 20px rgba(59, 87, 63, 0.2); transform: translateY(-1px); }
+.suggestion-submit:disabled { cursor: not-allowed; opacity: 0.46; }
+.suggestion-status {
+  display: none;
+  margin: 0;
+  padding: 10px 13px 11px;
+  border-radius: 12px;
+  font-family: var(--sans);
+  font-size: 0.77rem;
+  line-height: 1.65;
+}
+.suggestion-status.is-error { display: block; color: #7b2f26; background: #f3dfd9; border: 1px solid rgba(138, 53, 43, 0.16); }
+.suggestion-status.is-success { display: block; color: #2c4432; background: #dfe9de; border: 1px solid rgba(56, 83, 61, 0.16); }
+.suggestion-feed { display: grid; gap: 12px; max-height: 390px; overflow: auto; padding-right: 4px; }
+.suggestion-item {
+  padding: 15px 17px 14px;
+  background: rgba(255, 250, 238, 0.74);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.suggestion-item__text { margin: 0; color: var(--ink); font-family: var(--serif); font-size: 1rem; line-height: 1.75; overflow-wrap: anywhere; }
+.suggestion-item__meta { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; color: var(--ink-soft); font-family: var(--mono); font-size: 0.67rem; }
+.suggestion-empty { margin: 0; padding: 28px 16px; color: var(--ink-soft); border: 1px dashed var(--line); border-radius: 16px; font-family: var(--serif); font-size: 0.95rem; text-align: center; }
+
 .site-footer {
   display: flex;
   align-items: center;
@@ -331,6 +447,7 @@ h1 {
   .masthead__intro { align-items: flex-start; flex-direction: column; gap: 14px; }
   .masthead__links { justify-content: flex-start; }
   .album-card { flex-basis: calc((100% - var(--gap)) / 2); }
+  .suggestion-board__layout { grid-template-columns: 1fr; }
 }
 @media (max-width: 580px) {
   .shell, .site-footer { width: min(100% - 36px, 520px); }
@@ -341,6 +458,9 @@ h1 {
   .masthead__links { width: 100%; gap: 10px; }
   .masthead__link { flex: 1 1 152px; min-height: 54px; padding: 0 8px 0 13px; gap: 8px; font-size: 0.9rem; white-space: nowrap; }
   .masthead__link span { width: 28px; height: 28px; font-size: 0.94rem; }
+  .suggestion-board { padding: 21px 16px; border-radius: 22px; }
+  .suggestion-board__head { margin-bottom: 19px; padding-bottom: 14px; }
+  .suggestion-feed { max-height: none; }
   .album-grid { --gap: 14px; }
   .album-card { flex-basis: calc((100% - var(--gap)) / 2); padding: 8px; box-shadow: 0 10px 22px rgba(52, 45, 34, 0.12), 0 2px 5px rgba(52, 45, 34, 0.07); }
   .album-card__copy { padding: 11px 2px 2px; }
@@ -440,14 +560,170 @@ h1 {
 <a class="album-card" href="专辑/raye-this-music-may-contain-hope/网页/index.html"><div class="album-card__media"><img class="album-card__cover" src="专辑/raye-this-music-may-contain-hope/素材/封面.jpg?v=12960662c99f" alt="乌云下的草甸上，一名红裙女子拉扯通向高处蓝色专辑标题牌的绳索，右侧有一枝红玫瑰" width="1200" height="1200" loading="lazy" decoding="async"></div><div class="album-card__copy"><p class="album-card__artist">RAYE</p><h2>THIS MUSIC MAY CONTAIN HOPE.</h2><div class="album-card__meta"><span>2026</span><span class="album-card__genre">Pop</span></div></div></a>
 <a class="album-card" href="专辑/chilichill乐团-每到夜里我就很饿/网页/index.html"><div class="album-card__media"><img class="album-card__cover" src="专辑/chilichill乐团-每到夜里我就很饿/素材/封面.jpg?v=1405c1d2989f" alt="ChiliChill乐团《每到夜里我就很饿》专辑封面：浅青色底上，红色皱褶塑料袋罩住一把红色塑料叉，右下角为白色手写ChiliChill字标" width="1200" height="1200" loading="lazy" decoding="async"></div><div class="album-card__copy"><p class="album-card__artist">ChiliChill乐团</p><h2>每到夜里我就很饿</h2><div class="album-card__meta"><span>2022</span><span class="album-card__genre">Pop</span></div></div></a>
     </section>
+    <section class="suggestion-board" id="suggestions" aria-labelledby="suggestions-title">
+      <header class="suggestion-board__head">
+        <p class="suggestion-board__eyebrow">OPEN NOTES</p>
+        <h2 id="suggestions-title">畅所欲言</h2>
+      </header>
+      <div class="suggestion-board__layout">
+        <form class="suggestion-form" id="suggestion-form" novalidate autocomplete="off">
+          <label class="suggestion-field">
+            <span>怎么称呼你 <small>选填</small></span>
+            <input id="suggestion-author" type="text" maxlength="18" placeholder="匿名听众">
+          </label>
+          <label class="suggestion-field">
+            <span>想说的话</span>
+            <textarea id="suggestion-text" maxlength="160" placeholder="写下你对唱片档案、专辑或网站的建议。"></textarea>
+          </label>
+          <div class="suggestion-form__bar">
+            <span class="suggestion-count" id="suggestion-count">0 / 160</span>
+            <button class="suggestion-submit" id="suggestion-submit" type="submit" disabled>提交留言 <span aria-hidden="true">→</span></button>
+          </div>
+          <p class="suggestion-status" id="suggestion-status" role="alert" aria-live="assertive"></p>
+        </form>
+        <div class="suggestion-feed" id="suggestion-feed" aria-live="polite"></div>
+      </div>
+    </section>
   </main>
   <footer class="site-footer">
     <p>唱片档案 · 共 20 张专辑</p>
     <p class="site-footer__release">
-      <span>上传时间：<time datetime="2026-12-25T22:26:19+08:00">2026-12-25 22:26（北京时间）</time></span>
-      <span>上传版本：<strong class="site-footer__version">v2026.12.25.5</strong></span>
+      <span>上传时间：<time datetime="2026-12-25T22:52:01+08:00">2026-12-25 22:52（北京时间）</time></span>
+      <span>上传版本：<strong class="site-footer__version">v2026.12.25.6</strong></span>
     </p>
     <a href="#top">回到顶部 ↑</a>
   </footer>
+  <script>
+    (() => {
+      "use strict";
+      const STORE_KEY = "albumArchive.homeSuggestions.v1";
+      const CHANNEL_NAME = "albumArchive.homeSuggestions";
+      const BLOCK_RULES = [
+        { pattern: /(?:https?:\/\/|www\.|[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,})/i, message: "请去掉链接或邮箱。" },
+        { pattern: /(?:加我(?:微信|qq|vx)|代购|刷单|返利|免费领取|色情|裸聊|约炮)/i, message: "这段内容不适合公开展示，请修改后再提交。" },
+        { pattern: /(?:傻逼|煞笔|操你|草泥马|去死|滚蛋|贱人|婊子|他妈|妈的|fuck(?:er|ing)?|shit|bitch|asshole|cunt)/i, message: "请使用不带侮辱或攻击性的表达。" },
+        { pattern: /(?:^|\D)1[3-9]\d{9}(?:\D|$)/, message: "请去掉电话号码。" },
+        { pattern: /(.)\1{9,}/, message: "文字里有异常重复，请改得自然一些。" }
+      ];
+      const RELEVANCE = /(?:唱片|专辑|音乐|歌|曲|风格|词典|档案|网站|页面|首页|推荐|留言|栏目|内容|资料|互动|封面|视觉|文字|字体|排版|体验|功能|建议|希望|增加|补充|收录|歌手|乐队|声音|旋律|乐评|评分|album|music|record|song|artist|website|page|dictionary|recommend|listen)/i;
+      const form = document.getElementById("suggestion-form");
+      const authorInput = document.getElementById("suggestion-author");
+      const textInput = document.getElementById("suggestion-text");
+      const countNode = document.getElementById("suggestion-count");
+      const submitButton = document.getElementById("suggestion-submit");
+      const statusNode = document.getElementById("suggestion-status");
+      const feed = document.getElementById("suggestion-feed");
+      let items = loadItems();
+      let channel = null;
+
+      function clean(value, max) {
+        return typeof value === "string" ? value.replace(/\s+/g, " ").trim().slice(0, max) : "";
+      }
+      function makeId() {
+        return typeof crypto !== "undefined" && typeof crypto.randomUUID === "function" ? crypto.randomUUID() : "note-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+      }
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[ch]));
+      }
+      function normalize(value) {
+        if (!Array.isArray(value)) return null;
+        return value.map((item) => {
+          if (!item || typeof item !== "object") return null;
+          const savedText = clean(item.text, 160);
+          if (!savedText) return null;
+          return { id: typeof item.id === "string" && item.id ? item.id.slice(0, 100) : makeId(), text: savedText, author: clean(item.author, 18) || "匿名听众", createdAt: Number.isFinite(Number(item.createdAt)) ? Number(item.createdAt) : Date.now() };
+        }).filter(Boolean);
+      }
+      function loadItems() {
+        try {
+          const raw = localStorage.getItem(STORE_KEY);
+          if (raw === null) return [];
+          return normalize(JSON.parse(raw)) || [];
+        } catch (_) { return []; }
+      }
+      function saveItems() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(items.slice(0, 100))); } catch (_) {}
+      }
+      function broadcast() {
+        if (!channel) return;
+        try { channel.postMessage({ type: "sync", items }); } catch (_) {}
+      }
+      function relativeTime(timestamp) {
+        const diff = Math.max(0, Date.now() - timestamp);
+        if (diff < 60000) return "刚刚";
+        if (diff < 3600000) return Math.floor(diff / 60000) + " 分钟前";
+        if (diff < 86400000) return Math.floor(diff / 3600000) + " 小时前";
+        try { return new Intl.DateTimeFormat("zh-CN", { month: "numeric", day: "numeric" }).format(timestamp); } catch (_) { return new Date(timestamp).toLocaleDateString(); }
+      }
+      function render() {
+        if (!items.length) {
+          feed.innerHTML = '<p class="suggestion-empty">还没有留言。</p>';
+          return;
+        }
+        feed.innerHTML = [...items].sort((a, b) => b.createdAt - a.createdAt).map((item) => `
+          <article class="suggestion-item">
+            <p class="suggestion-item__text">${escapeHtml(item.text)}</p>
+            <footer class="suggestion-item__meta"><span>${escapeHtml(item.author)}</span><time>${escapeHtml(relativeTime(item.createdAt))}</time></footer>
+          </article>`).join("");
+      }
+      function updateControls() {
+        const length = [...textInput.value].length;
+        countNode.textContent = length + " / 160";
+        submitButton.disabled = !textInput.value.trim();
+      }
+      function setStatus(type, message) {
+        statusNode.className = "suggestion-status" + (type ? " is-" + type : "");
+        statusNode.textContent = message || "";
+      }
+      function review(author, text) {
+        const cleanAuthor = clean(author, 18) || "匿名听众";
+        const cleanText = clean(text, 160);
+        if ([...cleanText].length < 4) return { ok: false, message: "留言内容太短，请至少写一句完整的话。" };
+        if (/[\u0000-\u001f\u007f]/.test(author + text)) return { ok: false, message: "请输入正常的文字内容。" };
+        for (const value of [cleanAuthor, cleanText]) {
+          for (const rule of BLOCK_RULES) {
+            if (rule.pattern.test(value)) return { ok: false, message: rule.message };
+          }
+        }
+        if (!RELEVANCE.test(cleanText)) return { ok: false, message: "留言需要与唱片档案、音乐、专辑或网站建议有关。" };
+        return { ok: true, author: cleanAuthor, text: cleanText };
+      }
+      try {
+        if ("BroadcastChannel" in window) {
+          channel = new BroadcastChannel(CHANNEL_NAME);
+          channel.addEventListener("message", (event) => {
+            if (!event.data || event.data.type !== "sync") return;
+            items = normalize(event.data.items) || [];
+            saveItems();
+            render();
+          });
+        }
+      } catch (_) { channel = null; }
+      window.addEventListener("storage", (event) => {
+        if (event.key !== STORE_KEY || !event.newValue) return;
+        try {
+          const next = normalize(JSON.parse(event.newValue)) || [];
+          if (JSON.stringify(next) !== JSON.stringify(items)) { items = next; render(); }
+        } catch (_) {}
+      });
+      textInput.addEventListener("input", () => { updateControls(); if (statusNode.textContent) setStatus("", ""); });
+      authorInput.addEventListener("input", () => { if (statusNode.textContent) setStatus("", ""); });
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const result = review(authorInput.value, textInput.value);
+        if (!result.ok) { setStatus("error", result.message); textInput.focus(); return; }
+        items.unshift({ id: makeId(), author: result.author, text: result.text, createdAt: Date.now() });
+        saveItems();
+        broadcast();
+        render();
+        feed.scrollTop = 0;
+        textInput.value = "";
+        updateControls();
+        setStatus("success", "语言合规 ✓　关联清晰 ✓　已直接展示");
+      });
+      updateControls();
+      render();
+    })();
+  </script>
 </body>
 </html>

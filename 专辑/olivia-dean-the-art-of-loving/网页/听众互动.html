@@ -1646,16 +1646,50 @@
         const item = event.target.closest("[data-memory-id]");
         if (item) selectMemory(item.dataset.memoryId);
       });
-      memoryForm.addEventListener("submit", (event) => {
+      const MEMORY_BLOCK_RULES = [
+        { pattern: /(?:https?:\/\/|www\.|[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,})/i, message: "请去掉链接或邮箱。" },
+        { pattern: /(?:加我(?:微信|qq|vx)|代购|刷单|返利|免费领取|色情|裸聊|约炮)/i, message: "这段内容不适合公开展示，请修改后再提交。" },
+        { pattern: /(?:傻逼|煞笔|操你|草泥马|去死|滚蛋|贱人|婊子|他妈|妈的|fuck(?:er|ing)?|shit|bitch|asshole|cunt)/i, message: "请使用不带侮辱或攻击性的表达。" },
+        { pattern: /(?:^|\D)1[3-9]\d{9}(?:\D|$)/, message: "请去掉电话号码。" },
+        { pattern: /(.)\1{9,}/, message: "文字里有异常重复，请改得自然一些。" }
+      ];
+      const MEMORY_RELEVANCE = /(?:听|耳机|播放|循环|单曲|专辑|唱片|歌|曲|音乐|旋律|现场|演唱|演奏|钢琴|吉他|鼓|歌词|录音|磁带|黑胶|广播|电台|歌单|声音|音乐会|乐队|歌手|album|song|music|listen|headphone|record|track|band|concert|melody|piano|guitar|vinyl|radio)/i;
+      function reviewMemoryEntry(year, city, scene) {
+        const rawCity = String(city ?? "");
+        const rawScene = String(scene ?? "");
+        const cleanCity = rawCity.replace(/\s+/g, " ").trim().slice(0, 20);
+        const cleanScene = rawScene.replace(/\s+/g, " ").trim().slice(0, 32);
+        if (!Number.isInteger(year) || year < 2004 || year > maxMemoryYear) {
+          return { ok: false, message: `年份写在 2004 到 ${maxMemoryYear} 之间。` };
+        }
+        if (cleanCity.length < 2 || !/[\u3400-\u9fffA-Za-z\u00c0-\u024f]/.test(cleanCity)) {
+          return { ok: false, message: "请填写有效的城市名称。" };
+        }
+        if (cleanScene.length < 3) {
+          return { ok: false, message: "请把当时的场景写得更具体一点。" };
+        }
+        if (/[\u0000-\u001f\u007f]/.test(rawCity + rawScene)) {
+          return { ok: false, message: "请输入正常的文字内容。" };
+        }
+        for (const value of [cleanCity, cleanScene]) {
+          for (const rule of MEMORY_BLOCK_RULES) {
+            if (rule.pattern.test(value)) return { ok: false, message: rule.message };
+          }
+        }
+        if (!MEMORY_RELEVANCE.test(cleanScene)) {
+          return { ok: false, message: "场景需要和听歌、播放、专辑或音乐记忆有关。" };
+        }
+        return { ok: true, value: { year, city: cleanCity, scene: cleanScene } };
+      }
+memoryForm.addEventListener("submit", (event) => {
         event.preventDefault();
-        const year = Number(memoryYear.value);
-        const city = memoryCity.value.trim();
-        const scene = memoryScene.value.trim();
-        if (!Number.isInteger(year) || year < 2025 || year > maxMemoryYear || !city || !scene) {
-          updateMemoryControls();
+        const review = reviewMemoryEntry(Number(memoryYear.value), memoryCity.value, memoryScene.value);
+        if (!review.ok) {
+          memoryProgress.textContent = review.message;
+          announce(review.message);
           return;
         }
-        const memory = { id: uid("memory"), year, city, scene, date: "刚刚", local: true };
+        const memory = { id: uid("memory"), ...review.value, date: "刚刚", local: true };
         state.memories.push(memory);
         saveState();
         activeMemoryId = memory.id;
@@ -1663,7 +1697,7 @@
         renderMemoryMap();
         memoryForm.reset();
         updateMemoryControls();
-        announce("这段记忆已经留在地图上了。");
+        announce("这段记忆已经出现在地图上。");
       });
       [memoryYear, memoryCity, memoryScene].forEach((field) => field.addEventListener("input", updateMemoryControls));
 

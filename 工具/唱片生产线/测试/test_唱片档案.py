@@ -455,6 +455,7 @@ class PipelineTests(unittest.TestCase):
         self.assertNotIn("本机演示", page)
         self.assertNotIn("短笺经作者审核通过后", page)
         self.assertNotIn("trackVotes", page)
+        self.assertIn("function reviewMemoryEntry", page)
         self.assertTrue(all(sum(counts) == data["listenerTotal"] for counts in data["ratingCounts"].values()))
 
     def test_build_site_preserves_legacy_listener_page_without_data(self):
