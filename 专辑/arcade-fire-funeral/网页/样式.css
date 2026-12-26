@@ -398,17 +398,6 @@ a {
   background: linear-gradient(90deg, rgba(244, 234, 214, 0.24), rgba(212, 188, 142, 0.16));
 }
 
-.chapter--sources .chapter__index {
-  border: 0;
-  color: var(--red);
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  line-height: 1.5;
-  text-transform: uppercase;
-}
-
 .chapter::after {
   content: "";
   position: absolute;
@@ -2320,11 +2309,6 @@ a {
 
   .chapter__header h2 {
     font-size: clamp(2rem, 8.4vw, 3rem);
-  }
-
-  .chapter--sources .chapter__index {
-    font-size: 0.72rem;
-    transform: translateY(-8px);
   }
 }
 

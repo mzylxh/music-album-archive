@@ -2,6 +2,7 @@ import contextlib
 import io
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -281,10 +282,32 @@ class PipelineTests(unittest.TestCase):
         result = pipeline.dedupe_sources(sources)
         self.assertEqual([item["label"] for item in result], ["Apple Music", "Example One"])
 
+    def test_published_album_chapters_and_source_typography(self):
+        root = TOOL.parents[1]
+        pages = sorted((root / "专辑").glob("*/网页/index.html"))
+        self.assertEqual(len(pages), 20)
+        for page in pages:
+            html = page.read_text(encoding="utf-8")
+            with self.subTest(page=page.parent.parent.name):
+                for element_id, number, title in (
+                    ("listener-interaction", "07", "听众互动"),
+                    ("sources", "08", "资料来源"),
+                ):
+                    match = re.search(rf'<section\b[^>]*\bid="{element_id}"[^>]*>(.*?)</section>', html, re.S)
+                    self.assertIsNotNone(match)
+                    body = match.group(1)
+                    self.assertIn(f'<p class="chapter__index">{number}</p>', body)
+                    self.assertIn(f'>{title}</h2>', body)
+        css_files = sorted((root / "专辑").glob("*/网页/样式.css"))
+        self.assertEqual(len(css_files), 20)
+        for css_file in css_files:
+            self.assertNotRegex(css_file.read_text(encoding="utf-8"), r"\.chapter--sources\s+\.chapter__index")
+
     def test_sources_render_as_flat_wide_grid(self):
         model = pipeline.parse_copy(self.album / "文字稿" / "文字稿.md")
         rendered = pipeline.render_sources(model)
-        self.assertIn('<h2 class="chapter__title" id="sources-title">资料来源</h2>', rendered)
+        self.assertIn('<header class="chapter__head"><p class="chapter__index">08</p><h2 class="chapter__title" id="sources-title">资料来源</h2></header>', rendered)
+        self.assertNotIn('<p class="chapter__index">09</p>', rendered)
         self.assertIn('<ul class="source-list source-list--wide">', rendered)
         self.assertIn('href="https://example.com/source"', rendered)
         self.assertNotIn("来源索引", rendered)
@@ -441,6 +464,8 @@ class PipelineTests(unittest.TestCase):
         self.assertIn('id="listener-interaction-frame"', html)
         self.assertIn('href="#listener-interaction"', html)
         self.assertIn("资料来源", html)
+        self.assertIn('<header class="chapter__head"><p class="chapter__index">07</p><h2 class="chapter__title" id="listener-interaction-title">听众互动</h2></header>', html)
+        self.assertIn('<header class="chapter__head"><p class="chapter__index">08</p><h2 class="chapter__title" id="sources-title">资料来源</h2></header>', html)
         self.assertIn(".listener-interaction-frame", css)
         self.assertIn("listener-interaction-height-request", js)
         self.assertIn('"configured": true', js)

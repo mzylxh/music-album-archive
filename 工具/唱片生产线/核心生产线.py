@@ -1268,14 +1268,14 @@ def render_listener_interaction_section(album_dir: Path, model: dict[str, Any], 
     album = meta.get("首屏主标题", entry.get("album", ""))
     frame_title = f"{artist}《{album}》听众互动"
     inner = f'''<div class="listener-frame-shell"><iframe class="listener-interaction-frame" id="listener-interaction-frame" src="听众互动.html?embed=1&amp;v={html.escape(listener_version, quote=True)}" title="{html.escape(frame_title, quote=True)}"></iframe></div>'''
-    return section("08", "听众互动", inner, "listener-interaction", "chapter--interaction")
+    return section("07", "听众互动", inner, "listener-interaction", "chapter--interaction")
 
 
 def render_sources(model: dict[str, Any]) -> str:
     if not model["sources"]:
         return ""
     items = "".join(f'<li><a href="{html.escape(item["url"])}" target="_blank" rel="noreferrer">{html.escape(item["label"])}</a></li>' for item in dedupe_sources(model["sources"]))
-    return section("09", "资料来源", f'<ul class="source-list source-list--wide">{items}</ul>', "sources")
+    return section("08", "资料来源", f'<ul class="source-list source-list--wide">{items}</ul>', "sources")
 
 
 def render_site(model: dict[str, Any], theme: dict[str, Any], assets: dict[str, Any], album_dir: Path, entry: dict[str, Any], style_version: str = "", script_version: str = "", listener_version: str = "") -> str:
