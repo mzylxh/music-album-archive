@@ -135,7 +135,6 @@ async function readAdminData(service, action, payload) {
     const { data: details, error } = await service
       .from("recommendation_details")
       .select("content_id,artist,album_title,normalized_key,workflow_status,merged_into_content_id,created_at")
-      .is("merged_into_content_id", null)
       .order("created_at", { ascending: false })
       .limit(250);
     if (error) throw error;
@@ -155,12 +154,21 @@ async function readAdminData(service, action, payload) {
     const voteCounts = new Map();
     for (const vote of votes) voteCounts.set(vote.content_id, (voteCounts.get(vote.content_id) || 0) + 1);
     const contentById = new Map(contentRows.map((item) => [item.id, item]));
+    const detailsById = new Map((details || []).map((item) => [item.content_id, item]));
     return {
-      items: (details || []).map((item) => ({
-        ...item,
-        content_items: contentById.get(item.content_id) || null,
-        votes: voteCounts.get(item.content_id) || 0,
-      })),
+      items: (details || [])
+        .map((item) => {
+          const content = contentById.get(item.content_id) || null;
+          if (!content || content.status !== "published") return null;
+          const target = detailsById.get(item.merged_into_content_id);
+          return {
+            ...item,
+            content_items: content,
+            merged_into_label: target ? `${target.artist}《${target.album_title}》` : null,
+            votes: voteCounts.get(item.content_id) || 0,
+          };
+        })
+        .filter(Boolean),
     };
   }
 

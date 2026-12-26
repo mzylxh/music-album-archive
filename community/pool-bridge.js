@@ -92,6 +92,9 @@
     const created = timestampOf(item.createdAt);
     const fresh = timestampOf(item.freshUntil ?? 0, 0);
     const source = item.source || "listener";
+    const workflowStatus = item.workflowStatus || "open";
+    const merged = Boolean(item.merged || item.mergedInto || item.mergedIntoContentId);
+    const votable = item.votable === undefined ? (!merged && workflowStatus !== "not_planned") : Boolean(item.votable);
     return {
       id: item.id,
       artist: item.artist,
@@ -99,12 +102,16 @@
       reason: item.reason || "",
       recommender: source === "curated" ? cleanCuratedName(item.recommender) : (item.recommender || "匿名听众"),
       votes: Number(item.votes) || 0,
-      voted: Boolean(item.voted),
+      voted: votable && Boolean(item.voted),
       owned: Boolean(item.owned),
       source,
       curated: source === "curated",
       sourceLabel: item.sourceLabel || null,
-      workflowStatus: item.workflowStatus || "open",
+      workflowStatus,
+      merged,
+      mergedInto: item.mergedInto || item.mergedIntoContentId || null,
+      mergedIntoLabel: item.mergedIntoLabel || null,
+      votable,
       createdAt: created,
       freshUntil: fresh && fresh > Date.now() ? fresh : 0,
     };
@@ -190,7 +197,7 @@
           if (!String(item.id).startsWith("seed-")) await createAndVote(item);
           continue;
         }
-        if (Boolean(previous.voted) !== Boolean(item.voted)) {
+        if (item.votable !== false && Boolean(previous.voted) !== Boolean(item.voted)) {
           await backend.invokeCommunity("set_recommendation_vote", {
             contentId: item.id,
             voted: Boolean(item.voted),

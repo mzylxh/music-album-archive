@@ -192,3 +192,15 @@ test("推荐池缓存启动后立即校准并在可见期间频繁同步", () =>
     assert.match(source, /\}, 15000\);/u);
   }
 });
+
+test("已公开收集的推荐在后台与公开池保持同一集合", () => {
+  const migration = fs.readFileSync(path.join(root, "supabase", "migrations", "20261226001200_show_all_collected_recommendations.sql"), "utf8");
+  const poolPage = fs.readFileSync(path.join(root, "听众推荐池", "index.html"), "utf8");
+  const adminScript = fs.readFileSync(path.join(root, "管理", "脚本.js"), "utf8");
+  assert.match(migration, /'mergedIntoLabel'/u);
+  assert.match(migration, /'votable'/u);
+  assert.match(poolPage, /已合并到/u);
+  assert.match(poolPage, /vote-button:disabled/u);
+  assert.match(adminScript, /mergeTargets/u);
+  assert.match(adminScript, /已合并的推荐继续保留展示/u);
+});

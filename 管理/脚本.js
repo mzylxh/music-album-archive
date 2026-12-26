@@ -166,15 +166,17 @@
 
   function renderRecommendations() {
     const list = $("#recommendation-list");
-    const active = recommendations.filter((item) => !item.merged_into_content_id);
-    list.innerHTML = active.length ? active.map((item) => {
+    const mergeTargets = recommendations.filter((item) => !item.merged_into_content_id);
+    list.innerHTML = recommendations.length ? recommendations.map((item) => {
       const content = first(item.content_items) || {};
+      const merged = Boolean(item.merged_into_content_id);
       const options = Object.entries(WORKFLOW_LABELS).map(([value, label]) => `<option value="${value}" ${item.workflow_status === value ? "selected" : ""}>${label}</option>`).join("");
-      const targets = active.filter((target) => target.content_id !== item.content_id).map((target) => `<option value="${esc(target.content_id)}">${esc(target.artist)}《${esc(target.album_title)}》</option>`).join("");
+      const targets = mergeTargets.filter((target) => target.content_id !== item.content_id).map((target) => `<option value="${esc(target.content_id)}">${esc(target.artist)}《${esc(target.album_title)}》</option>`).join("");
       return `<article class="content-card" data-recommendation-id="${esc(item.content_id)}">
         <div>
           <div class="content-meta">
             <span class="badge">${esc(content.status || "pending")}</span>
+            ${merged ? `<span class="badge badge--pending">已合并到 ${esc(item.merged_into_label || "另一推荐")}</span>` : ""}
             <span>${esc(content.display_name || "匿名听众")}</span>
             <span>${Number(item.votes) || 0} 票</span>
             <time>${esc(formatDate(content.created_at || item.created_at))}</time>
@@ -183,9 +185,11 @@
           <p>${esc(content.body || "未填写推荐理由。")}</p>
         </div>
         <div class="card-actions">
-          <select data-workflow-select="${esc(item.content_id)}" aria-label="制作状态">${options}</select>
+          ${merged
+            ? '<span class="content-note">已合并的推荐继续保留展示，不再参与重复投票。</span>'
+            : `<select data-workflow-select="${esc(item.content_id)}" aria-label="制作状态">${options}</select>
           <button class="button" data-recommendation-action="workflow" data-id="${esc(item.content_id)}" type="button">更新状态</button>
-          ${targets ? `<select data-merge-target="${esc(item.content_id)}" aria-label="合并目标"><option value="">合并到…</option>${targets}</select><button class="button button--danger" data-recommendation-action="merge" data-id="${esc(item.content_id)}" type="button">合并重复项</button>` : ""}
+          ${targets ? `<select data-merge-target="${esc(item.content_id)}" aria-label="合并目标"><option value="">合并到…</option>${targets}</select><button class="button button--danger" data-recommendation-action="merge" data-id="${esc(item.content_id)}" type="button">合并重复项</button>` : ""}`}
         </div>
       </article>`;
     }).join("") : '<div class="empty-state">推荐池为空。</div>';

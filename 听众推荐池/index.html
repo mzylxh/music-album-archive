@@ -426,6 +426,21 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: 0.04em;
   white-space: nowrap;
 }
+.state-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 21px;
+  padding: 1px 8px 2px;
+  color: var(--ink-soft);
+  background: rgba(33, 30, 24, 0.07);
+  border: 1px solid rgba(33, 30, 24, 0.18);
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
 .vote-button {
   align-self: center;
   display: flex;
@@ -449,6 +464,7 @@ a { color: inherit; text-decoration: none; }
   box-shadow: 0 8px 16px rgba(33, 30, 24, 0.09);
   transform: translateY(-2px);
 }
+.vote-button:disabled { cursor: not-allowed; opacity: 0.56; transform: none; }
 .vote-button:active { transform: translateY(0); }
 .vote-arrow {
   color: currentColor;
@@ -826,10 +842,10 @@ a { color: inherit; text-decoration: none; }
     <span class="toast__mark" aria-hidden="true">✓</span>
     <span id="toast-text"></span>
 </div>
-  <script src="../community/vendor/supabase.js?v=20261226.5"></script>
-  <script src="../community/config.js?v=20261226.5"></script>
-  <script src="../community/core.js?v=20261226.5"></script>
-  <script src="../community/pool-bridge.js?v=20261226.5"></script>
+  <script src="../community/vendor/supabase.js?v=20261226.6"></script>
+  <script src="../community/config.js?v=20261226.6"></script>
+  <script src="../community/core.js?v=20261226.6"></script>
+  <script src="../community/pool-bridge.js?v=20261226.6"></script>
   <script>
 (() => {
   "use strict";
@@ -1034,7 +1050,11 @@ a { color: inherit; text-decoration: none; }
 
   function getOrderedItems() {
     const now = nowMs();
+    const statusRank = (item) => item.merged ? 2 : item.votable === false ? 1 : 0;
     return [...items].sort((left, right) => {
+      const leftRank = statusRank(left);
+      const rightRank = statusRank(right);
+      if (leftRank !== rightRank) return leftRank - rightRank;
       const leftFresh = (left.freshUntil || 0) > now ? 1 : 0;
       const rightFresh = (right.freshUntil || 0) > now ? 1 : 0;
       if (leftFresh !== rightFresh) return rightFresh - leftFresh;
@@ -1056,9 +1076,19 @@ a { color: inherit; text-decoration: none; }
         : "";
       const freshChip = isFresh ? '<span class="fresh-chip">已同步</span>' : "";
       const curatedChip = item.source === "curated" ? '<span class="curated-chip">策展</span>' : "";
-      const pressed = item.voted ? "true" : "false";
-      const voteAction = item.voted ? "取消 UP!" : "UP!";
-      const arrow = item.voted ? "▲" : "△";
+      const voteStatusLabels = { shortlisted: "已入选", planned: "计划制作", producing: "制作中", published: "已发布", not_planned: "不采用" };
+      const stateLabel = item.merged
+        ? "已合并到 " + (item.mergedIntoLabel || "另一推荐")
+        : (voteStatusLabels[item.workflowStatus] || "");
+      const stateChip = stateLabel ? '<span class="state-chip">' + escapeHtml(stateLabel) + "</span>" : "";
+      const votable = item.votable !== false;
+      const pressed = votable && item.voted ? "true" : "false";
+      const voteAction = !votable
+        ? (item.merged ? "已合并，不再接受投票" : "该推荐已不采用")
+        : (item.voted ? "取消 UP!" : "UP!");
+      const arrow = !votable ? "—" : (item.voted ? "▲" : "△");
+      const voteLabel = !votable ? (item.merged ? "已合并" : "已归档") : "UP!";
+      const disabled = votable ? "" : ' disabled aria-disabled="true"';
       return [
         '<li class="pool-item' + (isFresh ? " is-fresh" : "") + '" data-item-id="' + escapeHtml(item.id) + '">',
         '  <span class="rank-number">' + String(index + 1).padStart(2, "0") + "</span>",
@@ -1070,12 +1100,13 @@ a { color: inherit; text-decoration: none; }
         '      <span class="meta-author">由 ' + curatedChip + ' <strong>' + escapeHtml(item.recommender) + "</strong> 推荐</span>",
         '      <span class="meta-time">' + escapeHtml(formatRelativeTime(item.createdAt)) + "</span>",
         "      " + freshChip,
+        "      " + stateChip,
         "    </div>",
         "  </div>",
-        '  <button class="vote-button" type="button" data-vote-id="' + escapeHtml(item.id) + '" aria-pressed="' + pressed + '" aria-label="' + voteAction + "《" + escapeHtml(item.album) + '》">',
+        '  <button class="vote-button" type="button" data-vote-id="' + escapeHtml(item.id) + '" aria-pressed="' + pressed + '" aria-label="' + voteAction + "《" + escapeHtml(item.album) + '》"' + disabled + '>',
         '    <span class="vote-arrow" aria-hidden="true">' + arrow + "</span>",
         '    <span class="vote-count">' + item.votes + "</span>",
-        '    <span class="vote-label">UP!</span>',
+        '    <span class="vote-label">' + voteLabel + "</span>",
         "  </button>",
         "</li>",
       ].join("");
@@ -1307,6 +1338,10 @@ a { color: inherit; text-decoration: none; }
     const id = button.dataset.voteId;
     const item = items.find((entry) => entry.id === id);
     if (!item) return;
+    if (item.votable === false) {
+      showToast(item.merged ? "这条推荐已合并，不再接受重复投票。" : "这条推荐已标记为不采用。" );
+      return;
+    }
     item.voted = !item.voted;
     item.votes = Math.max(0, item.votes + (item.voted ? 1 : -1));
     persistAndRender();
