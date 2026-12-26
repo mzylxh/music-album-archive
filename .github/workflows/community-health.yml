@@ -1,0 +1,31 @@
+name: Community health
+
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check configured Supabase project
+        shell: bash
+        run: |
+          set -euo pipefail
+          url=$(sed -nE 's/^[[:space:]]*url: "([^"]+)".*/\1/p' community/config.js | head -n 1)
+          key=$(sed -nE 's/^[[:space:]]*publishableKey: "([^"]+)".*/\1/p' community/config.js | head -n 1)
+          if [ -z "$url" ] || [ -z "$key" ]; then
+            echo "Supabase 尚未配置，跳过健康检查。"
+            exit 0
+          fi
+          curl --fail --silent --show-error --retry 2 \
+            -H "apikey: $key" \
+            -H "Authorization: Bearer $key" \
+            "$url/rest/v1/rpc/get_recommendation_pool" \
+            -H "Content-Type: application/json" \
+            --data '{"p_offset":0,"p_limit":1}' > /dev/null

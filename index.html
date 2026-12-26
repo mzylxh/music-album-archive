@@ -482,6 +482,10 @@ h1 {
   .album-card:hover .album-card__cover { transform: none; }
 }
   </style>
+  <script src="community/vendor/supabase.js"></script>
+  <script src="community/config.js"></script>
+  <script src="community/core.js"></script>
+  <script src="community/suggestions-bridge.js"></script>
   <script>
     (() => {
       const palettes = [
@@ -635,6 +639,7 @@ h1 {
         }).filter(Boolean);
       }
       function loadItems() {
+    if (window.SiteSuggestionsBridge) return window.SiteSuggestionsBridge.loadItems();
         try {
           const raw = localStorage.getItem(STORE_KEY);
           if (raw === null) return [];
@@ -642,6 +647,7 @@ h1 {
         } catch (_) { return []; }
       }
       function saveItems() {
+    if (window.SiteSuggestionsBridge) { window.SiteSuggestionsBridge.saveItems(items); return; }
         try { localStorage.setItem(STORE_KEY, JSON.stringify(items.slice(0, 100))); } catch (_) {}
       }
       function broadcast() {
@@ -661,7 +667,7 @@ h1 {
           return;
         }
         feed.innerHTML = [...items].sort((a, b) => b.createdAt - a.createdAt).map((item) => `
-          <article class="suggestion-item">
+          <article class="suggestion-item" data-item-id="${escapeHtml(item.id)}">
             <p class="suggestion-item__text">${escapeHtml(item.text)}</p>
             <footer class="suggestion-item__meta"><span>${escapeHtml(item.author)}</span><time>${escapeHtml(relativeTime(item.createdAt))}</time></footer>
           </article>`).join("");
@@ -689,7 +695,7 @@ h1 {
         return { ok: true, author: cleanAuthor, text: cleanText };
       }
       try {
-        if ("BroadcastChannel" in window) {
+        if (!window.SiteSuggestionsBridge && "BroadcastChannel" in window) {
           channel = new BroadcastChannel(CHANNEL_NAME);
           channel.addEventListener("message", (event) => {
             if (!event.data || event.data.type !== "sync") return;
@@ -722,7 +728,16 @@ h1 {
         setStatus("success", "语言合规 ✓　关联清晰 ✓　已直接展示");
       });
       updateControls();
-      render();
+  if (window.SiteSuggestionsBridge) {
+    window.SiteSuggestionsBridge.attach({
+      getItems: () => items,
+      setItems: (next) => { items = next; },
+      render,
+      setStatus,
+    });
+  } else {
+    render();
+  }
     })();
   </script>
 </body>

@@ -888,7 +888,14 @@
     </footer>
   </main>
 
-  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>  <script>
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>  <script src="../../../community/vendor/supabase.js"></script>
+  <script src="../../../community/config.js"></script>
+  <script src="../../../community/core.js"></script>
+  <script src="../../../community/album-bridge.js"></script>
+  <script>
+    window.AlbumCommunityBridge?.configure({ albumSlug: "pink-floyd-the-dark-side-of-the-moon", minimumYear: 1973 });
+  </script>
+  <script>
     (() => {
       "use strict";
 
@@ -1153,6 +1160,7 @@
       const isRemovedTestNote = () => false;
       const emptyState = () => ({ rating: null, trackPick: null, tags: [], pendingNotes: [], approvedNotes: [], disagreements: [], memories: [] });
       function loadState() {
+        if (window.AlbumCommunityBridge?.enabled) return window.AlbumCommunityBridge.loadState();
         try {
           const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
           if (!saved || typeof saved !== "object") return emptyState();
@@ -1183,7 +1191,10 @@
       let freshMemoryId = null;
       let toastTimer = 0;
 
-      function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {} }
+      function saveState() {
+        if (window.AlbumCommunityBridge?.enabled) { window.AlbumCommunityBridge.saveState(state); return; }
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+      }
       function uid(prefix) { return prefix + "-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7); }
       function escapeHtml(value) {
         return String(value ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[ch]));
@@ -1365,9 +1376,10 @@
           return;
         }
         pickResults.hidden = false;
+        const sharedCounts = DEMO.sharedTrackCounts && typeof DEMO.sharedTrackCounts === "object" ? DEMO.sharedTrackCounts : null;
         const rows = TRACKS.map((track) => ({
           ...track,
-          count: state.trackPick === track.id ? 1 : 0
+          count: sharedCounts ? (Number(sharedCounts[track.id]) || 0) : (state.trackPick === track.id ? 1 : 0)
         }));
         const total = rows.reduce((sum, row) => sum + row.count, 0);
         const sorted = [...rows].sort((a, b) => b.count - a.count || Number(a.id) - Number(b.id));
@@ -1465,10 +1477,10 @@
             <p>“${escapeHtml(note.text)}”</p>
             <div class="pending-meta">
               <span>${escapeHtml(note.author)}</span>
-              <span class="pending-actions">
+              ${window.AlbumCommunityBridge?.enabled ? '<span class="pending-review">正在自动复核</span>' : `<span class="pending-actions">
                 <button class="button button--small button--primary" type="button" data-action="approve-note" data-id="${escapeHtml(note.id)}">通过</button>
                 <button class="button button--small" type="button" data-action="remove-note" data-id="${escapeHtml(note.id)}">撤下</button>
-              </span>
+              </span>`}
             </div>
           </div>`).join("");
       }
@@ -1629,6 +1641,7 @@
       function selectMemory(id) {
         activeMemoryId = id;
         renderMemoryMap();
+        if (window.AlbumCommunityBridge?.enabled) window.AlbumCommunityBridge.decorateReports();
       }
       memoryPins.addEventListener("click", (event) => {
         const pin = event.target.closest("[data-memory-id]");
@@ -1743,31 +1756,52 @@ memoryForm.addEventListener("submit", (event) => {
         const button = event.currentTarget;
         if (!resetArmed) {
           resetArmed = true;
-          button.textContent = "再点一次清空";
+          button.textContent = window.AlbumCommunityBridge?.enabled ? "再点一次撤回" : "再点一次清空";
           clearTimeout(resetTimer);
           resetTimer = window.setTimeout(() => {
             resetArmed = false;
-            button.textContent = "清空记录";
+            button.textContent = window.AlbumCommunityBridge?.enabled ? "撤回评分与投票" : "清空记录";
           }, 3500);
           return;
         }
         resetArmed = false;
         clearTimeout(resetTimer);
+        if (window.AlbumCommunityBridge?.enabled) {
+          window.AlbumCommunityBridge.clearMine();
+          return;
+        }
         try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
         window.location.reload();
       });
 
-      renderRatingForm();
-      renderRatingResults();
-      renderTrackOptions();
-      renderPickResults();
-      renderTagOptions();
-      renderNoteWall();
-      renderPendingNotes();
-      updateNoteControls();
-      updateDisagreementControls();
-      renderMemoryMap();
-      updateMemoryControls();
+      const renderAll = () => {
+        renderRatingForm();
+        renderRatingResults();
+        renderTrackOptions();
+        renderPickResults();
+        renderTagOptions();
+        renderNoteWall();
+        renderPendingNotes();
+        updateNoteControls();
+        updateDisagreementControls();
+        renderMemoryMap();
+        updateMemoryControls();
+      };
+
+      if (window.AlbumCommunityBridge?.enabled) {
+        document.getElementById("reset-demo").textContent = "撤回评分与投票";
+        window.AlbumCommunityBridge.attach({
+          dimensions: DIMENSIONS,
+          DEMO,
+          getState: () => state,
+          setState: (next) => { state = next; },
+          renderAll,
+          announce,
+          legacyStorageKey: STORAGE_KEY,
+        });
+      } else {
+        renderAll();
+      }
     })();
   </script>
 

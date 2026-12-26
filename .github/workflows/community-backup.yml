@@ -1,0 +1,37 @@
+name: Community encrypted backup
+
+on:
+  schedule:
+    - cron: "43 3 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL client and age
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client age
+      - name: Dump and encrypt schema and community data
+        shell: bash
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          AGE_RECIPIENT: ${{ vars.AGE_RECIPIENT }}
+        run: |
+          set -euo pipefail
+          if [ -z "$SUPABASE_DB_URL" ] || [ -z "$AGE_RECIPIENT" ]; then
+            echo "缺少 SUPABASE_DB_URL secret 或 AGE_RECIPIENT variable。"
+            exit 1
+          fi
+          pg_dump "$SUPABASE_DB_URL" --format=plain --no-owner --no-privileges \
+            | gzip -9 \
+            | age -r "$AGE_RECIPIENT" -o "community-$(date -u +%Y%m%d).sql.gz.age"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: community-backup-${{ github.run_id }}
+          path: community-*.sql.gz.age
+          retention-days: 90
+          if-no-files-found: error

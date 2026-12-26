@@ -810,7 +810,12 @@ a { color: inherit; text-decoration: none; }
   <div class="toast" id="toast" role="status" aria-live="polite">
     <span class="toast__mark" aria-hidden="true">✓</span>
     <span id="toast-text"></span>
-  </div>  <script>
+</div>
+  <script src="../community/vendor/supabase.js"></script>
+  <script src="../community/config.js"></script>
+  <script src="../community/core.js"></script>
+  <script src="../community/pool-bridge.js"></script>
+  <script>
 (() => {
   "use strict";
 
@@ -960,12 +965,14 @@ a { color: inherit; text-decoration: none; }
   }
 
   function saveItems() {
+    if (window.RecommendationPoolBridge) { window.RecommendationPoolBridge.saveItems(items); return; }
     try {
       localStorage.setItem(STORE_KEY, JSON.stringify(items));
     } catch (_) {}
   }
 
   function loadItems() {
+    if (window.RecommendationPoolBridge) return window.RecommendationPoolBridge.loadItems();
     try {
       const raw = localStorage.getItem(STORE_KEY);
       if (raw === null) {
@@ -987,7 +994,7 @@ a { color: inherit; text-decoration: none; }
   let shouldRevealPool = false;
 
   try {
-    if ("BroadcastChannel" in window) {
+    if (!window.RecommendationPoolBridge && "BroadcastChannel" in window) {
       channel = new BroadcastChannel(CHANNEL_NAME);
       channel.addEventListener("message", (event) => {
         if (event.data && event.data.type === "sync") {
@@ -1316,7 +1323,17 @@ a { color: inherit; text-decoration: none; }
   });
 
   updateReasonCount();
-  renderPool();
+  if (window.RecommendationPoolBridge) {
+    window.RecommendationPoolBridge.attach({
+      getItems: () => items,
+      setItems: (next) => { items = next; },
+      render: renderPool,
+      setSyncLabel,
+      showToast,
+    });
+  } else {
+    renderPool();
+  }
 })();
   </script>
 </body>

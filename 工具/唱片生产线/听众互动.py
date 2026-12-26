@@ -192,6 +192,8 @@ def render_page(album_dir: Path, model: dict[str, Any], theme: dict[str, Any], a
         "__DEMO_JSON__": json.dumps(demo, ensure_ascii=False, indent=2),
         "__MIN_YEAR__": str(year),
         "__MAX_YEAR__": str(max(year, now.year)),
+        "__ALBUM_SLUG_JSON__": json.dumps(album_dir.name, ensure_ascii=False),
+        "__COMMUNITY_ROOT__": "../../../",
     }
     page = TEMPLATE_PATH.read_text(encoding="utf-8")
     for token, value in replacements.items():

@@ -1,0 +1,140 @@
+import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+import { fileURLToPath } from "node:url";
+
+const toolDir = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(toolDir, "..", "..");
+const albumManifest = JSON.parse(fs.readFileSync(path.join(root, "专辑", "专辑清单.json"), "utf8"));
+const outputFile = path.join(root, "supabase", "seed.sql");
+
+function extractLiteral(source, declaration) {
+  const start = source.indexOf(declaration);
+  if (start < 0) throw new Error(`未找到 ${declaration}`);
+  const equals = source.indexOf("=", start);
+  let open = equals + 1;
+  while (/\s/u.test(source[open] || "")) open += 1;
+  const opener = source[open];
+  if (opener !== "[" && opener !== "{") throw new Error(`未知字面量：${declaration}`);
+  const closer = opener === "[" ? "]" : "}";
+  let depth = 0;
+  let quote = "";
+  let escaped = false;
+  for (let index = open; index < source.length; index += 1) {
+    const character = source[index];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (character === "\\") escaped = true;
+      else if (character === quote) quote = "";
+      continue;
+    }
+    if (character === '"' || character === "'" || character === "`") {
+      quote = character;
+      continue;
+    }
+    if (character === opener) depth += 1;
+    else if (character === closer) {
+      depth -= 1;
+      if (depth === 0) {
+        const literal = source.slice(open, index + 1);
+        return vm.runInNewContext(`(${literal})`, Object.create(null), { timeout: 1000 });
+      }
+    }
+  }
+  throw new Error(`字面量未闭合：${declaration}`);
+}
+
+function sql(value) {
+  if (value == null) return "null";
+  return `'${String(value).replace(/'/g, "''")}'`;
+}
+
+function json(value) {
+  return `${sql(JSON.stringify(value))}::jsonb`;
+}
+
+function normalizeKey(value) {
+  return String(value || "").toLowerCase().replace(/[\s\p{P}\p{S}·•　]+/gu, "");
+}
+
+function noteTimestamp(value) {
+  const match = /^(\d{4})\.(\d{2})\.(\d{2})$/.exec(String(value || "").trim());
+  return match ? `${match[1]}-${match[2]}-${match[3]}T12:00:00+08:00` : "2026-12-25T12:00:00+08:00";
+}
+
+const manifestAlbums = Array.isArray(albumManifest) ? albumManifest : (albumManifest.albums || []);
+const published = manifestAlbums.filter((item) => item.status === "published");
+const albumRows = [];
+const dimensionRows = [];
+const trackRows = [];
+const tagRows = [];
+const noteRows = [];
+let cityCoords = {};
+
+for (const album of published) {
+  const page = path.join(root, album.path.replace(/index\.html$/u, "听众互动.html"));
+  const source = fs.readFileSync(page, "utf8");
+  const dimensions = extractLiteral(source, "const DIMENSIONS =");
+  const tracks = extractLiteral(source, "const TRACKS =");
+  const demo = extractLiteral(source, "const DEMO =");
+  if (!Object.keys(cityCoords).length) cityCoords = extractLiteral(source, "const CITY_COORDS =");
+  albumRows.push(`(${sql(album.slug)}, ${sql(album.artist)}, ${sql(album.album)}, ${Number(album.year) || 2000}, true)`);
+  dimensions.forEach((item, index) => {
+    dimensionRows.push(`(${sql(album.slug)}, ${sql(item.key)}, ${sql(item.label)}, ${index + 1})`);
+  });
+  tracks.forEach((item, index) => {
+    trackRows.push(`(${sql(album.slug)}, ${sql(item.id)}, ${sql(item.title)}, ${index + 1})`);
+  });
+  (demo.tags || []).forEach((item, index) => {
+    tagRows.push(`(${sql(album.slug)}, ${sql(item.key)}, ${sql(item.label)}, ${index + 1})`);
+  });
+  (demo.notes || []).forEach((item) => {
+    const createdAt = noteTimestamp(item.date);
+    noteRows.push(`(md5(${sql(`curated-note:${album.slug}:${item.id}`)})::uuid, 'album_note', ${sql(album.slug)}, null, ${sql(item.author)}, ${sql(item.text)}, 'published', 'curated', '豆瓣公开短评摘录', ${sql(createdAt)}::timestamptz, ${sql(createdAt)}::timestamptz)`);
+  });
+}
+
+const cityRows = Object.entries(cityCoords).map(([name, coords]) => (
+  `(${sql(name)}, ${sql(name)}, ${Number(coords[1])}, ${Number(coords[0])}, true)`
+));
+
+const poolHtml = fs.readFileSync(path.join(root, "听众推荐池", "index.html"), "utf8");
+const seedFunctionStart = poolHtml.indexOf("  function createSeedItems() {");
+const seedFunctionEnd = poolHtml.indexOf("\n  }", seedFunctionStart) + 4;
+const seedFunction = poolHtml.slice(seedFunctionStart, seedFunctionEnd);
+const seedItems = vm.runInNewContext(
+  `${seedFunction}; createSeedItems();`,
+  { nowMs: () => Date.UTC(2026, 11, 25, 12, 0, 0) },
+  { timeout: 1000 },
+);
+const recommendationRows = seedItems.map((item) => {
+  const normalizedArtist = normalizeKey(item.artist);
+  const normalizedAlbum = normalizeKey(item.album);
+  return `(md5(${sql(`curated-recommendation:${item.artist}:${item.album}`)})::uuid, 'recommendation', null, null, ${sql(item.recommender || "匿名听众")}, ${sql(item.reason || "")}, 'published', 'curated', '站内策展种子', ${sql(new Date(item.createdAt).toISOString())}::timestamptz, ${sql(new Date(item.createdAt).toISOString())}::timestamptz)`;
+});
+
+const sections = [
+  "-- Generated by 工具/唱片生产线/生成社区参考数据.mjs. Re-run after album interaction metadata changes.",
+  "begin;",
+  "insert into public.cities (city_key, name, latitude, longitude, enabled) values\n  " + cityRows.join(",\n  ") + "\non conflict (city_key) do update set name = excluded.name, latitude = excluded.latitude, longitude = excluded.longitude, enabled = excluded.enabled;",
+  "insert into public.albums (album_slug, artist, title, release_year, published) values\n  " + albumRows.join(",\n  ") + "\non conflict (album_slug) do update set artist = excluded.artist, title = excluded.title, release_year = excluded.release_year, published = excluded.published, synced_at = now();",
+  "insert into public.album_dimensions (album_slug, dimension_key, label, position) values\n  " + dimensionRows.join(",\n  ") + "\non conflict (album_slug, dimension_key) do update set label = excluded.label, position = excluded.position;",
+  "insert into public.album_tracks (album_slug, track_key, title, position) values\n  " + trackRows.join(",\n  ") + "\non conflict (album_slug, track_key) do update set title = excluded.title, position = excluded.position;",
+  "insert into public.album_tags (album_slug, tag_key, label, position) values\n  " + tagRows.join(",\n  ") + "\non conflict (album_slug, tag_key) do update set label = excluded.label, position = excluded.position;",
+];
+
+if (noteRows.length) {
+  sections.push(`insert into public.content_items (id, kind, album_slug, author_id, display_name, body, status, source, source_label, created_at, published_at) values\n  ${noteRows.join(",\n  ")}\non conflict (id) do update set display_name = excluded.display_name, body = excluded.body, status = excluded.status, source = excluded.source, source_label = excluded.source_label;`);
+}
+
+if (recommendationRows.length) {
+  sections.push(`insert into public.content_items (id, kind, album_slug, author_id, display_name, body, status, source, source_label, created_at, published_at) values\n  ${recommendationRows.join(",\n  ")}\non conflict (id) do update set display_name = excluded.display_name, body = excluded.body, status = excluded.status, source = excluded.source, source_label = excluded.source_label;`);
+  const detailRows = seedItems.map((item) => (
+    `(md5(${sql(`curated-recommendation:${item.artist}:${item.album}`)})::uuid, ${sql(item.artist)}, ${sql(item.album)}, ${sql(normalizeKey(item.artist))}, ${sql(normalizeKey(item.album))}, ${sql(`${normalizeKey(item.artist)}|${normalizeKey(item.album)}`)})`
+  ));
+  sections.push(`insert into public.recommendation_details (content_id, artist, album_title, normalized_artist, normalized_album, normalized_key) values\n  ${detailRows.join(",\n  ")}\non conflict (content_id) do update set artist = excluded.artist, album_title = excluded.album_title, normalized_artist = excluded.normalized_artist, normalized_album = excluded.normalized_album, normalized_key = excluded.normalized_key;`);
+}
+
+sections.push("commit;");
+fs.writeFileSync(outputFile, `${sections.join("\n\n")}\n`, "utf8");
+console.log(`已生成 ${path.relative(root, outputFile)}：${albumRows.length} 张专辑，${trackRows.length} 首曲目，${noteRows.length} 条策展短笺，${recommendationRows.length} 条策展推荐。`);
