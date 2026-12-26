@@ -6,6 +6,7 @@
   let client = null;
   let turnstileScriptPromise = null;
   let turnstileWidget = null;
+  let sessionPromise = null;
 
   class CommunityError extends Error {
     constructor(code, message, details) {
@@ -62,42 +63,99 @@
       if (isLocalHost() || config.allowUncaptchaLocal) return null;
       throw new CommunityError("captcha_not_configured", "访客验证尚未配置。");
     }
-    if (turnstileWidget) {
-      try { root.turnstile.reset(turnstileWidget); } catch (_) {}
-    }
     const turnstile = await loadTurnstileScript();
+    if (turnstileWidget) {
+      try { turnstile.remove(turnstileWidget); } catch (_) {}
+      turnstileWidget = null;
+    }
+    let holder = document.getElementById("maa-turnstile-holder");
+    if (!holder) {
+      holder = document.createElement("div");
+      holder.id = "maa-turnstile-holder";
+      holder.setAttribute("aria-label", "访客安全验证");
+      document.body.appendChild(holder);
+    }
+    Object.assign(holder.style, {
+      position: "fixed", right: "12px", bottom: "12px", zIndex: "1000",
+      width: "300px", maxWidth: "calc(100% - 24px)", background: "transparent",
+    });
     return new Promise((resolve, reject) => {
-      let holder = document.getElementById("maa-turnstile-holder");
-      if (!holder) {
-        holder = document.createElement("div");
-        holder.id = "maa-turnstile-holder";
-        holder.hidden = true;
-        document.body.appendChild(holder);
-      }
-      turnstileWidget = turnstile.render(holder, {
+      let settled = false;
+      let timer = 0;
+      let widget = null;
+      const cleanup = () => {
+        if (timer) root.clearTimeout(timer);
+        if (widget !== null) {
+          try { turnstile.remove(widget); } catch (_) {}
+          if (turnstileWidget === widget) turnstileWidget = null;
+        }
+      };
+      const succeed = (token) => {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        if (token) resolve(token);
+        else reject(new CommunityError("captcha_failed", "访客验证未完成，请重试。"));
+      };
+      const fail = (code, message) => {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        reject(new CommunityError(code, message));
+      };
+      widget = turnstile.render(holder, {
         sitekey: config.turnstileSiteKey,
         appearance: "interaction-only",
         execution: "execute",
-        callback: (token) => resolve(token),
-        "error-callback": () => reject(new CommunityError("captcha_failed", "访客验证失败，请重试。")),
-        "expired-callback": () => reject(new CommunityError("captcha_expired", "访客验证已过期，请重试。")),
+        callback: succeed,
+        "error-callback": () => fail("captcha_failed", "访客验证失败，请重试。"),
+        "expired-callback": () => fail("captcha_expired", "访客验证已过期，请重试。"),
+        "timeout-callback": () => fail("captcha_timeout", "访客验证超时，请重试。"),
       });
-      try { turnstile.execute(turnstileWidget); } catch (_) {}
+      turnstileWidget = widget;
+      timer = root.setTimeout(() => fail("captcha_timeout", "访客验证超时，请重试。"), 45000);
+      try { turnstile.execute(widget); } catch (_) { fail("captcha_failed", "访客验证无法启动，请重试。"); }
     });
   }
 
-  async function ensureSession() {
+  async function createAnonymousSession() {
     const supabase = getClient();
-    const { data } = await supabase.auth.getSession();
-    if (data?.session?.access_token) return data.session;
     const captchaToken = await getCaptchaToken();
     const options = captchaToken ? { captchaToken } : undefined;
     const { data: signInData, error } = await supabase.auth.signInAnonymously(options ? { options } : undefined);
     if (error || !signInData?.session) {
-      throw new CommunityError("anonymous_signin_failed", error?.message || "无法建立访客身份。", { status: 401 });
+      throw new CommunityError(error?.code || "anonymous_signin_failed", error?.message || "无法建立访客身份，请稍后重试。", { status: 401 });
     }
     root.dispatchEvent(new CustomEvent("maa:session-ready", { detail: signInData.session }));
     return signInData.session;
+  }
+
+  async function ensureSession(forceNew = false) {
+    if (sessionPromise && !forceNew) return sessionPromise;
+    sessionPromise = (async () => {
+      const supabase = getClient();
+      if (forceNew) {
+        try { await supabase.auth.signOut({ scope: "local" }); } catch (_) {}
+      }
+      const { data } = await supabase.auth.getSession();
+      const session = data?.session;
+      if (session?.access_token) {
+        const expiresAt = Number(session.expires_at || 0) * 1000;
+        if (!expiresAt || expiresAt > Date.now() + 15000) return session;
+        const refreshed = await supabase.auth.refreshSession();
+        if (!refreshed.error && refreshed.data?.session?.access_token) return refreshed.data.session;
+      }
+      if (session?.refresh_token) {
+        const refreshed = await supabase.auth.refreshSession();
+        if (!refreshed.error && refreshed.data?.session?.access_token) return refreshed.data.session;
+      }
+      if (session) {
+        try { await supabase.auth.signOut({ scope: "local" }); } catch (_) {}
+      }
+      return createAnonymousSession();
+    })();
+    try { return await sessionPromise; }
+    finally { sessionPromise = null; }
   }
 
   async function rpc(name, args = {}) {
@@ -115,19 +173,29 @@
   }
 
   async function invokeCommunity(action, payload = {}, options = {}) {
-    await ensureSession();
-    const supabase = getClient();
     const requestId = options.requestId || crypto.randomUUID();
-    const { data, error } = await supabase.functions.invoke("community", {
-      body: { action, payload, requestId },
-    });
-    if (error) {
-      let parsed = null;
-      try { parsed = await error.context?.clone?.().json(); } catch (_) {}
-      throw parseFunctionError(error, parsed);
+    let forceNewSession = false;
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      await ensureSession(forceNewSession);
+      const supabase = getClient();
+      const { data, error } = await supabase.functions.invoke("community", {
+        body: { action, payload, requestId },
+      });
+      if (error) {
+        let parsed = null;
+        try { parsed = await error.context?.clone?.().json(); } catch (_) {}
+        const status = Number(error.context?.status || 0);
+        const code = parsed?.error?.code || "";
+        if (attempt === 0 && (status === 401 || code === "authentication_required" || code === "unknown_actor")) {
+          forceNewSession = true;
+          continue;
+        }
+        throw parseFunctionError(error, parsed);
+      }
+      if (!data?.ok) throw parseFunctionError(null, data);
+      return data;
     }
-    if (!data?.ok) throw parseFunctionError(null, data);
-    return data;
+    throw new CommunityError("authentication_required", "访客身份无法恢复，请刷新页面后重试。", { status: 401 });
   }
 
   async function invokeAdmin(action, payload = {}) {

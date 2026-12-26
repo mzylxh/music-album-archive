@@ -13,6 +13,12 @@
   const LEGACY_KEY = "albumArchive.homeSuggestions.v1";
   const IMPORT_MARKER = "maa:legacy-import:suggestions:v1";
 
+  function timestampOf(value, fallback = Date.now()) {
+    if (typeof value === "number" && Number.isFinite(value)) return value;
+    const parsed = Date.parse(value);
+    return Number.isFinite(parsed) ? parsed : fallback;
+  }
+
   function decorateReports() {
     const feed = document.getElementById("suggestion-feed");
     if (!feed) return;
@@ -82,7 +88,7 @@
       owned: Boolean(item.owned),
       source: item.source || "listener",
       sourceLabel: item.sourceLabel || null,
-      createdAt: Date.parse(item.createdAt) || Date.now(),
+      createdAt: timestampOf(item.createdAt),
     };
   }
 
@@ -136,6 +142,23 @@
     });
   }
 
+  async function submitItem(item) {
+    const task = queue.then(async () => {
+      const result = await backend.invokeCommunity("create_content", {
+        kind: "site_suggestion",
+        body: item.text,
+        displayName: item.author || "匿名听众",
+      });
+      await refresh();
+      return result;
+    });
+    queue = task.catch((error) => {
+      handlers?.setStatus?.("error", error?.message || "提交失败，请稍后再试。");
+      return refresh();
+    });
+    return task;
+  }
+
   function attach(nextHandlers) {
     handlers = nextHandlers;
     const cached = backend.readCache(CACHE_KEY, null);
@@ -167,6 +190,7 @@
       return Array.isArray(cached) ? cached : [];
     },
     saveItems,
+    submitItem,
     attach,
   };
 })(window);

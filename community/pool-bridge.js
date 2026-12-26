@@ -13,6 +13,16 @@
   const LEGACY_KEY = "albumArchive.recommendationPool.v1";
   const IMPORT_MARKER = "maa:legacy-import:pool:v1";
 
+  function timestampOf(value, fallback = Date.now()) {
+    if (typeof value === "number" && Number.isFinite(value)) return value;
+    const parsed = Date.parse(value);
+    return Number.isFinite(parsed) ? parsed : fallback;
+  }
+
+  function cleanCuratedName(value) {
+    return String(value || "匿名听众").replace(/^(?:策展\s*·\s*)+/u, "").trim() || "匿名听众";
+  }
+
   function decorateReports() {
     const list = document.getElementById("pool-list");
     if (!list) return;
@@ -79,20 +89,20 @@
   }
 
   function mapItem(item) {
-    const created = Date.parse(item.createdAt) || Date.now();
-    const fresh = item.freshUntil ? Date.parse(item.freshUntil) : 0;
+    const created = timestampOf(item.createdAt);
+    const fresh = timestampOf(item.freshUntil ?? 0, 0);
+    const source = item.source || "listener";
     return {
       id: item.id,
       artist: item.artist,
       album: item.album,
       reason: item.reason || "",
-      recommender: item.source === "curated"
-        ? `策展 · ${item.recommender || "唱片档案"}`
-        : (item.recommender || "匿名听众"),
+      recommender: source === "curated" ? cleanCuratedName(item.recommender) : (item.recommender || "匿名听众"),
       votes: Number(item.votes) || 0,
       voted: Boolean(item.voted),
       owned: Boolean(item.owned),
-      source: item.source || "listener",
+      source,
+      curated: source === "curated",
       sourceLabel: item.sourceLabel || null,
       workflowStatus: item.workflowStatus || "open",
       createdAt: created,
@@ -142,12 +152,30 @@
       reason: item.reason || "",
       displayName: item.recommender || "匿名听众",
     });
-    if (item.voted && created?.data?.contentId) {
-      await backend.invokeCommunity("set_recommendation_vote", {
-        contentId: created.data.contentId,
-        voted: true,
-      });
+    if (item.voted && created?.data?.contentId && created?.data?.status === "published") {
+      try {
+        await backend.invokeCommunity("set_recommendation_vote", {
+          contentId: created.data.contentId,
+          voted: true,
+        });
+      } catch (error) {
+        created.voteError = error?.message || "推荐已发布，但作者投票未成功。";
+      }
     }
+    return created;
+  }
+
+  async function submitItem(item) {
+    const task = queue.then(async () => {
+      const created = await createAndVote(item);
+      await refresh();
+      return created;
+    });
+    queue = task.catch((error) => {
+      handlers?.showToast?.(error?.message || "同步失败，请稍后再试。");
+      return refresh();
+    });
+    return task;
   }
 
   function saveItems(items) {
@@ -203,6 +231,7 @@
       return Array.isArray(cached) ? cached : [];
     },
     saveItems,
+    submitItem,
     attach,
   };
 })(window);

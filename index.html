@@ -653,6 +653,7 @@ h1 {
         try { channel.postMessage({ type: "sync", items }); } catch (_) {}
       }
       function relativeTime(timestamp) {
+        if (!Number.isFinite(Number(timestamp)) || Number(timestamp) <= 0) return "时间未知";
         const diff = Math.max(0, Date.now() - timestamp);
         if (diff < 60000) return "刚刚";
         if (diff < 3600000) return Math.floor(diff / 60000) + " 分钟前";
@@ -711,11 +712,33 @@ h1 {
       });
       textInput.addEventListener("input", () => { updateControls(); if (statusNode.textContent) setStatus("", ""); });
       authorInput.addEventListener("input", () => { if (statusNode.textContent) setStatus("", ""); });
-      form.addEventListener("submit", (event) => {
+      form.addEventListener("submit", async (event) => {
         event.preventDefault();
         const result = review(authorInput.value, textInput.value);
         if (!result.ok) { setStatus("error", result.message); textInput.focus(); return; }
-        items.unshift({ id: makeId(), author: result.author, text: result.text, createdAt: Date.now() });
+        const item = { id: makeId(), author: result.author, text: result.text, createdAt: Date.now() };
+        if (window.SiteSuggestionsBridge) {
+          items.unshift(item);
+          render();
+          submitButton.disabled = true;
+          setStatus("", "正在提交并验证访客身份…");
+          try {
+            const created = await window.SiteSuggestionsBridge.submitItem(item);
+            const status = created?.data?.status || "published";
+            textInput.value = "";
+            updateControls();
+            setStatus("success", status === "pending" ? "内容已提交，等待复核后公开" : "合法性检查通过，已同步到共享留言板");
+            feed.scrollTop = 0;
+          } catch (error) {
+            items = items.filter((entry) => entry.id !== item.id);
+            render();
+            setStatus("error", error?.message || "提交失败，请稍后再试");
+            textInput.focus();
+            updateControls();
+          }
+          return;
+        }
+        items.unshift(item);
         saveItems();
         broadcast();
         render();
