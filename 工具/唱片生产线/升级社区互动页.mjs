@@ -41,8 +41,7 @@ function upgrade(file) {
   const relative = path.relative(root, file).replace(/\\/g, "/");
   const parts = relative.split("/");
   const albumSlug = parts[1];
-  const minimumYear = Number(/memoryYear\.min = String\((\d+)\);/.exec(text)?.[1] || 1900);
-  if (!albumSlug || !minimumYear) throw new Error(`${relative}: 无法识别专辑或年份`);
+  if (!albumSlug) throw new Error(`${relative}: 无法识别专辑`);
 
   const marker = "      const STORAGE_KEY =";
   const markerIndex = text.indexOf(marker);
@@ -54,7 +53,7 @@ function upgrade(file) {
     "  <script src=\"../../../community/core.js\"></script>",
     "  <script src=\"../../../community/album-bridge.js\"></script>",
     "  <script>",
-    `    window.AlbumCommunityBridge?.configure({ albumSlug: ${JSON.stringify(albumSlug)}, minimumYear: ${minimumYear} });`,
+    `    window.AlbumCommunityBridge?.configure({ albumSlug: ${JSON.stringify(albumSlug)} });`,
     "  </script>",
     "",
   ].join("\n");
@@ -88,7 +87,7 @@ function upgrade(file) {
   text = replaceRequired(
     text,
     /              <span class="pending-actions">\n                <button class="button button--small button--primary" type="button" data-action="approve-note" data-id="\$\{escapeHtml\(note\.id\)\}">通过<\/button>\n                <button class="button button--small" type="button" data-action="remove-note" data-id="\$\{escapeHtml\(note\.id\)\}">撤下<\/button>\n              <\/span>/,
-    "              ${window.AlbumCommunityBridge?.enabled ? '<span class=\"pending-review\">正在自动复核</span>' : `<span class=\"pending-actions\">\n                <button class=\"button button--small button--primary\" type=\"button\" data-action=\"approve-note\" data-id=\"${escapeHtml(note.id)}\">通过</button>\n                <button class=\"button button--small\" type=\"button\" data-action=\"remove-note\" data-id=\"${escapeHtml(note.id)}\">撤下</button>\n              </span>`}",
+    "              ${window.AlbumCommunityBridge?.enabled ? '<span class=\"pending-review\">正在提交</span>' : `<span class=\"pending-actions\">\n                <button class=\"button button--small button--primary\" type=\"button\" data-action=\"approve-note\" data-id=\"${escapeHtml(note.id)}\">通过</button>\n                <button class=\"button button--small\" type=\"button\" data-action=\"remove-note\" data-id=\"${escapeHtml(note.id)}\">撤下</button>\n              </span>`}",
     "待审短笺按钮",
     relative,
   );

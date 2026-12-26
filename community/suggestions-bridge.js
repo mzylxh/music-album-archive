@@ -37,7 +37,7 @@
     if (!legacy.length) return;
     const panel = document.createElement("aside");
     Object.assign(panel.style, { position: "fixed", right: "18px", bottom: "18px", zIndex: "80", width: "min(350px, calc(100% - 36px))", padding: "18px", background: "#f4ead7", color: "#211e18", border: "1px solid rgba(33,30,24,.3)", boxShadow: "0 18px 50px rgba(25,20,12,.3)", fontFamily: '"Noto Sans SC","Microsoft YaHei UI",sans-serif', fontSize: "14px", lineHeight: "1.65" });
-    panel.innerHTML = `<strong style="display:block;font:700 18px serif;margin-bottom:6px">发现 ${legacy.length} 条本机旧建议</strong><p style="margin:0 0 12px">确认后才会提交到共享留言板，并重新经过服务端审查。</p><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" data-choice="skip">暂不导入</button><button type="button" data-choice="import" style="background:#31513d;color:#fff">确认上传</button></div>`;
+    panel.innerHTML = `<strong style="display:block;font:700 18px serif;margin-bottom:6px">发现 ${legacy.length} 条本机旧建议</strong><p style="margin:0 0 12px">确认后才会提交到共享留言板，并经过合法性检查。</p><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" data-choice="skip">暂不导入</button><button type="button" data-choice="import" style="background:#31513d;color:#fff">确认上传</button></div>`;
     panel.querySelectorAll("button").forEach((button) => Object.assign(button.style, { padding: "8px 12px", border: "1px solid rgba(33,30,24,.25)", cursor: "pointer", font: "inherit" }));
     document.body.appendChild(panel);
     panel.addEventListener("click", async (event) => {
@@ -51,7 +51,6 @@
       panel.querySelectorAll("button").forEach((node) => { node.disabled = true; });
       button.textContent = "正在上传…";
       let accepted = 0;
-      let pending = 0;
       let rejected = 0;
       try {
         for (const item of legacy) {
@@ -59,14 +58,14 @@
             const result = await backend.invokeCommunity("create_content", {
               kind: "site_suggestion", body: item.text, displayName: item.author || "匿名听众", migration: true,
             }, { requestId: backend.stableRequestId(`suggestion:${item.id}:${item.text}`) });
-            if (result?.data?.status === "pending") pending += 1;
-            else accepted += 1;
+            if (result?.data?.status === "published") accepted += 1;
+            else rejected += 1;
           } catch (_) { rejected += 1; }
         }
         await refresh();
-        localStorage.setItem(IMPORT_MARKER, JSON.stringify({ accepted, pending, rejected, at: Date.now() }));
+        localStorage.setItem(IMPORT_MARKER, JSON.stringify({ accepted, rejected, at: Date.now() }));
         panel.remove();
-        handlers?.setStatus?.("success", `旧留言导入完成：${accepted} 条已公开，${pending} 条待复核，${rejected} 条未通过。`);
+        handlers?.setStatus?.("success", `旧留言导入完成：${accepted} 条已公开，${rejected} 条未通过。`);
       } catch (error) {
         panel.querySelectorAll("button").forEach((node) => { node.disabled = false; });
         button.textContent = "重试上传";
@@ -128,8 +127,7 @@
           body: item.text,
           displayName: item.author || "匿名听众",
         });
-        const status = result?.data?.status;
-        handlers.setStatus?.("success", status === "pending" ? "已经收到，内容正在复核。" : "已发布到网站。 ");
+        handlers.setStatus?.("success", "已发布到网站。 ");
       }
       await refresh();
     }).catch((error) => {

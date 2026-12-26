@@ -779,14 +779,14 @@
               <form class="mini-form" id="note-form" novalidate autocomplete="off">
                 <label class="field">
                   <span>怎么称呼您</span>
-                  <input id="note-author" name="note-author-entry" type="text" maxlength="18" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="可留空，默认匿名听众">
+                  <input id="note-author" name="note-author-entry" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="可留空，默认匿名听众">
                 </label>
                 <label class="field">
                   <span>短笺</span>
-                  <textarea id="note-text" rows="3" maxlength="80" placeholder="比如：副歌一起来，像有人把整间屋子的灯打开了。"></textarea>
+                  <textarea id="note-text" rows="3" placeholder="比如：副歌一起来，像有人把整间屋子的灯打开了。"></textarea>
                 </label>
                 <div class="form-bar">
-                  <span class="form-counter"><span id="note-count">0</span> / 80</span>
+                  <span class="form-counter"><span id="note-count">0</span> 字</span>
                   <button class="button button--primary" id="note-submit" type="submit" disabled>提交</button>
                 </div>
               </form>
@@ -812,11 +812,11 @@
           <form class="disagreement-form" id="disagreement-form" novalidate autocomplete="off">
             <label class="field">
               <span>留言</span>
-              <textarea id="disagree-reason" rows="4" maxlength="140" placeholder="写下你的不同听法。"></textarea>
+              <textarea id="disagree-reason" rows="4" placeholder="写下你的不同听法。"></textarea>
             </label>
             <label class="field">
               <span>怎么称呼您</span>
-              <input id="disagree-author" name="disagree-author-entry" type="text" maxlength="18" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="默认匿名听众">
+              <input id="disagree-author" name="disagree-author-entry" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="默认匿名听众">
             </label>
             <div class="form-bar">
               <button class="button button--accent" id="disagreement-submit" type="submit" disabled>提交</button>
@@ -860,16 +860,16 @@
                 <div class="memory-fields">
                   <label class="field">
                     <span>年份</span>
-                    <input id="memory-year" type="number" min="2017" max="2026" inputmode="numeric" placeholder="2016" required>
+                    <input id="memory-year" type="number" min="1900" max="2100" inputmode="numeric" placeholder="2016" required>
                   </label>
                   <label class="field">
                     <span>城市</span>
-                    <input id="memory-city" name="memory-city-entry" type="text" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="填写城市" required>
+                    <input id="memory-city" name="memory-city-entry" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="填写城市" required>
                   </label>
                 </div>
                 <label class="field">
                   <span>当时的场景</span>
-                  <input id="memory-scene" type="text" maxlength="32" placeholder="梅雨季的末班车、冬夜散步……" required>
+                  <input id="memory-scene" type="text" placeholder="梅雨季的末班车、冬夜散步……" required>
                 </label>
                 <div class="form-bar">
                   <p class="form-status" id="memory-progress"></p>
@@ -893,7 +893,7 @@
   <script src="../../../community/core.js"></script>
   <script src="../../../community/album-bridge.js"></script>
   <script>
-    window.AlbumCommunityBridge?.configure({ albumSlug: "call-me-by-your-name-original-motion-picture-soundtrack", minimumYear: 2017 });
+    window.AlbumCommunityBridge?.configure({ albumSlug: "call-me-by-your-name-original-motion-picture-soundtrack" });
   </script>
   <script>
     (() => {
@@ -1505,7 +1505,7 @@
             <p>“${escapeHtml(note.text)}”</p>
             <div class="pending-meta">
               <span>${escapeHtml(note.author)}</span>
-              ${window.AlbumCommunityBridge?.enabled ? '<span class="pending-review">正在自动复核</span>' : `<span class="pending-actions">
+              ${window.AlbumCommunityBridge?.enabled ? '<span class="pending-review">正在提交</span>' : `<span class="pending-actions">
                 <button class="button button--small button--primary" type="button" data-action="approve-note" data-id="${escapeHtml(note.id)}">通过</button>
                 <button class="button button--small" type="button" data-action="remove-note" data-id="${escapeHtml(note.id)}">撤下</button>
               </span>`}
@@ -1588,8 +1588,9 @@
       const memoryPins = document.getElementById("memory-pins");
       const memoryReader = document.getElementById("memory-reader");
       const memoryStream = document.getElementById("memory-stream");
-      const maxMemoryYear = Math.max(2017, new Date().getFullYear());
-      memoryYear.min = String(2017);
+      const minMemoryYear = 1900;
+      const maxMemoryYear = 2100;
+      memoryYear.min = String(minMemoryYear);
       memoryYear.max = String(maxMemoryYear);
 
       const MILLER_RADIUS = 145;
@@ -1659,12 +1660,12 @@
       function updateMemoryControls() {
         const yearText = memoryYear.value.trim();
         const year = Number(yearText);
-        const yearValid = /^\d{4}$/.test(yearText) && year >= 2017 && year <= maxMemoryYear;
+        const yearValid = /^\d{4}$/.test(yearText) && year >= minMemoryYear && year <= maxMemoryYear;
         const ready = yearValid && Boolean(memoryCity.value.trim()) && Boolean(memoryScene.value.trim());
         memorySubmit.disabled = !ready;
         memoryProgress.textContent = !memoryYear.value && !memoryCity.value && !memoryScene.value
           ? ""
-          : ready ? "" : `年份写在 2017 到 ${maxMemoryYear} 之间，城市和场景也别忘了。`;
+          : ready ? "" : "年份写在 1900 到 2100 之间，城市和场景也别忘了。";
       }
       function selectMemory(id) {
         activeMemoryId = id;
@@ -1681,26 +1682,20 @@
       });
       const MEMORY_BLOCK_RULES = [
         { pattern: /(?:https?:\/\/|www\.|[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,})/i, message: "请去掉链接或邮箱。" },
-        { pattern: /(?:加我(?:微信|qq|vx)|代购|刷单|返利|免费领取|色情|裸聊|约炮)/i, message: "这段内容不适合公开展示，请修改后再提交。" },
+        { pattern: /(?:加我(?:微信|qq|vx)|加群|私聊|代购|刷单|返利|免费领取|色情|裸聊|约炮)/i, message: "这段内容不适合公开展示，请修改后再提交。" },
         { pattern: /(?:傻逼|煞笔|操你|草泥马|去死|滚蛋|贱人|婊子|他妈|妈的|fuck(?:er|ing)?|shit|bitch|asshole|cunt)/i, message: "请使用不带侮辱或攻击性的表达。" },
-        { pattern: /(?:^|\D)1[3-9]\d{9}(?:\D|$)/, message: "请去掉电话号码。" },
-        { pattern: /(.)\1{9,}/, message: "文字里有异常重复，请改得自然一些。" }
+        { pattern: /(?:^|\D)1[3-9]\d{9}(?:\D|$)/i, message: "请去掉电话号码。" }
       ];
-      const MEMORY_RELEVANCE = /(?:听|耳机|播放|循环|单曲|专辑|唱片|歌|曲|音乐|旋律|现场|演唱|演奏|钢琴|吉他|鼓|歌词|录音|磁带|黑胶|广播|电台|歌单|声音|音乐会|乐队|歌手|album|song|music|listen|headphone|record|track|band|concert|melody|piano|guitar|vinyl|radio)/i;
       function reviewMemoryEntry(year, city, scene) {
         const rawCity = String(city ?? "");
         const rawScene = String(scene ?? "");
-        const cleanCity = rawCity.replace(/\s+/g, " ").trim().slice(0, 20);
-        const cleanScene = rawScene.replace(/\s+/g, " ").trim().slice(0, 32);
-        if (!Number.isInteger(year) || year < 2017 || year > maxMemoryYear) {
-          return { ok: false, message: `年份写在 2017 到 ${maxMemoryYear} 之间。` };
+        const cleanCity = rawCity.replace(/\s+/g, " ").trim();
+        const cleanScene = rawScene.replace(/\s+/g, " ").trim();
+        if (!Number.isInteger(year) || year < minMemoryYear || year > maxMemoryYear) {
+          return { ok: false, message: "年份写在 1900 到 2100 之间。" };
         }
-        if (cleanCity.length < 2 || !/[\u3400-\u9fffA-Za-z\u00c0-\u024f]/.test(cleanCity)) {
-          return { ok: false, message: "请填写有效的城市名称。" };
-        }
-        if (cleanScene.length < 3) {
-          return { ok: false, message: "请把当时的场景写得更具体一点。" };
-        }
+        if (!cleanCity) return { ok: false, message: "请填写城市。" };
+        if (!cleanScene) return { ok: false, message: "请填写当时的场景。" };
         if (/[\u0000-\u001f\u007f]/.test(rawCity + rawScene)) {
           return { ok: false, message: "请输入正常的文字内容。" };
         }
@@ -1708,9 +1703,6 @@
           for (const rule of MEMORY_BLOCK_RULES) {
             if (rule.pattern.test(value)) return { ok: false, message: rule.message };
           }
-        }
-        if (!MEMORY_RELEVANCE.test(cleanScene)) {
-          return { ok: false, message: "场景需要和听歌、播放、专辑或音乐记忆有关。" };
         }
         return { ok: true, value: { year, city: cleanCity, scene: cleanScene } };
       }

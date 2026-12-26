@@ -11,6 +11,7 @@ if (-not $baseUrl -or -not $publishableKey) { throw 'Supabase URL or publishable
 
 $publicHeaders = @{ apikey = $publishableKey; 'Content-Type' = 'application/json' }
 $contentId = $null
+$memoryContentId = $null
 $recommendationTargetId = $null
 $reportSubmitted = $false
 $userHeaders = $null
@@ -69,23 +70,34 @@ try {
   }
 
   $currentStep = 'auto-publish'
-  $suggestion = '希望网站继续补充音乐专辑资料和风格词典。'
+  $suggestion = '今天天气不错，适合散步。' + ('长内容' * 800)
   $created = Invoke-RestJson POST "$baseUrl/functions/v1/community" $userHeaders @{
     action = 'create_content'
     payload = @{ kind = 'site_suggestion'; displayName = '云端冒烟测试'; body = $suggestion; migration = $true }
     requestId = [guid]::NewGuid().ToString()
   }
   $contentId = $created.data.contentId
-  if (-not $contentId -or $created.data.status -ne 'published') { throw 'Automatic publication did not accept the clean smoke-test content.' }
+  if (-not $contentId -or $created.data.status -ne 'published') { throw 'Automatic publication did not accept the unrelated long smoke-test content.' }
+
+  $currentStep = 'memory-without-context-limits'
+  $memoryCreated = Invoke-RestJson POST "$baseUrl/functions/v1/community" $userHeaders @{
+    action = 'create_content'
+    payload = @{ kind = 'memory'; albumSlug = $albumSlug; displayName = '云端冒烟测试'; scene = '在公园吃面。'; year = 1901; cityKey = '未收录城市'; migration = $true }
+    requestId = [guid]::NewGuid().ToString()
+  }
+  $memoryContentId = $memoryCreated.data.contentId
+  if (-not $memoryContentId -or $memoryCreated.data.status -ne 'published') { throw 'Memory submission was rejected by context or city restrictions.' }
 
   $currentStep = 'report-content'
+  $reportNote = '长说明' * 200
   $null = Invoke-RestJson POST "$baseUrl/functions/v1/community" $userHeaders @{
-    action = 'report_content'; payload = @{ contentId = $contentId; reason = 'other'; note = '自动冒烟测试' }; requestId = [guid]::NewGuid().ToString()
+    action = 'report_content'; payload = @{ contentId = $contentId; reason = 'other'; note = $reportNote }; requestId = [guid]::NewGuid().ToString()
   }
   $reportSubmitted = $true
   $currentStep = 'site-feed-readback'
   $feed = Invoke-RestJson POST "$baseUrl/rest/v1/rpc/get_site_feed" $userHeaders @{ p_cursor_at = $null; p_cursor_id = $null; p_limit = 40 }
-  if (-not ($feed.items | Where-Object { $_.id -eq $contentId })) { throw 'Published suggestion was not visible in the public feed.' }
+  $publishedSuggestion = $feed.items | Where-Object { $_.id -eq $contentId } | Select-Object -First 1
+  if (-not $publishedSuggestion -or $publishedSuggestion.body -ne $suggestion) { throw 'Published suggestion was not visible in full in the public feed.' }
 
   $currentStep = 'withdraw-report'
   $withdrawn = Invoke-RestJson POST "$baseUrl/functions/v1/community" $userHeaders @{
@@ -133,6 +145,13 @@ finally {
         action = 'set_recommendation_vote'; payload = @{ contentId = $recommendationTargetId; voted = $false }; requestId = [guid]::NewGuid().ToString()
       }
     } catch { Write-Warning 'Smoke-test recommendation vote cleanup failed.' }
+  }
+  if ($userHeaders -and $memoryContentId) {
+    try {
+      $null = Invoke-RestJson POST "$baseUrl/functions/v1/community" $userHeaders @{
+        action = 'delete_content'; payload = @{ contentId = $memoryContentId }; requestId = [guid]::NewGuid().ToString()
+      }
+    } catch { Write-Warning 'Smoke-test memory cleanup failed.' }
   }
   if ($userHeaders -and $contentId) {
     if ($reportSubmitted) {

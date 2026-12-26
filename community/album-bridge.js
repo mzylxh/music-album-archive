@@ -3,7 +3,6 @@
 
   const backend = root.CommunityBackend;
   let albumSlug = "";
-  let minimumYear = 1900;
   let handlers = null;
   let observed = null;
   let refreshPromise = null;
@@ -101,7 +100,6 @@
 
   async function importLegacy(legacy, summary) {
     let accepted = 0;
-    let pending = 0;
     let rejected = 0;
 
     if (summary.hasRating) {
@@ -131,13 +129,13 @@
         const result = await backend.invokeCommunity("create_content", {
           kind: post.kind, albumSlug, migration: true, ...post.payload,
         }, { requestId: stableUuid(`${albumSlug}:legacy:${post.kind}:${post.item.id}:${post.item.text || post.item.scene}`) });
-        if (result?.data?.status === "pending") pending += 1;
-        else accepted += 1;
+        if (result?.data?.status === "published") accepted += 1;
+        else rejected += 1;
       } catch (_) { rejected += 1; }
     }
     await refresh();
-    handlers.announce?.(`旧记录导入完成：${accepted} 项已公开，${pending} 项待复核，${rejected} 项未通过。`);
-    return { accepted, pending, rejected };
+    handlers.announce?.(`旧记录导入完成：${accepted} 项已公开，${rejected} 项未通过。`);
+    return { accepted, rejected };
   }
 
   function emptyState() {
@@ -372,9 +370,7 @@
       await backend.invokeCommunity("delete_content", { contentId: createdId });
       knownRemoteIds.delete(createdId);
     }
-    const status = result?.data?.status;
-    if (status === "pending") handlers.announce?.("内容已收到，正在自动复核。 ");
-    else handlers.announce?.("内容已经发布到网站。 ");
+    handlers.announce?.("内容已经发布到网站。 ");
   }
 
   function saveState(state) {
@@ -451,7 +447,6 @@
     enabled: false,
     configure(options) {
       albumSlug = String(options?.albumSlug || "");
-      minimumYear = Number(options?.minimumYear) || 1900;
       bridge.enabled = Boolean(albumSlug && backend?.isConfigured());
       return bridge.enabled;
     },
@@ -463,7 +458,6 @@
     refresh,
     clearMine,
     decorateReports,
-    minimumYear: () => minimumYear,
   };
   root.AlbumCommunityBridge = bridge;
 })(window);

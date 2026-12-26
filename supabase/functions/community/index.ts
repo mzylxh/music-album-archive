@@ -30,7 +30,7 @@ const ERROR_MESSAGES = {
   recommendation_not_found: "这条推荐已下线或已合并。",
   invalid_rating: "请为每个评分维度选择 1 到 5 分。",
   invalid_tags: "情绪标签选择无效，请刷新后再试。",
-  invalid_memory_year: "记忆年份需要位于专辑发行后至今年之间。",
+  invalid_memory_year: "请选择有效的年份。",
   invalid_memory: "共同记忆内容无效。",
   invalid_recommendation: "请填写歌手和专辑名称。",
   invalid_report_reason: "请选择举报原因。",

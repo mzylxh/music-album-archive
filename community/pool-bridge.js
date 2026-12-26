@@ -51,7 +51,6 @@
       panel.querySelectorAll("button").forEach((node) => { node.disabled = true; });
       button.textContent = "正在上传…";
       let accepted = 0;
-      let pending = 0;
       let rejected = 0;
       try {
         for (const item of legacy) {
@@ -60,17 +59,17 @@
               kind: "recommendation", artist: item.artist, albumTitle: item.album,
               reason: item.reason || "", displayName: item.recommender || "匿名听众", migration: true,
             }, { requestId: backend.stableRequestId(`pool:${item.id}:${item.artist}:${item.album}`) });
-            if (created?.data?.status === "pending") pending += 1;
-            else accepted += 1;
+            if (created?.data?.status === "published") accepted += 1;
+            else rejected += 1;
             if (item.voted && created?.data?.contentId) {
               await backend.invokeCommunity("set_recommendation_vote", { contentId: created.data.contentId, voted: true });
             }
           } catch (_) { rejected += 1; }
         }
         await refresh();
-        localStorage.setItem(IMPORT_MARKER, JSON.stringify({ accepted, pending, rejected, at: Date.now() }));
+        localStorage.setItem(IMPORT_MARKER, JSON.stringify({ accepted, rejected, at: Date.now() }));
         panel.remove();
-        handlers?.showToast?.(`旧推荐导入完成：${accepted} 条已公开，${pending} 条待复核，${rejected} 条未通过。`);
+        handlers?.showToast?.(`旧推荐导入完成：${accepted} 条已公开，${rejected} 条未通过。`);
       } catch (error) {
         panel.querySelectorAll("button").forEach((node) => { node.disabled = false; });
         button.textContent = "重试上传";

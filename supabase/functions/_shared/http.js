@@ -44,7 +44,7 @@ export function isAllowedOrigin(request) {
   return origin === "null" || allowed.includes(origin);
 }
 
-export async function readJsonBody(request, maxBytes = 32768) {
+export async function readJsonBody(request, maxBytes = 1000000) {
   const length = Number(request.headers.get("content-length") || "0");
   if (length > maxBytes) throw new Error("payload_too_large");
   const text = await request.text();

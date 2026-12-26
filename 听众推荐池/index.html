@@ -776,25 +776,25 @@ a { color: inherit; text-decoration: none; }
       <form id="request-form" novalidate>
         <div class="form-field" data-field="artist">
           <label for="artist">歌手 / 乐队</label>
-          <input id="artist" name="artist" type="text" maxlength="60" autocomplete="off" placeholder="例如：坂本龍一" aria-required="true">
+          <input id="artist" name="artist" type="text" autocomplete="off" placeholder="例如：坂本龍一" aria-required="true">
         </div>
         <div class="form-field" data-field="album">
           <label for="album">专辑</label>
-          <input id="album" name="album" type="text" maxlength="80" autocomplete="off" placeholder="例如：async" aria-required="true">
+          <input id="album" name="album" type="text" autocomplete="off" placeholder="例如：async" aria-required="true">
         </div>
         <div class="form-field" data-field="reason">
           <div class="label-row">
             <label for="reason">推荐理由</label>
-            <span class="reason-count">可不写 · <span id="reason-count">0</span>/80</span>
+            <span class="reason-count">可不写</span>
           </div>
-          <textarea id="reason" name="reason" maxlength="80" placeholder="为什么想在这里听到它？"></textarea>
+          <textarea id="reason" name="reason" placeholder="为什么想在这里听到它？"></textarea>
         </div>
         <div class="form-field" data-field="recommender">
           <div class="label-row">
             <label for="recommender">怎么称呼你</label>
             <span class="reason-count">不填则署名匿名听众</span>
           </div>
-          <input id="recommender" name="recommender" type="text" maxlength="18" autocomplete="nickname" placeholder="昵称">
+          <input id="recommender" name="recommender" type="text" autocomplete="nickname" placeholder="昵称">
         </div>
         <p class="form-status" id="form-status" role="alert" aria-live="assertive"></p>
         <div class="form-actions">
@@ -839,7 +839,6 @@ a { color: inherit; text-decoration: none; }
   const albumInput = document.getElementById("album");
   const reasonInput = document.getElementById("reason");
   const recommenderInput = document.getElementById("recommender");
-  const reasonCount = document.getElementById("reason-count");
 
   const fieldInputs = {
     artist: artistInput,
@@ -851,11 +850,11 @@ a { color: inherit; text-decoration: none; }
   const BLOCK_RULES = [
     {
       pattern: /(?:https?:\/\/|www\.|[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,})/i,
-      message: "请去掉链接或邮箱，待制作池只保留唱片推荐。",
+      message: "请去掉链接或邮箱。",
     },
     {
-      pattern: /(?:加我(?:微信|qq|vx)|代购|刷单|返利|免费领取|色情|裸聊|约炮)/i,
-      message: "这段内容带有广告或不适于公开展示的信息，请修改后再提交。",
+      pattern: /(?:加我(?:微信|qq|vx)|加群|私聊|代购|刷单|返利|免费领取|色情|裸聊|约炮)/i,
+      message: "这段内容不适合公开展示，请修改后再提交。",
     },
     {
       pattern: /(?:傻逼|煞笔|操你|草泥马|去死|滚蛋|贱人|婊子|他妈|妈的|fuck(?:er|ing)?|shit|bitch|asshole|cunt)/i,
@@ -863,15 +862,10 @@ a { color: inherit; text-decoration: none; }
     },
     {
       pattern: /(?:^|\D)1[3-9]\d{9}(?:\D|$)/,
-      message: "请去掉电话号码，待制作池不公开展示联系方式。",
-    },
-    {
-      pattern: /(.)\1{9,}/,
-      message: "文字里出现了异常重复，请改得自然一些。",
+      message: "请去掉电话号码。",
     },
   ];
 
-  const MUSIC_WORDS = /(?:专辑|唱片|歌曲|歌|曲|音乐|乐队|歌手|声音|人声|旋律|编曲|制作|录音|混音|歌词|吉他|钢琴|鼓|贝斯|弦乐|合成器|节奏|氛围|风格|摇滚|流行|民谣|爵士|电子|说唱|灵魂|放克|蓝调|古典|器乐|现场|封面|视觉|海报|设计|听|唱|album|song|track|record|music|band|artist|voice|vocal|melody|lyrics|production|arrangement|guitar|piano|drum|bass|synth|rhythm|sound|listen|hear|style|rock|pop|folk|jazz|electronic|soul|funk|blues|classical)/i;
 
   function nowMs() {
     return Date.now();
@@ -884,9 +878,9 @@ a { color: inherit; text-decoration: none; }
     return "rec-" + nowMs().toString(36) + "-" + Math.random().toString(36).slice(2, 9);
   }
 
-  function cleanText(value, maxLength) {
+  function cleanText(value) {
     if (typeof value !== "string") return "";
-    return value.replace(/\s+/g, " ").trim().slice(0, maxLength);
+    return value.replace(/\s+/g, " ").trim();
   }
 
   function escapeHtml(value) {
@@ -942,8 +936,8 @@ a { color: inherit; text-decoration: none; }
     if (!Array.isArray(value)) return null;
     return value.map((item) => {
       if (!item || typeof item !== "object") return null;
-      const artist = cleanText(item.artist, 60);
-      const album = cleanText(item.album, 80);
+      const artist = cleanText(item.artist);
+      const album = cleanText(item.album);
       if (!artist || !album) return null;
       const itemId = typeof item.id === "string" && item.id ? item.id.slice(0, 100) : makeId();
       const isSeedItem = itemId.startsWith("seed-");
@@ -954,8 +948,8 @@ a { color: inherit; text-decoration: none; }
         id: itemId,
         artist,
         album,
-        reason: cleanText(item.reason, 80),
-        recommender: isSeedItem ? "匿名听众" : (cleanText(item.recommender, 18) || "匿名听众"),
+        reason: cleanText(item.reason),
+        recommender: isSeedItem ? "匿名听众" : (cleanText(item.recommender) || "匿名听众"),
         votes: Number.isFinite(numericVotes) ? Math.max(0, Math.floor(numericVotes)) : 0,
         voted: Boolean(item.voted),
         createdAt: Number.isFinite(numericCreated) ? numericCreated : nowMs(),
@@ -1133,39 +1127,16 @@ a { color: inherit; text-decoration: none; }
     formStatus.textContent = result.message;
   }
 
-  function updateReasonCount() {
-    reasonCount.textContent = String([...reasonInput.value].length);
-  }
-
-  function normalizeForOverlap(value) {
-    return String(value).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
-  }
-
-  function reasonRelatesToAlbum(reason, artist, album) {
-    if (MUSIC_WORDS.test(reason)) return true;
-    const compactReason = normalizeForOverlap(reason);
-    const compactArtist = normalizeForOverlap(artist);
-    const compactAlbum = normalizeForOverlap(album);
-    if (compactArtist.length >= 2 && compactReason.includes(compactArtist)) return true;
-    if (compactAlbum.length >= 2 && compactReason.includes(compactAlbum)) return true;
-    const latinTokens = (artist + " " + album).toLowerCase().match(/[a-z0-9]{4,}/g) || [];
-    const lowerReason = reason.toLowerCase();
-    return latinTokens.some((token) => lowerReason.includes(token));
-  }
-
   function reviewSubmission(raw) {
     const values = {
-      artist: cleanText(raw.artist, 60),
-      album: cleanText(raw.album, 80),
-      reason: cleanText(raw.reason, 80),
-      recommender: cleanText(raw.recommender, 18),
+      artist: cleanText(raw.artist),
+      album: cleanText(raw.album),
+      reason: cleanText(raw.reason),
+      recommender: cleanText(raw.recommender),
     };
 
     if (!values.artist) return { ok: false, field: "artist", message: "请先写下歌手或乐队。" };
     if (!values.album) return { ok: false, field: "album", message: "请补上专辑名称。" };
-    if (values.artist.toLowerCase() === values.album.toLowerCase()) {
-      return { ok: false, field: "album", message: "歌手和专辑看起来相同，请检查一下。" };
-    }
 
     const orderedFields = ["artist", "album", "reason", "recommender"];
     for (const field of orderedFields) {
@@ -1174,27 +1145,10 @@ a { color: inherit; text-decoration: none; }
       if (/[\u0000-\u001f\u007f]/.test(value)) {
         return { ok: false, field, message: "请输入正常的文字内容。" };
       }
-      if (/^\d{7,}$/.test(value)) {
-        return { ok: false, field, message: "请去掉电话号码或连续数字。" };
-      }
       for (const rule of BLOCK_RULES) {
         if (rule.pattern.test(value)) {
           return { ok: false, field, message: rule.message };
         }
-      }
-    }
-
-    if (values.reason) {
-      const reasonLength = [...values.reason].length;
-      if (reasonLength < 3) {
-        return { ok: false, field: "reason", message: "推荐理由太短，可以多写一点具体感受。" };
-      }
-      if (!reasonRelatesToAlbum(values.reason, values.artist, values.album)) {
-        return {
-          ok: false,
-          field: "reason",
-          message: "推荐理由与这张专辑的关联还不够清楚，可以写它的声音、风格、创作或你想听的原因。",
-        };
       }
     }
 
@@ -1207,7 +1161,6 @@ a { color: inherit; text-decoration: none; }
     requestForm.reset();
     clearFieldErrors();
     clearFormStatus();
-    updateReasonCount();
     submitting = false;
     submitRequestButton.disabled = false;
     if (typeof requestDialog.showModal === "function") {
@@ -1248,7 +1201,6 @@ a { color: inherit; text-decoration: none; }
       revealPool();
     }
   });
-  reasonInput.addEventListener("input", updateReasonCount);
   requestForm.addEventListener("input", (event) => {
     const input = event.target;
     if (!(input instanceof HTMLElement)) return;
@@ -1290,10 +1242,10 @@ a { color: inherit; text-decoration: none; }
     items.unshift(item);
     persistAndRender(item.id);
     setSyncLabel("已同步到待制作池", 1800);
-    showToast("自动审查通过，已同步到待制作池");
+    showToast("合法性检查通过，已同步到待制作池");
     clearFieldErrors();
     formStatus.className = "form-status is-success";
-    formStatus.textContent = "语言合规 ✓　关联清晰 ✓　已立即进入待制作池";
+    formStatus.textContent = "合法性检查通过，已立即进入待制作池";
     window.setTimeout(() => closeRequestDialog(), 620);
   });
 
@@ -1321,8 +1273,6 @@ a { color: inherit; text-decoration: none; }
   window.addEventListener("beforeunload", () => {
     if (channel) channel.close();
   });
-
-  updateReasonCount();
   if (window.RecommendationPoolBridge) {
     window.RecommendationPoolBridge.attach({
       getItems: () => items,

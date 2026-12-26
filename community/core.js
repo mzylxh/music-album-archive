@@ -209,7 +209,7 @@
         const option = document.createElement("option"); option.value = value; option.textContent = text; reason.appendChild(option);
       }
       const note = document.createElement("textarea");
-      note.rows = 3; note.maxLength = 300; note.placeholder = "补充说明（选填）";
+      note.rows = 3; note.placeholder = "补充说明（选填）";
       Object.assign(note.style, { width: "100%", padding: "9px", marginBottom: "10px", resize: "vertical" });
       const status = document.createElement("p");
       status.setAttribute("role", "status"); status.style.cssText = "min-height:1.5em;margin:0 0 8px;color:#9e4f3d";

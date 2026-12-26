@@ -28,34 +28,64 @@ test("链接、邮箱和辱骂在写入前拒绝", () => {
   }
 });
 
-test("边界推广词进入待审而不是直接公开", () => {
+test("不限制字数、显示名长度和重复字符，且不截断内容", () => {
+  const longText = "正常内容".repeat(1200);
+  const longName = "听众".repeat(80);
+  for (const kind of ["album_note", "disagreement", "site_suggestion"]) {
+    const result = reviewCommunityRequest("create_content", { kind, displayName: longName, body: longText });
+    assert.equal(result.ok, true);
+    assert.equal(result.status, "published");
+    assert.equal(result.normalized.displayName, longName);
+    assert.equal(result.normalized.body, longText);
+  }
+  const recommendation = reviewCommunityRequest("create_content", {
+    kind: "recommendation",
+    artist: "歌手".repeat(80),
+    albumTitle: "专辑".repeat(100),
+    reason: longText,
+  });
+  assert.equal(recommendation.ok, true);
+  assert.equal(recommendation.normalized.artist, "歌手".repeat(80));
+  assert.equal(recommendation.normalized.albumTitle, "专辑".repeat(100));
+  assert.equal(recommendation.normalized.reason, longText);
+  const report = reviewCommunityRequest("report_content", { reason: "other", note: "说明".repeat(400) });
+  assert.equal(report.ok, true);
+  assert.equal(report.normalized.note, "说明".repeat(400));
+  const repeated = reviewCommunityRequest("create_content", { kind: "album_note", body: "哈哈哈哈哈哈哈哈哈哈哈哈" });
+  assert.equal(repeated.ok, true);
+  assert.equal(repeated.status, "published");
+});
+
+test("边界推广词不进入待审而是直接公开", () => {
   const result = reviewCommunityRequest("create_content", {
     kind: "album_note",
     body: "这张专辑适合商务合作时循环播放，音乐层次很清楚。",
   });
   assert.equal(result.ok, true);
-  assert.equal(result.status, "pending");
+  assert.equal(result.status, "published");
 });
 
-test("推荐理由必须与艺人、专辑或音乐语义相关", () => {
-  const accepted = reviewCommunityRequest("create_content", {
-    kind: "recommendation", artist: "王菲", albumTitle: "浮躁", reason: "想听 Dream Pop 和飘浮人声的分析。",
-  });
-  assert.equal(accepted.ok, true);
-  const rejected = reviewCommunityRequest("create_content", {
+test("推荐理由不要求与艺人、专辑或音乐主题相关", () => {
+  const result = reviewCommunityRequest("create_content", {
     kind: "recommendation", artist: "王菲", albumTitle: "浮躁", reason: "今天的天气适合去公园散步和买菜。",
   });
-  assert.equal(rejected.ok, false);
-  assert.equal(rejected.code, "off_topic");
+  assert.equal(result.ok, true);
+  assert.equal(result.status, "published");
+  assert.equal(result.normalized.reason, "今天的天气适合去公园散步和买菜。");
 });
 
-test("共同记忆校验年份、城市和场景", () => {
+test("共同记忆不限制内容语境、城市、长度和关联性", () => {
+  const scene = "今天在公园吃面,天气很好。".repeat(80);
+  const city = "一个不在预设列表里的城市".repeat(6);
   const accepted = reviewCommunityRequest("create_content", {
-    kind: "memory", displayName: "夜行者", year: 2020, cityKey: "上海", scene: "雨夜戴着耳机从头听完。",
+    kind: "memory", displayName: "名字".repeat(40), year: 2020, cityKey: city, scene,
   });
   assert.equal(accepted.ok, true);
+  assert.equal(accepted.status, "published");
+  assert.equal(accepted.normalized.scene, scene);
+  assert.equal(accepted.normalized.cityKey, city);
   const rejected = reviewCommunityRequest("create_content", {
-    kind: "memory", year: 1800, cityKey: "上海", scene: "雨夜戴着耳机从头听完。",
+    kind: "memory", year: 1800, cityKey: "上海", scene: "普通场景",
   });
   assert.equal(rejected.ok, false);
   assert.equal(rejected.code, "invalid_year");
@@ -81,6 +111,27 @@ test("全部专辑互动页已接入共享桥和旧数据确认入口", () => {
     assert.match(text, /AlbumCommunityBridge\.attach/u, file);
     assert.match(text, /legacyStorageKey: STORAGE_KEY/u, file);
     assert.match(text, /window\.AlbumCommunityBridge\?\.enabled/u, file);
+  }
+});
+
+test("互动前端不再限制字数、语境、关联性或等待人工复核", () => {
+  const pages = fs.readdirSync(path.join(root, "专辑"), { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => path.join(root, "专辑", entry.name, "网页", "听众互动.html"))
+    .filter((file) => fs.existsSync(file));
+  const files = [
+    path.join(root, "index.html"),
+    path.join(root, "听众推荐池", "index.html"),
+    path.join(root, "工具", "唱片生产线", "模板", "听众互动模板.html"),
+    path.join(root, "专辑", "arcade-fire-funeral", "听众互动-离线测试.html"),
+    ...pages,
+  ];
+  for (const file of files) {
+    const text = fs.readFileSync(file, "utf8");
+    const rel = path.relative(root, file);
+    assert.doesNotMatch(text, /maxlength\s*=/iu, rel);
+    assert.doesNotMatch(text, /MEMORY_RELEVANCE|reasonRelatesToAlbum|MUSIC_WORDS/u, rel);
+    assert.doesNotMatch(text, /关联清晰|x\/80|x\/160|至少写一句|太短|关联还不够清楚/u, rel);
   }
 });
 
@@ -120,6 +171,9 @@ test("数据库默认拒绝浏览器直接写表并只给 service_role 写函数
   assert.match(sql, /grant execute on function public\.delete_own_content_apply[\s\S]+to service_role/u);
   assert.match(sql, /get_recommendation_pool[\s\S]+to anon, authenticated/u);
   assert.match(sql, /alter table public\.content_items enable row level security/u);
+  assert.match(sql, /drop constraint if exists content_items_body_check/u);
+  assert.match(sql, /drop constraint if exists memory_details_city_key_fkey/u);
+  assert.match(sql, /cron\.schedule\([\s\S]+community-cleanup-daily[\s\S]+community_cleanup/u);
 });
 
 test("公开配置不包含后端密钥", () => {
