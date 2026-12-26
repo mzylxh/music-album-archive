@@ -163,10 +163,8 @@
     handlers = nextHandlers;
     const cached = backend.readCache(CACHE_KEY, null);
     if (Array.isArray(cached) && cached.length) setItems(cached);
-    else {
-      handlers.render();
-      refresh();
-    }
+    else handlers.render();
+    refresh();
     document.getElementById("suggestion-feed")?.addEventListener("click", async (event) => {
       const button = event.target.closest("[data-report-id]");
       if (!button) return;
@@ -178,9 +176,11 @@
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) refresh();
     });
+    root.addEventListener("pageshow", refresh);
+    root.addEventListener("focus", refresh);
     timer = root.setInterval(() => {
       if (!document.hidden) refresh();
-    }, 60000);
+    }, 15000);
     root.addEventListener("pagehide", () => root.clearInterval(timer), { once: true });
   }
 

@@ -122,9 +122,11 @@
   async function refresh() {
     if (refreshPromise) return refreshPromise;
     refreshPromise = (async () => {
+      handlers?.setSyncLabel?.("正在获取最新推荐…", 1800);
       try {
         const data = await backend.rpc("get_recommendation_pool", { p_offset: 0, p_limit: 100 });
         setItems(data?.items || []);
+        handlers?.setSyncLabel?.("已获取最新推荐", 1800);
         return true;
       } catch (error) {
         handlers?.setSyncLabel?.("读取共享推荐池失败", 2600);
@@ -206,9 +208,9 @@
       setItems(cached);
     } else {
       handlers.render();
-      refresh();
-    offerLegacyImport();
     }
+    refresh();
+    offerLegacyImport();
     document.getElementById("pool-list")?.addEventListener("click", async (event) => {
       const button = event.target.closest("[data-report-id]");
       if (!button) return;
@@ -219,9 +221,11 @@
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) refresh();
     });
+    root.addEventListener("pageshow", refresh);
+    root.addEventListener("focus", refresh);
     timer = root.setInterval(() => {
       if (!document.hidden) refresh();
-    }, 60000);
+    }, 15000);
     root.addEventListener("pagehide", () => root.clearInterval(timer), { once: true });
   }
 

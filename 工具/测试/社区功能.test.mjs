@@ -181,3 +181,14 @@ test("公开配置不包含后端密钥", () => {
   assert.doesNotMatch(config, /service_role|sb_secret_|eyJ/u);
   assert.match(config, /enabled: true/u);
 });
+
+test("推荐池缓存启动后立即校准并在可见期间频繁同步", () => {
+  const poolBridge = fs.readFileSync(path.join(root, "community", "pool-bridge.js"), "utf8");
+  const suggestionBridge = fs.readFileSync(path.join(root, "community", "suggestions-bridge.js"), "utf8");
+  for (const source of [poolBridge, suggestionBridge]) {
+    assert.match(source, /function attach[\s\S]*?if \(Array\.isArray\(cached\)[\s\S]*?\n\s*refresh\(\);\n\s*(?:offerLegacyImport\(\);|document\.getElementById)/u);
+    assert.match(source, /root\.addEventListener\("pageshow", refresh\)/u);
+    assert.match(source, /root\.addEventListener\("focus", refresh\)/u);
+    assert.match(source, /\}, 15000\);/u);
+  }
+});
